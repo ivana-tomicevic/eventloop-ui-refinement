@@ -17,7 +17,7 @@
  */
 @theme static {
   /* Surfaces */
-  --color-page: #fff8f5; /* warm peach-white page background */
+  --color-page: #faf8f4; /* warm paper-white page background: a hint of warmth, not peach */
   --color-surface: #ffffff; /* cards, header, inputs */
   /* Every screen, the Explore hero included: one flat warm colour, no gradient.
      Contrast on it: text 17.4:1, logo 5.9:1, hero-any-muted 5.7:1, text-secondary 6.2:1, text-muted 5.4:1. */
