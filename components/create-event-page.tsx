@@ -10,10 +10,13 @@ import { isMine } from "./host";
 import FieldError from "./field-error";
 
 const MAX_PHOTO_BYTES = 1_500_000;
+/** Same values the demo events use; shown on the card and on event details. */
+const LANGUAGES = ["English", "Spanish", "Spanish & English"];
 
 type Form = {
   title: string;
   category: string;
+  language: string;
   date: string; // YYYY-MM-DD
   time: string; // HH:mm, 24h
   venue: string;
@@ -29,6 +32,7 @@ type Errors = Partial<Record<Field, string>>;
 const empty: Form = {
   title: "",
   category: "",
+  language: "",
   date: "",
   time: "",
   venue: "",
@@ -41,6 +45,7 @@ const empty: Form = {
 const ORDER: Field[] = [
   "title",
   "category",
+  "language",
   "date",
   "time",
   "venue",
@@ -62,6 +67,7 @@ function validate(f: Form, publishing: boolean): Errors {
   if (!f.title.trim()) e.title = "Give it a name.";
   if (!publishing) return e;
   if (!f.category) e.category = "Pick a category.";
+  if (!f.language) e.language = "Pick the language people will hear.";
   if (!f.date) e.date = "Pick a date.";
   else if (f.date < today()) e.date = "Pick today or a later date.";
   if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(f.time))
@@ -89,6 +95,7 @@ function toEvent(
     id,
     title: f.title.trim() || "Untitled event",
     category: f.category || base?.category,
+    language: f.language || base?.language,
     start: f.date && f.time ? `${f.date}T${f.time}` : base?.start,
     venue: f.venue.trim() || undefined,
     neighbourhood: f.neighbourhood || undefined,
@@ -122,6 +129,7 @@ export default function CreateEventPage() {
     setForm({
       title: existing.title || "",
       category: existing.category || "",
+      language: existing.language || "",
       date,
       time: time.slice(0, 5),
       venue: existing.venue || existing.location || "",
@@ -220,7 +228,7 @@ export default function CreateEventPage() {
             >
               <div className="el-create__section-head">
                 <h2 id="ev-sec-basics">The basics</h2>
-                <p>A clear name and the right category get you found.</p>
+                <p>A clear name, the right category and the language people will hear.</p>
               </div>
               <label className="el-join__field">
                 Title
@@ -257,6 +265,30 @@ export default function CreateEventPage() {
                   ))}
                 </div>
                 {error("category")}
+              </fieldset>
+
+              <fieldset
+                className="el-create__fieldset"
+                aria-describedby={
+                  errors.language ? "ev-language-error" : undefined
+                }
+              >
+                <legend>Language</legend>
+                <div className="el-vibes__row el-create__vibes">
+                  {LANGUAGES.map((l, i) => (
+                    <button
+                      type="button"
+                      key={l}
+                      id={i === 0 ? "ev-language" : undefined}
+                      className="el-vibe"
+                      aria-pressed={form.language === l}
+                      onClick={() => set("language", l)}
+                    >
+                      {l}
+                    </button>
+                  ))}
+                </div>
+                {error("language")}
               </fieldset>
             </section>
 
