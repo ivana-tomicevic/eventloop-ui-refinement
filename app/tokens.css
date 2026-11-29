@@ -393,9 +393,9 @@
   --line-height-hero: 1.05;
   --tracking-hero: -0.02em;
   /* Explore hero only (the Saved title and event details keep the sizes above) */
-  --text-explore-hero: 60px;
-  --text-explore-hero-tablet: 46px; /* 721-1024px, next to the smaller illustration */
-  --text-explore-hero-mobile: 38px;
+  --text-explore-hero: 52px;
+  --text-explore-hero-tablet: 44px; /* 721-1024px, next to the smaller illustration */
+  --text-explore-hero-mobile: 36px;
   --tracking-explore-hero: -0.035em;
   --line-height-explore-hero: 0.98;
   --text-hero-eyebrow: 14px; /* "Sun 29 Nov · 20:30 · 11 events tonight" */

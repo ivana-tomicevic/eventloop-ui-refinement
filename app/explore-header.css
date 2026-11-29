@@ -189,8 +189,9 @@
     max-width: var(--illus-width-tablet);
   }
 }
-/* Explore hero: a bigger, tighter title; "Don't stay in." in ink on a peach marker stroke
-   (the same peach as the "Tonight" chip), and a small live line above it. */
+/* Explore hero: a bigger, tighter title. "Don't stay in." is the quiet half: regular weight,
+   warm grey (--hero-any-muted), so the first line leads and the illustration is the only ornament.
+   A small live line sits above it. */
 .el-hero-band .el-hero h1,
 .el-hero-band .el-hero__aside {
   font-size: var(--text-explore-hero);
@@ -198,18 +199,8 @@
   line-height: var(--line-height-explore-hero);
 }
 .el-hero-band .el-hero__aside {
-  display: inline;
-  margin-left: calc(-1 * var(--space-1));
-  padding: 0 var(--space-1);
-  background: linear-gradient(
-    transparent 58%,
-    var(--color-hot) 58%,
-    var(--color-hot) 92%,
-    transparent 92%
-  );
-  color: var(--color-text);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  color: var(--hero-any-muted);
+  font-weight: var(--font-weight-regular);
 }
 .el-hero__eyebrow {
   display: flex;
