@@ -1,6 +1,7 @@
 /**
- * Demo accounts (no backend, no real sign-in). Browsing never needs an account; saving an event
- * and getting tickets do. Those actions send people to /auth and bring them back afterwards.
+ * Demo accounts (no backend, no real sign-in). Browsing and saving events never need an account
+ * (saved events live in this browser); getting tickets does. That sends people to /auth and brings
+ * them back afterwards.
  *
  * Every account keeps its own `onboardingDone` and `lastRole` (localStorage), so two people
  * using the same browser don't share them.
@@ -101,12 +102,9 @@ export function requireAccount(next = here()) {
   return false;
 }
 
-/** The heart: toggles when signed in; otherwise remembers the event and saves it right after sign-in. */
-export function saveOrAskToSignIn(id: string | number): string[] | null {
-  if (isSignedIn()) return toggleSaved(id);
-  write(PENDING_SAVE_KEY, String(id));
-  window.location.assign(authUrl(here()));
-  return null;
+/** The bookmark: saves or unsaves right away, signed in or not (guests keep saves in this browser). */
+export function toggleSave(id: string | number): string[] {
+  return toggleSaved(id);
 }
 
 /** True while a heart tap waits for sign-in (the auth page says why the visitor is there). */

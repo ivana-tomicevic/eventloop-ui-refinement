@@ -26,7 +26,7 @@ import {
   isFree,
   type EventRecord,
 } from "./event-data";
-import { authUrl, isSignedIn, saveOrAskToSignIn } from "./auth";
+import { authUrl, isSignedIn, toggleSave } from "./auth";
 import { hostName } from "./host";
 
 /**
@@ -137,8 +137,7 @@ export default function EventDetails({ id }: { id: string }) {
             }
             aria-pressed={saved}
             onClick={() => {
-              const next = saveOrAskToSignIn(event.id);
-              if (next) setSaved(next.includes(String(event.id)));
+              setSaved(toggleSave(event.id).includes(String(event.id)));
             }}
           >
             <Bookmark

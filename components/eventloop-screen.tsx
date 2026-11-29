@@ -25,7 +25,7 @@ import {
   readSessionVibe,
   saveSessionVibe,
 } from "./moods";
-import { authUrl, isSignedIn, saveOrAskToSignIn, startHosting } from "./auth";
+import { authUrl, isSignedIn, toggleSave, startHosting } from "./auth";
 import { readHostProfile } from "./host";
 import MadridIllustration from "./madrid-illustration";
 import EventTimeline from "./event-timeline";
@@ -395,11 +395,8 @@ export default function EventloopScreen({
     window.addEventListener("eventloop-search", handle);
     return () => window.removeEventListener("eventloop-search", handle);
   }, []);
-  // Saving needs an account: signed-out visitors go to /auth and the save finishes afterwards.
-  const toggle = (id: string | number) => {
-    const next = saveOrAskToSignIn(id);
-    if (next) setSaved(next);
-  };
+  // Saving works without an account (guests keep their saves in this browser).
+  const toggle = (id: string | number) => setSaved(toggleSave(id));
   const searchable = (e: EventRecord) =>
     [
       e.title,
