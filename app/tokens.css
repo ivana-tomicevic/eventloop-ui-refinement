@@ -327,6 +327,8 @@
   --details-hero-scrim: linear-gradient(to top, rgb(10 9 14 / 0.88) 0%, rgb(10 9 14 / 0.45) 45%, rgb(10 9 14 / 0.1) 75%, transparent 100%);
   --color-on-photo: #ffffff;
   --details-aside-width: 340px; /* ticket card */
+  --ticket-notch: 14px; /* half-circle cut-outs on the ticket card's tear line */
+  --details-ticket-shadow: drop-shadow(0 12px 24px rgb(90 50 40 / 0.16)) drop-shadow(0 1px 2px rgb(90 50 40 / 0.1));
   --details-ticket-overlap: 140px; /* how far the ticket card reaches up over the photo */
   --details-text-width: 620px; /* About / Good to know line length */
   --details-title-width: 640px;

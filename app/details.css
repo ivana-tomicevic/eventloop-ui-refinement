@@ -208,17 +208,51 @@
 }
 
 /* ---------- Ticket card (desktop) ---------- */
+/* A paper ticket: two white parts with round notches where they meet and a dashed tear line.
+   The notches are cut with a mask, so the shadow comes from drop-shadow on the wrapper. */
 .el-details__ticket {
   position: sticky;
   z-index: 2;
   top: var(--space-5);
+  display: grid;
   margin-top: calc(-1 * var(--details-ticket-overlap));
+  filter: var(--details-ticket-shadow);
+}
+.el-details__ticket-main,
+.el-details__ticket-stub {
+  background: var(--color-surface);
+}
+.el-details__ticket-main {
   display: grid;
   gap: var(--space-4);
+  padding: var(--space-5) var(--space-5) var(--space-4);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  -webkit-mask:
+    radial-gradient(circle var(--ticket-notch) at 0 100%, transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--ticket-notch) at 100% 100%, transparent 98%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle var(--ticket-notch) at 0 100%, transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--ticket-notch) at 100% 100%, transparent 98%, #000) right / 51% 100% no-repeat;
+}
+.el-details__ticket-stub {
+  position: relative;
   padding: var(--space-5);
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-popover);
+  border-radius: 0 0 var(--radius-card) var(--radius-card);
+  -webkit-mask:
+    radial-gradient(circle var(--ticket-notch) at 0 0, transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--ticket-notch) at 100% 0, transparent 98%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle var(--ticket-notch) at 0 0, transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--ticket-notch) at 100% 0, transparent 98%, #000) right / 51% 100% no-repeat;
+}
+/* The tear line between the notches */
+.el-details__ticket-stub::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: calc(var(--ticket-notch) + var(--space-2));
+  left: calc(var(--ticket-notch) + var(--space-2));
+  border-top: 2px dashed var(--color-border-strong);
 }
 .el-details__ticket-price {
   display: flex;
@@ -407,12 +441,17 @@
     position: static;
     display: block;
     margin: 0;
+    filter: none;
+  }
+  .el-details__ticket-main,
+  .el-details__ticket-stub::before {
+    display: none;
+  }
+  .el-details__ticket-stub {
     padding: 0;
     background: none;
-    box-shadow: none;
-  }
-  .el-details__ticket > :not(.el-details__action) {
-    display: none;
+    -webkit-mask: none;
+    mask: none;
   }
   .el-details__bar-price {
     display: inline;

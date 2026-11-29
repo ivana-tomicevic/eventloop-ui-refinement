@@ -248,25 +248,30 @@ export default function EventDetails({ id }: { id: string }) {
           {/* Price + main action. Desktop: a ticket card floating over the photo's bottom edge.
               Phones: only the bar stuck to the bottom of the screen. */}
           <aside className="el-details__ticket" aria-label="Tickets">
-            <p className="el-details__ticket-price">
-              <span className="el-card__price">{free ? "Free" : price}</span>
-              {!free && <span className="el-details__per">per ticket</span>}
-            </p>
-            <dl className="el-details__ticket-facts">
-              <div>
-                <dt>Date</dt>
-                <dd>{eventDate(event)}</dd>
+            {/* Looks like a paper ticket: details on top, a perforated line, the button on the stub */}
+            <div className="el-details__ticket-main">
+              <p className="el-details__ticket-price">
+                <span className="el-card__price">{free ? "Free" : price}</span>
+                {!free && <span className="el-details__per">per ticket</span>}
+              </p>
+              <dl className="el-details__ticket-facts">
+                <div>
+                  <dt>Date</dt>
+                  <dd>{eventDate(event)}</dd>
+                </div>
+                <div>
+                  <dt>Place</dt>
+                  <dd>{event.neighbourhood || eventLocation(event)}</dd>
+                </div>
+              </dl>
+            </div>
+            <div className="el-details__ticket-stub">
+              <div className="el-details__action">
+                <span className="el-card__price el-feat__price el-details__bar-price">
+                  {free ? "Free" : price}
+                </span>
+                {action}
               </div>
-              <div>
-                <dt>Place</dt>
-                <dd>{event.neighbourhood || eventLocation(event)}</dd>
-              </div>
-            </dl>
-            <div className="el-details__action">
-              <span className="el-card__price el-feat__price el-details__bar-price">
-                {free ? "Free" : price}
-              </span>
-              {action}
             </div>
           </aside>
         </div>
