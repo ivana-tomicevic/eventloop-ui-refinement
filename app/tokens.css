@@ -66,7 +66,10 @@
 
   /* Borders: warm neutrals that sit with the blush page (were cold greys #ece9e4 / #d9d4cc) */
   --color-border: #eadfd8; /* dividers, card and section lines */
-  --color-border-strong: #dccbc2; /* inputs, secondary buttons */
+  /* Inputs, chips, secondary buttons: a clear neutral line (no peach), so white fields and chips
+     read on white cards and on the peach page. Non-text. */
+  --color-border-strong: #d4d2ce;
+  --color-border-strong-hover: #a9a6a0;
 
   /* Brand = ink: primary buttons, selected segments/filters, active items */
   --color-brand: #15141a;
@@ -89,7 +92,8 @@
   --color-error: #c4282d;
   --color-error-border: #e5484d; /* input border in the error state (non-text) */
 
-  /* Input fields: filled at rest, white with a muted border on focus */
+  /* Input fields are white with --color-border-strong. --color-field is now only a quiet fill
+     (photo placeholder, icon tiles, disabled buttons). */
   --color-field: #f6f4f0;
   --color-field-hover: #f1eee9;
 
@@ -318,8 +322,24 @@
   --feat-title-gap: 6px;
 
   /* Event details */
-  --details-max-width: 760px;
-  --details-hero-ratio: 16 / 9;
+  --details-hero-ratio: 16 / 9; /* loading placeholder only */
+  --details-hero-height: 440px; /* full-width photo with the title on it */
+  --details-hero-height-mobile: 380px;
+  --details-hero-focus: center 65%; /* photos are cropped a little below centre, where the subject usually is */
+  /* Bottom-up scrim on the photo so white title text reads on any image (title 12:1+ on the darkest
+     part); a photo overlay, not a button. */
+  --details-hero-scrim: linear-gradient(to top, rgb(10 9 14 / 0.88) 0%, rgb(10 9 14 / 0.45) 45%, rgb(10 9 14 / 0.1) 75%, transparent 100%);
+  --color-on-photo: #ffffff;
+  --details-aside-width: 340px; /* ticket card */
+  --ticket-notch: 14px; /* half-circle cut-outs on the ticket card's tear line */
+  --details-ticket-shadow: drop-shadow(0 12px 24px rgb(90 50 40 / 0.16)) drop-shadow(0 1px 2px rgb(90 50 40 / 0.1));
+  --details-ticket-overlap: 140px; /* how far the ticket card reaches up over the photo */
+  --details-text-width: 620px; /* About / Good to know line length */
+  --details-title-width: 640px;
+  --details-cta-height: 48px;
+  --text-details-title: 48px;
+  --text-details-body: 16px;
+  --text-details-price: 30px;
   --details-hero-ratio-mobile: 4 / 3;
   --details-label-width: 110px; /* "Good to know" labels */
   --details-bar-space: 88px; /* room under the content for the sticky action bar on phones */
@@ -334,6 +354,19 @@
   /* Organizer */
   --create-preview-width: 340px; /* live card preview next to the form */
   --create-button-min: 160px;
+  --create-button-height: 48px; /* Publish / Save draft */
+  --create-head-gap: var(--space-6); /* title block -> form */
+  --create-section-gap: var(--space-5); /* between the white section cards */
+  --create-section-padding: 28px;
+  --create-section-padding-mobile: 20px var(--space-4);
+  --create-price-width: 200px;
+  --create-upload-icon: 48px;
+  --create-check-size: 18px;
+  --text-create-title: 32px;
+  --text-create-lead: 15px;
+  --text-create-section: 18px;
+  --tracking-eyebrow: 0.06em; /* small uppercase labels ("Live preview") */
+  --color-create-divider: #ebeae7; /* under section headings */
 
   /* Auth + onboarding (OnboardingShell) */
   --shell-card-width: 480px;
