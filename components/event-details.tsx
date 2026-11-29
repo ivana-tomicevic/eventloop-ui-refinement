@@ -8,7 +8,6 @@ import {
   ExternalLink,
   Bookmark,
   Languages,
-  MapPin,
   Ticket,
 } from "lucide-react";
 import SiteNav from "./site-nav";
@@ -77,6 +76,16 @@ export default function EventDetails({ id }: { id: string }) {
   /** Started or ended events can't be booked any more. */
   const timing = eventTiming(event);
   const description = event.description || event.summary;
+  // Tags that repeat the category ("Social", "Sport" for Sports) or the price ("Free") are already shown above.
+  const singular = (word: string) => word.toLowerCase().replace(/s$/, "");
+  const shownAbove = new Set(
+    [...eventCategory(event).split(/[^\p{L}]+/u), event.category || "", "free"]
+      .filter(Boolean)
+      .map(singular),
+  );
+  const tags = (event.tags || []).filter(
+    (tag) => !shownAbove.has(singular(tag)),
+  );
   const place =
     event.address ||
     [event.venue, event.neighbourhood].filter(Boolean).join(", ") ||
@@ -127,119 +136,132 @@ export default function EventDetails({ id }: { id: string }) {
   return (
     <main className="event-details-page">
       <SiteNav showSearch={false} />
-      <article className="el-details">
-        <div className="el-details__hero">
-          <Image
-            src={eventImage(event)}
-            alt={eventImageAlt(event)}
-            fill
-            sizes="(max-width: 1040px) 100vw, 1040px"
-            className="object-cover"
-            // A missing photo leaves the placeholder behind it visible.
-            onError={(e) => {
-              e.currentTarget.style.visibility = "hidden";
-            }}
-            preload
-          />
-          <a className="el-details__back" href="/" aria-label="Back to Explore">
-            <ArrowLeft aria-hidden="true" />
-          </a>
-          <button
-            className={
-              "el-card__save" + (saved ? " el-card__save--active" : "")
-            }
-            type="button"
-            aria-label={
-              saved ? `Remove ${event.title} from saved` : `Save ${event.title}`
-            }
-            aria-pressed={saved}
-            onClick={() => {
-              setSaved(toggleSave(event.id).includes(String(event.id)));
-            }}
-          >
-            <Bookmark
-              size={17}
-              strokeWidth={2}
-              fill={saved ? "currentColor" : "none"}
-              aria-hidden="true"
-            />
-          </button>
+      {/* Photo across the whole width; category, title and place sit on it */}
+      <header className="el-details__hero">
+        <Image
+          src={eventImage(event)}
+          alt={eventImageAlt(event)}
+          fill
+          sizes="100vw"
+          className="object-cover"
+          // A missing photo leaves the placeholder behind it visible.
+          onError={(e) => {
+            e.currentTarget.style.visibility = "hidden";
+          }}
+          preload
+        />
+        <div className="el-details__hero-in">
+          <div className="el-details__hero-bar">
+            <a
+              className="el-details__back"
+              href="/"
+              aria-label="Back to Explore"
+            >
+              <ArrowLeft aria-hidden="true" />
+            </a>
+            <button
+              className={
+                "el-card__save" + (saved ? " el-card__save--active" : "")
+              }
+              type="button"
+              aria-label={
+                saved
+                  ? `Remove ${event.title} from saved`
+                  : `Save ${event.title}`
+              }
+              aria-pressed={saved}
+              onClick={() => {
+                setSaved(toggleSave(event.id).includes(String(event.id)));
+              }}
+            >
+              <Bookmark
+                size={17}
+                strokeWidth={2}
+                fill={saved ? "currentColor" : "none"}
+                aria-hidden="true"
+              />
+            </button>
+          </div>
+          <div className="el-details__head">
+            <p className="el-details__category">{eventCategory(event)}</p>
+            <h1 className="el-details__title">{event.title}</h1>
+            <p className="el-details__place">
+              {eventLocation(event)}
+              {!event.online && mapUrl && (
+                <a
+                  className="el-details__map"
+                  href={mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Open map <ExternalLink aria-hidden="true" />
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              )}
+            </p>
+            {hostName(event) && (
+              <p className="el-details__host">Hosted by {hostName(event)}</p>
+            )}
+          </div>
         </div>
+      </header>
 
+      <article className="el-details">
         <div className="el-details__layout">
           <div className="el-details__main">
-            <header className="el-details__head">
-              <p className="el-details__category">{eventCategory(event)}</p>
-              <h1 className="el-details__title">{event.title}</h1>
-              <p className="el-details__place">
-                <MapPin aria-hidden="true" />
-                {eventLocation(event)}
-                {!event.online && mapUrl && (
-                  <a
-                    className="el-details__map"
-                    href={mapUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Open map <ExternalLink aria-hidden="true" />
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                )}
-              </p>
-              {hostName(event) && (
-                <p className="el-details__host">Hosted by {hostName(event)}</p>
-              )}
-            </header>
+            {description && (
+              <section
+                className="el-details__section"
+                aria-labelledby="about-title"
+              >
+                <h2 id="about-title">About</h2>
+                <p className="el-details__text">{description}</p>
+                {tags.length ? (
+                  <ul className="el-details__tags" aria-label="Tags">
+                    {tags.map((tag) => (
+                      <li key={tag}>{tag}</li>
+                    ))}
+                  </ul>
+                ) : null}
+              </section>
+            )}
 
             <section
-              className="el-details__card"
+              className="el-details__section"
               aria-labelledby="good-title"
             >
-              <h2 id="good-title" className="sr-only">
-                Good to know
-              </h2>
-              <dl className="el-details__info">
+              <h2 id="good-title">Good to know</h2>
+              <dl className="el-details__facts-list">
                 {info.map(({ icon: Icon, label, value }) => (
                   <div key={label}>
-                    <span className="el-details__info-icon" aria-hidden="true">
-                      <Icon />
-                    </span>
-                    <dt>{label}</dt>
+                    <dt>
+                      <Icon aria-hidden="true" />
+                      {label}
+                    </dt>
                     <dd>{value}</dd>
                   </div>
                 ))}
               </dl>
             </section>
-
-            {description && (
-              <section
-                className="el-details__card"
-                aria-labelledby="about-title"
-              >
-                <h2 id="about-title" className="el-details__card-title">
-                  About
-                </h2>
-                <p className="el-details__text">{description}</p>
-              </section>
-            )}
           </div>
 
-          {/* Price + main action. Desktop: a sticky ticket card. Phones: only the bar stuck to the bottom. */}
+          {/* Price + main action. Desktop: a ticket card floating over the photo's bottom edge.
+              Phones: only the bar stuck to the bottom of the screen. */}
           <aside className="el-details__ticket" aria-label="Tickets">
             <p className="el-details__ticket-price">
               <span className="el-card__price">{free ? "Free" : price}</span>
               {!free && <span className="el-details__per">per ticket</span>}
             </p>
-            <ul className="el-details__ticket-facts">
-              <li>
-                <CalendarDays aria-hidden="true" />
-                {eventDate(event)}
-              </li>
-              <li>
-                <MapPin aria-hidden="true" />
-                {eventLocation(event)}
-              </li>
-            </ul>
+            <dl className="el-details__ticket-facts">
+              <div>
+                <dt>Date</dt>
+                <dd>{eventDate(event)}</dd>
+              </div>
+              <div>
+                <dt>Place</dt>
+                <dd>{event.neighbourhood || eventLocation(event)}</dd>
+              </div>
+            </dl>
             <div className="el-details__action">
               <span className="el-card__price el-feat__price el-details__bar-price">
                 {free ? "Free" : price}
