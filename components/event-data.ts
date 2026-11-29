@@ -37,11 +37,9 @@ const dayFmt=new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',mont
 const euro=new Intl.NumberFormat('en-GB',{style:'currency',currency:'EUR',minimumFractionDigits:0,maximumFractionDigits:0})
 const euroCents=new Intl.NumberFormat('en-GB',{style:'currency',currency:'EUR'})
 const startOfDay=(d:Date)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()
-/** "Tonight · 20:00", "Today · 12:00", "Tomorrow · 19:30", otherwise "Sat 29 Nov · 21:00" (en-GB, 24h).
- *  Same word as the Explore header: "Tonight" only from 17:00 (before that the header reads "Today"),
- *  and only for events from 17:00. */
-export function formatEventDate(date:Date,now=new Date()){const days=Math.round((startOfDay(date)-startOfDay(now))/86400000);const label=days===0?(date.getHours()>=17&&now.getHours()>=17?'Tonight':'Today'):days===1?'Tomorrow':dayFmt.format(date).replace(',','');return `${label} · ${timeFmt.format(date)}`}
-/** True when the event starts today from 17:00: its date chip gets the peach "hot" background. */
+/** "Tonight · 20:00", "Today · 12:00", "Tomorrow · 19:30", otherwise "Sat 29 Nov · 21:00" (en-GB, 24h). */
+export function formatEventDate(date:Date,now=new Date()){const days=Math.round((startOfDay(date)-startOfDay(now))/86400000);const label=days===0?(date.getHours()>=17?'Tonight':'Today'):days===1?'Tomorrow':dayFmt.format(date).replace(',','');return `${label} · ${timeFmt.format(date)}`}
+/** True when the event starts today from 17:00 — the same rule that labels it "Tonight". */
 export function isTonight(event:EventRecord,now=new Date()){if(!event.start)return false;const d=new Date(event.start);return !Number.isNaN(d.getTime())&&startOfDay(d)===startOfDay(now)&&d.getHours()>=17}
 /** An event without a duration counts as 2 hours long. Explore keeps a started event for 2 hours. */
 export const DEFAULT_DURATION_MIN=120
