@@ -51,7 +51,7 @@
   --color-illus-bear: #c9a38f;
   --illus-width: 440px; /* desktop */
   --illus-width-tablet: 300px; /* 640-1024px */
-  --search-bar-height: 76px; /* Explore search bar (desktop) */
+  --search-bar-height: 64px; /* Explore search bar (desktop) */
   --search-overhang: 0px; /* Explore search bar reaches this far past the column on each side; 0 = sits on the column like everything else */
   --search-overhang-edge: 16px; /* ...but always keeps at least this much room to the screen edge (1200-1280px) */
   --search-seg-min-width: 128px; /* When / Area / Vibe segments, so the bar doesn't jump as values change */

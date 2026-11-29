@@ -383,9 +383,12 @@
   height: var(--tap-min);
   transform: translateY(-50%);
 }
-/* Wide screens: the chips stay left-aligned under the search (natural widths, 8px apart),
-   so they read as its shortcuts. Narrower: the scrolling row above. */
+/* Wide screens: the chips spread from the search's left edge to its right edge
+   (natural widths, at least 8px apart). Narrower: the scrolling row above. */
 @media (min-width: 1024px) {
+  .el-category-row {
+    justify-content: space-between;
+  }
   .el-category-row .el-vibe {
     white-space: nowrap;
   }
