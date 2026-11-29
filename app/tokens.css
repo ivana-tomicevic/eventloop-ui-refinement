@@ -297,8 +297,8 @@
   --card-media-ratio: 16 / 10;
   --card-padding: 14px 16px 16px;
   --card-inset: 10px; /* date chip and heart, from the image edge */
-  --card-save-size: 34px;
-  --card-save-icon: 17px;
+  --card-save-size: 28px; /* visible circle; the tap area stays --tap-min (44px) */
+  --card-save-icon: 15px;
   --card-line-gap: 3px; /* category -> title -> location */
   --card-meta-gap: 14px; /* location -> price row */
   --chip-padding: 4px 10px;

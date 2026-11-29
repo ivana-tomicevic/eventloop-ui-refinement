@@ -99,7 +99,7 @@
   color: var(--color-text);
   cursor: pointer;
 }
-/* 44x44 touch target around the 34px circle */
+/* 44x44 touch target around the smaller visible circle */
 .el-card__save::after {
   content: "";
   position: absolute;
