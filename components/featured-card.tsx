@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { Bookmark } from "lucide-react";
+import { Bookmark, Languages } from "lucide-react";
 import {
   bookingLabel,
   eventCategory,
@@ -65,6 +65,13 @@ export default function FeaturedCard({
           <p className="el-card__category">{eventCategory(event)}</p>
           <h3 className="el-card__title el-feat__title">{event.title}</h3>
           <p className="el-card__meta el-feat__meta">{eventLocation(event)}</p>
+          {event.language && (
+            <p className="el-card__lang el-feat__lang">
+              <Languages aria-hidden="true" />
+              <span className="sr-only">Language: </span>
+              {event.language}
+            </p>
+          )}
           {description && <p className="el-feat__desc">{description}</p>}
           <div className="el-card__footer">
             {/* The price ("Free" or "€18") is the strongest thing in the footer: bold, tabular, 22px */}

@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { Bookmark } from "lucide-react";
+import { Bookmark, Languages } from "lucide-react";
 import {
   eventCategory,
   eventDate,
@@ -77,6 +77,13 @@ export default function EventCard({
           <div className="el-card__footer">
             {/* "Free" or "€18": the same bold ink price either way */}
             <span className="el-card__price">{price}</span>
+            {event.language && (
+              <span className="el-card__lang">
+                <Languages aria-hidden="true" />
+                <span className="sr-only">Language: </span>
+                {event.language}
+              </span>
+            )}
           </div>
           {note && <p className="el-card__note">{note}</p>}
         </div>

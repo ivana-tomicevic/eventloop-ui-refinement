@@ -45,6 +45,8 @@ import {
 const VIEW_KEY = "eventloop-view";
 /** The Area segment's value when no neighbourhood is picked. */
 const ALL_MADRID = "All Madrid";
+/** Words the text search skips, so "jazz and wine" doesn't need the word "and" on the event. */
+const FILLER_WORDS = new Set(["and", "the", "for", "with", "near", "some", "any", "event", "events"]);
 type SegmentOption = {
   value: string;
   label: string;
@@ -408,11 +410,24 @@ export default function EventloopScreen({
       e.location,
       e.venue,
       e.neighbourhood,
+      e.language,
       ...(e.tags || []),
     ]
       .filter(Boolean)
       .join(" ")
       .toLowerCase();
+  /** Every word of the query has to appear somewhere on the event ("chill jazz" = chill AND jazz).
+   *  Words under 3 letters and filler words ("and", "the", ...) are skipped. */
+  const matchesQuery = (e: EventRecord, query: string) => {
+    const text = searchable(e);
+    return query
+      .toLowerCase()
+      .split(/[^\p{L}\p{N}]+/u)
+      .filter((word) => word.length > 2 && !FILLER_WORDS.has(word))
+      .every((word) => text.includes(word));
+  };
+  /** What the results are for, shown above them: the typed search, or one handed over with ?q=. */
+  const query = (activeVibe || search).trim();
   /** How many events each day filter has (ignoring vibe and search) — the empty state points to a busy day. */
   const dayCounts = useMemo(() => {
     const now = new Date();
@@ -452,6 +467,21 @@ export default function EventloopScreen({
     setCategory("");
     setArea("");
   };
+  /** Everything that narrows the list right now: the search, a day other than the one Explore
+   *  opened on, an area, a category and a vibe. "Clear all" resets them in one go. */
+  const activeFilters = [
+    query && `\u201c${query}\u201d`,
+    timeFilter !== defaultTime && activeTime.label,
+    area,
+    CATEGORIES.find((c) => c.id === category)?.label,
+    picked?.label,
+  ].filter(Boolean) as string[];
+  const clearAll = () => {
+    clearSearch();
+    clearChips();
+    setTimeFilter(defaultTime);
+    if (picked) pickVibe("");
+  };
   // Single choice: another chip replaces it, the selected one switches it off.
   const toggleCategoryChip = (id: string) =>
     setCategory((c) => (c === id ? "" : id));
@@ -488,15 +518,11 @@ export default function EventloopScreen({
           (!category || e.category === category) &&
           (!area || e.neighbourhood === area) &&
           (!picked || hasVibe(e, picked.id, now)) &&
-          (!search || searchable(e).includes(search.toLowerCase())) &&
-          (!activeVibe ||
-            activeVibe
-              .toLowerCase()
-              .split(/[^\p{L}\p{N}]+/u)
-              .some((word) => word.length > 2 && searchable(e).includes(word))),
+          (!search || matchesQuery(e, search)) &&
+          (!activeVibe || matchesQuery(e, activeVibe)),
       )
       .sort((a, b) => startOf(a) - startOf(b));
-    // searchable only reads the event
+    // matchesQuery only reads the event
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     events,
@@ -558,7 +584,7 @@ export default function EventloopScreen({
     : savedOnly
     ? {
         title: "No saved events yet.",
-        text: "Tap the heart on any event to keep it here.",
+        text: "Tap the bookmark on any event to keep it here.",
         action: { label: "Explore events", href: "/" },
       }
     : search || activeVibe
@@ -707,7 +733,7 @@ export default function EventloopScreen({
                 autoComplete="off"
                 value={vibe}
                 onChange={(e) => setVibe(e.target.value)}
-                placeholder='Try "chill jazz, free entry"'
+                placeholder='Try "chill jazz" or "free rooftop"'
               />
             </div>
             <div className="el-search-card__segs">
@@ -784,6 +810,28 @@ export default function EventloopScreen({
                 {v.label}
               </button>
             ))}
+          </div>
+        )}
+        {/* What the results below are for: the search the person ran and the filters that are on,
+            with one "Clear all" for the lot. */}
+        {loaded && activeFilters.length > 0 && (
+          <div className="el-results-for" role="status">
+            <p>
+              {query ? (
+                <>
+                  Results for <strong>&ldquo;{query}&rdquo;</strong>
+                  {activeFilters.length > 1 &&
+                    ` \u00b7 ${activeFilters.slice(1).join(" \u00b7 ")}`}
+                </>
+              ) : (
+                <>
+                  Filtered by <strong>{activeFilters.join(" \u00b7 ")}</strong>
+                </>
+              )}
+            </p>
+            <button type="button" className="el-sec__clear" onClick={clearAll}>
+              Clear all
+            </button>
           </div>
         )}
         {/* First section: "Starting soon / Next up / Best match" in the List, or the Timeline on

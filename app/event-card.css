@@ -170,6 +170,25 @@
   line-height: 1.2;
 }
 
+/* "Spanish & English": quiet line with a languages icon (right of the price; under the
+   location on the featured card). Shown only when the event has a language. */
+.el-card__lang {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  margin-left: var(--space-2);
+  color: var(--color-text-secondary);
+  font-size: var(--text-meta);
+  font-weight: var(--font-weight-medium);
+  text-align: right;
+}
+.el-card__lang svg {
+  flex-shrink: 0;
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+}
+
 /* Optional bottom row inside the card, outside the link (organizer status + actions) */
 .el-card__actions {
   display: flex;
