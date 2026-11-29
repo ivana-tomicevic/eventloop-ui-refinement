@@ -236,45 +236,31 @@
   margin: 0;
   padding: 0;
 }
-.el-create__vibes .el-vibe {
-  border-color: var(--color-create-line);
+.el-create__vibes .el-vibe,
+.el-shell__chips .el-vibe {
+  border-color: var(--color-border-strong);
   background: var(--color-surface);
   box-shadow: none;
   color: var(--color-text);
 }
-.el-create__vibes .el-vibe svg {
+.el-create__vibes .el-vibe svg,
+.el-shell__chips .el-vibe svg {
   color: var(--color-text);
 }
-.el-create__vibes .el-vibe:hover {
-  border-color: var(--color-create-line-hover);
+.el-create__vibes .el-vibe:hover,
+.el-shell__chips .el-vibe:hover {
+  border-color: var(--color-border-strong-hover);
 }
 /* Selected category: ink, like every other selected filter */
-.el-create__vibes .el-vibe[aria-pressed="true"] {
+.el-create__vibes .el-vibe[aria-pressed="true"],
+.el-shell__chips .el-vibe[aria-pressed="true"] {
   border-color: var(--color-brand);
   background: var(--color-brand);
   color: var(--color-on-brand);
 }
-.el-create__vibes .el-vibe[aria-pressed="true"] svg {
+.el-create__vibes .el-vibe[aria-pressed="true"] svg,
+.el-shell__chips .el-vibe[aria-pressed="true"] svg {
   color: var(--color-on-brand);
-}
-/* Fields: white with a clear neutral border on the white card; ink border on focus */
-.el-create .el-join__field :is(input, select, textarea) {
-  border-color: var(--color-create-line);
-  background: var(--color-surface);
-}
-.el-create .el-join__field :is(input, select, textarea):hover:not(:disabled) {
-  border-color: var(--color-create-line-hover);
-  background: var(--color-surface);
-}
-.el-create .el-join__field :is(input, select, textarea):focus-visible {
-  border-color: var(--color-brand);
-  box-shadow: 0 0 0 1px var(--color-brand);
-}
-.el-create .el-join__field :is(input, select, textarea)[aria-invalid="true"] {
-  border-color: var(--color-error-border);
-}
-.el-create .el-join__field input:-webkit-autofill {
-  box-shadow: 0 0 0 1000px var(--color-surface) inset;
 }
 /* Price: narrower field with a "€" inside */
 .el-create__price {
@@ -303,7 +289,7 @@
   align-items: center;
   gap: var(--space-4);
   padding: var(--space-4);
-  border: 1px dashed var(--color-create-line-hover);
+  border: 1px dashed var(--color-border-strong-hover);
   border-radius: var(--radius-card);
   background: var(--color-surface);
   color: var(--color-text);
@@ -380,7 +366,7 @@
 }
 .el-create__draft {
   min-height: var(--create-button-height);
-  border-color: var(--color-create-line-hover);
+  border-color: var(--color-border-strong-hover);
 }
 .el-create__draft:hover {
   background: var(--color-hover-warm);
@@ -482,14 +468,14 @@
   align-items: flex-start;
   gap: var(--space-3);
   padding: var(--space-4);
-  border: 1px solid var(--color-create-line);
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-card);
   background: var(--color-surface);
   color: var(--color-text);
   cursor: pointer;
 }
 .el-create__check:hover {
-  border-color: var(--color-create-line-hover);
+  border-color: var(--color-border-strong-hover);
 }
 .el-create__check:has(input:checked) {
   border-color: var(--color-brand);

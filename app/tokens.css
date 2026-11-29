@@ -66,7 +66,10 @@
 
   /* Borders: warm neutrals that sit with the blush page (were cold greys #ece9e4 / #d9d4cc) */
   --color-border: #eadfd8; /* dividers, card and section lines */
-  --color-border-strong: #dccbc2; /* inputs, secondary buttons */
+  /* Inputs, chips, secondary buttons: a clear neutral line (no peach), so white fields and chips
+     read on white cards and on the peach page. Non-text. */
+  --color-border-strong: #d4d2ce;
+  --color-border-strong-hover: #a9a6a0;
 
   /* Brand = ink: primary buttons, selected segments/filters, active items */
   --color-brand: #15141a;
@@ -89,7 +92,8 @@
   --color-error: #c4282d;
   --color-error-border: #e5484d; /* input border in the error state (non-text) */
 
-  /* Input fields: filled at rest, white with a muted border on focus */
+  /* Input fields are white with --color-border-strong. --color-field is now only a quiet fill
+     (photo placeholder, icon tiles, disabled buttons). */
   --color-field: #f6f4f0;
   --color-field-hover: #f1eee9;
 
@@ -342,10 +346,6 @@
   --text-create-lead: 15px;
   --text-create-section: 18px;
   --tracking-eyebrow: 0.06em; /* small uppercase labels ("Live preview") */
-  /* Create an event: white fields and chips with a clear neutral border, so they don't melt into the
-     peach page and the warm card shadow (non-text borders; ink text on white stays 18.3:1). */
-  --color-create-line: #d4d2ce; /* field, chip and drop-zone borders (neutral) */
-  --color-create-line-hover: #a9a6a0;
   --color-create-divider: #ebeae7; /* under section headings */
 
   /* Auth + onboarding (OnboardingShell) */
