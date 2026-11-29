@@ -82,6 +82,12 @@
   background: var(--color-live);
   color: var(--color-on-live);
 }
+/* Already started: a calm white chip. Lime stays for what is about to start ("In 40 min",
+   "Starting now"), so it still means "hurry". */
+.el-card__chip--started {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
 
 .el-card__save {
   position: absolute;

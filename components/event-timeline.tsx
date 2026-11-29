@@ -103,7 +103,12 @@ export default function EventTimeline({
                   .join(" · ")}
               </span>
               {live && (
-                <span className="el-card__chip el-card__chip--live el-tl-card__chip">
+                <span
+                  className={
+                    "el-card__chip el-card__chip--live el-tl-card__chip" +
+                    (live.startsWith("Started") ? " el-card__chip--started" : "")
+                  }
+                >
                   {live}
                 </span>
               )}

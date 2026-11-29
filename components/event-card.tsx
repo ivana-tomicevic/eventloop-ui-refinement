@@ -61,7 +61,8 @@ export default function EventCard({
             className={
               "el-card__chip" +
               (live
-                ? " el-card__chip--live"
+                ? " el-card__chip--live" +
+                  (live.startsWith("Started") ? " el-card__chip--started" : "")
                 : isTonight(event)
                   ? " el-card__chip--hot"
                   : "")

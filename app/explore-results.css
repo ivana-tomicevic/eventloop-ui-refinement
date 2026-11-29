@@ -425,6 +425,10 @@
 .el-card__save.el-tl-card__save svg {
   filter: none;
 }
+/* Timeline cards are white: the calm "Started" chip uses the soft warm fill there */
+.el-card__chip--started.el-tl-card__chip {
+  background: var(--color-brand-soft);
+}
 /* Nothing on tonight */
 .el-tl-empty {
   padding: var(--empty-padding);
