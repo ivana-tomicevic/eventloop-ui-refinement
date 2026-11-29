@@ -193,7 +193,7 @@ export default function CreateEventPage() {
   const free = form.price.trim() !== "" && priceNumber(form.price) === 0;
 
   return (
-    <main className="event-details-page">
+    <main className="event-details-page el-create-page">
       <OrganizerNav />
       <div className="el-org">
         <a className="el-details__map el-create__back" href="/organizer">

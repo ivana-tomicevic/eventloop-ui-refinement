@@ -342,6 +342,13 @@
   --text-create-lead: 15px;
   --text-create-section: 18px;
   --tracking-eyebrow: 0.06em; /* small uppercase labels ("Live preview") */
+  /* Create an event: neutral layers instead of peach-on-peach, so page, cards and fields separate.
+     Ink on create-page 17.4:1, text-muted 5.0:1, text-secondary 5.8:1. */
+  --color-create-page: #f3f3f1; /* neutral off-white, no peach */
+  --color-create-line: #d4d2ce; /* field, chip and drop-zone borders (neutral) */
+  --color-create-line-hover: #a9a6a0;
+  --color-create-divider: #ebeae7; /* under section headings */
+  --shadow-create-card: 0 1px 2px rgb(21 20 26 / 0.06), 0 4px 16px rgb(21 20 26 / 0.05);
 
   /* Auth + onboarding (OnboardingShell) */
   --shell-card-width: 480px;
