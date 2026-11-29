@@ -330,6 +330,18 @@
   /* Organizer */
   --create-preview-width: 340px; /* live card preview next to the form */
   --create-button-min: 160px;
+  --create-button-height: 48px; /* Publish / Save draft */
+  --create-head-gap: var(--space-6); /* title block -> form */
+  --create-section-gap: var(--space-5); /* between the white section cards */
+  --create-section-padding: 28px;
+  --create-section-padding-mobile: 20px var(--space-4);
+  --create-price-width: 200px;
+  --create-upload-icon: 48px;
+  --create-check-size: 18px;
+  --text-create-title: 32px;
+  --text-create-lead: 15px;
+  --text-create-section: 18px;
+  --tracking-eyebrow: 0.06em; /* small uppercase labels ("Live preview") */
 
   /* Auth + onboarding (OnboardingShell) */
   --shell-card-width: 480px;

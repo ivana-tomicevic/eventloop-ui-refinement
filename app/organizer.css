@@ -153,6 +153,23 @@
 }
 
 /* ---------- Create an event ---------- */
+/* Title + one line, then the form (four white section cards) beside a sticky preview + actions */
+.el-create__head {
+  margin: 0 0 var(--create-head-gap);
+}
+.el-create__title {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--text-create-title);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--tracking-title);
+  line-height: 1.15;
+}
+.el-create__lead {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-create-lead);
+}
 .el-create {
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--create-preview-width);
@@ -160,7 +177,41 @@
   gap: var(--space-6);
 }
 .el-create__form {
-  margin-top: 0;
+  display: grid;
+  gap: var(--create-section-gap);
+}
+.el-create__section {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+  padding: var(--create-section-padding);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+.el-create__section-head {
+  display: grid;
+  gap: var(--space-1);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+.el-create__section-head h2 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--text-create-section);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-title);
+  line-height: 1.3;
+}
+.el-create__section-head p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-body);
+}
+.el-create__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
 }
 .el-create__fieldset {
   display: grid;
@@ -177,68 +228,157 @@
   font-size: var(--text-body);
   font-weight: var(--font-weight-medium);
 }
-/* In the form the chips wrap instead of scrolling (Explore scrolls them on phones). */
+/* In the form the chips wrap instead of scrolling (Explore scrolls them on phones).
+   On the white card they sit on the field colour so they read as options. */
 .el-create .el-create__vibes {
   flex-wrap: wrap;
   overflow: visible;
   margin: 0;
   padding: 0;
 }
+.el-create__vibes .el-vibe {
+  background: var(--color-field);
+  box-shadow: none;
+}
+.el-create__vibes .el-vibe:hover {
+  background: var(--color-field-hover);
+}
+/* Selected category: ink, like every other selected filter */
+.el-create__vibes .el-vibe[aria-pressed="true"] {
+  border-color: var(--color-brand);
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+}
+.el-create__vibes .el-vibe[aria-pressed="true"] svg {
+  color: var(--color-on-brand);
+}
+/* Price: narrower field with a "€" inside */
+.el-create__price {
+  max-width: var(--create-price-width);
+}
+.el-create__affix {
+  position: relative;
+  display: block;
+}
+.el-create__affix > span {
+  position: absolute;
+  top: 50%;
+  left: var(--field-padding-x);
+  color: var(--color-text-secondary);
+  font-size: var(--text-input);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.el-join__field .el-create__affix input {
+  padding-left: calc(var(--field-padding-x) + var(--space-4));
+  font-variant-numeric: tabular-nums;
+}
+/* Cover photo drop zone: icon tile + two lines, on the field colour */
 .el-create__upload {
-  display: grid;
-  justify-items: center;
-  gap: var(--space-1);
-  padding: var(--space-5) var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
   border: 1px dashed var(--color-border-strong);
   border-radius: var(--radius-card);
-  background: var(--color-surface);
+  background: var(--color-field);
   color: var(--color-text);
   cursor: pointer;
+  transition: background var(--field-transition);
+}
+.el-create__upload:hover {
+  background: var(--color-field-hover);
+}
+.el-create__upload-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--create-upload-icon);
+  height: var(--create-upload-icon);
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-chip);
 }
 .el-create__upload svg {
   width: var(--icon-md);
   height: var(--icon-md);
-  color: var(--color-text-secondary);
+  color: var(--color-text);
 }
-.el-create__upload:hover {
-  background: var(--color-brand-soft);
+.el-create__upload-text {
+  display: grid;
+  gap: var(--space-1);
+}
+.el-create__upload-text strong {
+  font-weight: var(--font-weight-semibold);
 }
 /* The real file input is visually hidden; show its focus on the drop zone. */
 .el-join__field:focus-within .el-create__upload {
   box-shadow: var(--shadow-focus);
 }
-.el-create__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-}
-.el-create__publish {
-  border: 0;
-  font: inherit;
-  font-weight: var(--font-weight-medium);
-  cursor: pointer;
-}
-.el-create__publish,
-.el-create__draft {
-  flex: 1 1 var(--create-button-min);
-}
-.el-create__preview {
+
+/* Right column: preview and the two buttons stay in view while the form scrolls */
+.el-create__side {
   position: sticky;
   top: var(--space-5);
   display: grid;
+  gap: var(--space-4);
+}
+.el-create__preview {
+  display: grid;
   gap: var(--space-3);
 }
-.el-create__preview .el-section-label {
+.el-create__eyebrow {
   margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-meta);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+.el-create__actions {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+.el-create__actions [role="alert"]:empty {
+  display: none;
+}
+.el-create__publish {
+  width: 100%;
+  max-width: none;
+  min-height: var(--create-button-height);
+  border: 0;
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+.el-create__draft {
+  min-height: var(--create-button-height);
 }
 
 @media (max-width: 900px) {
   .el-create {
     grid-template-columns: minmax(0, 1fr);
   }
-  .el-create__preview {
+  .el-create__side {
     position: static;
+  }
+  .el-create__preview {
     max-width: var(--create-preview-width);
+  }
+}
+@media (max-width: 560px) {
+  .el-create__section {
+    padding: var(--create-section-padding-mobile);
+  }
+  .el-create__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .el-create__title {
+    font-size: var(--text-page-title-mobile);
   }
 }
 @media (max-width: 720px) {
@@ -309,26 +449,36 @@
   font-size: var(--text-body);
 }
 
-/* "Welcome people coming alone" tick in Create an event */
+/* "Welcome people coming alone" tick in Create an event: a soft row inside the last card */
 .el-create__check {
   display: flex;
   align-items: flex-start;
   gap: var(--space-3);
   padding: var(--space-4);
-  border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
-  background: var(--color-surface);
+  background: var(--color-field);
   color: var(--color-text);
   cursor: pointer;
 }
+.el-create__check:hover {
+  background: var(--color-field-hover);
+}
 .el-create__check input {
-  margin-top: 3px;
+  flex: none;
+  width: var(--create-check-size);
+  height: var(--create-check-size);
+  margin: 1px 0 0;
   accent-color: var(--color-brand);
+  cursor: pointer;
+}
+.el-create__check input:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }
 .el-create__check span {
   display: grid;
   gap: var(--space-1);
 }
 .el-create__check strong {
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-semibold);
 }
