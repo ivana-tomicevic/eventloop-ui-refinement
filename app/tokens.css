@@ -318,8 +318,13 @@
   --feat-title-gap: 6px;
 
   /* Event details */
-  --details-max-width: 760px;
-  --details-hero-ratio: 16 / 9;
+  --details-hero-ratio: 21 / 9; /* wide hero across both columns */
+  --details-aside-width: 340px; /* sticky ticket card */
+  --details-info-icon: 40px; /* icon tile in the When / Duration / Language / Entry grid */
+  --details-cta-height: 48px;
+  --text-details-title: 34px;
+  --text-details-body: 15px;
+  --text-details-price: 28px;
   --details-hero-ratio-mobile: 4 / 3;
   --details-label-width: 110px; /* "Good to know" labels */
   --details-bar-space: 88px; /* room under the content for the sticky action bar on phones */

@@ -2,7 +2,7 @@
 
 .el-details {
   width: 100%;
-  max-width: var(--details-max-width);
+  max-width: var(--page-max-width);
   margin: 0 auto;
   padding: var(--page-padding);
 }
@@ -12,7 +12,7 @@
   position: relative;
   aspect-ratio: var(--details-hero-ratio);
   overflow: hidden;
-  border-radius: var(--radius-card);
+  border-radius: var(--radius-sheet);
   background: var(--photo-placeholder);
 }
 .el-details__back {
@@ -51,34 +51,207 @@
   font-size: var(--text-body);
 }
 
-/* ---------- Category, title, place (same scale as the featured card) ---------- */
-.el-details__head {
-  margin-top: var(--space-5);
+/* ---------- Two columns: content left, sticky ticket card right ---------- */
+.el-details__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--details-aside-width);
+  align-items: start;
+  gap: var(--space-6);
+  margin-top: var(--space-6);
 }
+.el-details__main {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+/* ---------- Category, title, place ---------- */
 .el-details__head :where(p, h1) {
   margin: 0;
 }
 .el-details__category {
-  margin-bottom: var(--card-line-gap);
-  color: var(--color-text-muted);
+  display: inline-block;
+  margin-bottom: var(--space-3);
+  padding: var(--pill-padding);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
   font-size: var(--text-category);
   font-weight: var(--font-weight-medium);
 }
 .el-details__title {
-  margin-bottom: var(--feat-title-gap);
+  margin-bottom: var(--space-2);
   color: var(--color-text);
-  font-size: var(--text-feat-title);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: 0;
-  line-height: 1.25;
+  font-size: var(--text-details-title);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--tracking-title);
+  line-height: 1.15;
 }
 .el-details__place {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-1) var(--space-3);
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  color: var(--color-text-secondary);
+  font-size: var(--text-body);
+}
+.el-details__place > svg {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+}
+.el-details__place .el-details__map {
+  margin-left: var(--space-2);
+}
+.el-details__host {
+  margin-top: var(--space-2);
+  color: var(--color-text-secondary);
+  font-size: var(--text-body);
+}
+
+/* ---------- White cards: info grid and About ---------- */
+.el-details__card {
+  padding: var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+.el-details__card-title {
+  margin: 0 0 var(--space-3);
+  color: var(--color-text);
+  font-size: var(--text-section-head);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-title);
+}
+.el-details__text {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-details-body);
+  line-height: 1.6;
+}
+/* When / Duration / Language / Entry: icon tile, small label, value */
+.el-details__info {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5) var(--space-4);
+  margin: 0;
+}
+.el-details__info > div {
+  display: grid;
+  grid-template-columns: var(--details-info-icon) minmax(0, 1fr);
+  column-gap: var(--space-3);
+  align-items: center;
+  margin: 0;
+}
+.el-details__info-icon {
+  display: grid;
+  grid-row: span 2;
+  place-items: center;
+  width: var(--details-info-icon);
+  height: var(--details-info-icon);
+  border-radius: var(--radius-button);
+  background: var(--color-field);
+  color: var(--color-text);
+}
+.el-details__info-icon svg {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+}
+.el-details__info dt {
   color: var(--color-text-muted);
-  font-size: var(--text-feat-meta);
+  font-size: var(--text-meta);
+}
+.el-details__info dd {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--text-body);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* ---------- Ticket card (desktop) ---------- */
+.el-details__ticket {
+  position: sticky;
+  top: var(--space-5);
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+.el-details__ticket-price {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: 0;
+}
+.el-details__ticket-price .el-card__price {
+  font-size: var(--text-details-price);
+}
+.el-details__per {
+  color: var(--color-text-muted);
+  font-size: var(--text-body);
+}
+.el-details__ticket-facts {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-4) 0;
+  border-block: 1px solid var(--color-border);
+  list-style: none;
+}
+.el-details__ticket-facts li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text);
+  font-size: var(--text-body);
+}
+.el-details__ticket-facts svg {
+  flex: none;
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+  color: var(--color-text-secondary);
+}
+.el-details__action {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+/* The price inside the action is only for the phone bar; the card shows it at the top. */
+.el-details__bar-price {
+  display: none;
+}
+.el-details__ticket .el-details__cta {
+  flex: 1;
+  min-height: var(--details-cta-height);
+  font-weight: var(--font-weight-semibold);
+}
+.el-details__map {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  border-radius: var(--space-1);
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.el-details__map svg {
+  width: var(--text-meta);
+  height: var(--text-meta);
+}
+.el-details__map:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Main button ---------- */
+.el-details__cta {
+  flex: 1;
+  min-height: var(--details-cta-height);
+  font-weight: var(--font-weight-semibold);
 }
 .el-details__map {
   position: relative;
@@ -168,68 +341,6 @@
   }
 }
 
-/* ---------- About, tags, good to know ---------- */
-.el-details__section {
-  margin-top: var(--section-gap);
-}
-.el-details__section h2 {
-  margin: 0 0 var(--space-3);
-  color: var(--color-text);
-  font-size: var(--text-section-label);
-  font-weight: var(--font-weight-medium);
-  letter-spacing: 0;
-}
-.el-details__text {
-  margin: 0;
-  color: var(--color-text-secondary);
-  font-size: var(--text-body);
-  line-height: 1.6;
-}
-.el-details__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin: var(--space-4) 0 0;
-  padding: 0;
-  list-style: none;
-}
-.el-details__tags li {
-  padding: var(--pill-padding);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  color: var(--color-text-secondary);
-  font-size: var(--text-meta);
-}
-.el-details__facts-list {
-  display: grid;
-  gap: var(--space-3);
-  margin: 0;
-}
-.el-details__facts-list > div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1) var(--space-3);
-  margin: 0;
-}
-.el-details__facts-list dt {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-width: var(--details-label-width);
-  color: var(--color-text-muted);
-  font-size: var(--text-body);
-}
-.el-details__facts-list dt svg {
-  width: var(--icon-sm);
-  height: var(--icon-sm);
-}
-.el-details__facts-list dd {
-  margin: 0;
-  color: var(--color-text);
-  font-size: var(--text-body);
-}
-
 /* ---------- Mobile: 4:3 hero, action bar stuck to the bottom ---------- */
 @media (max-width: 720px) {
   .el-details {
@@ -240,6 +351,33 @@
   }
   .el-details__hero {
     aspect-ratio: var(--details-hero-ratio-mobile);
+    border-radius: var(--radius-card);
+  }
+  .el-details__layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    margin-top: var(--space-5);
+  }
+  .el-details__title {
+    font-size: var(--text-page-title-mobile);
+  }
+  .el-details__info {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+  /* Phones: no ticket card, only the bar with price + button stuck to the bottom */
+  .el-details__ticket {
+    position: static;
+    display: block;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .el-details__ticket > :not(.el-details__action) {
+    display: none;
+  }
+  .el-details__bar-price {
+    display: inline;
   }
   .el-details__action {
     position: fixed;
@@ -254,9 +392,19 @@
     background: var(--color-surface);
     box-shadow: var(--shadow-raised);
   }
-  .el-details__cta {
+  .el-details__cta,
+  .el-details__ticket .el-details__cta {
     flex: 1;
+    min-height: var(--tap-min);
     max-width: var(--details-cta-max-mobile);
+  }
+}
+@media (min-width: 721px) and (max-width: 900px) {
+  .el-details__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .el-details__ticket {
+    position: static;
   }
 }
 

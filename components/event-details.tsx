@@ -8,6 +8,7 @@ import {
   ExternalLink,
   Bookmark,
   Languages,
+  MapPin,
   Ticket,
 } from "lucide-react";
 import SiteNav from "./site-nav";
@@ -76,16 +77,6 @@ export default function EventDetails({ id }: { id: string }) {
   /** Started or ended events can't be booked any more. */
   const timing = eventTiming(event);
   const description = event.description || event.summary;
-  // Tags that repeat the category ("Social", "Sport" for Sports) or the price ("Free") are already shown above.
-  const singular = (word: string) => word.toLowerCase().replace(/s$/, "");
-  const shownAbove = new Set(
-    [...eventCategory(event).split(/[^\p{L}]+/u), event.category || "", "free"]
-      .filter(Boolean)
-      .map(singular),
-  );
-  const tags = (event.tags || []).filter(
-    (tag) => !shownAbove.has(singular(tag)),
-  );
   const place =
     event.address ||
     [event.venue, event.neighbourhood].filter(Boolean).join(", ") ||
@@ -93,7 +84,9 @@ export default function EventDetails({ id }: { id: string }) {
   const mapUrl = place
     ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place + ", Madrid")}`
     : "";
-  const goodToKnow = [
+  // The info grid: when first, then whatever the event has.
+  const info = [
+    { icon: CalendarDays, label: "When", value: eventDate(event) },
     event.entry && { icon: Ticket, label: "Entry", value: event.entry },
     event.durationMinutes && {
       icon: Clock3,
@@ -107,6 +100,30 @@ export default function EventDetails({ id }: { id: string }) {
     },
   ].filter(Boolean) as { icon: typeof Ticket; label: string; value: string }[];
 
+  const action =
+    timing.state === "upcoming" ? (
+      <a
+        className="el-details__cta"
+        href={checkoutHref}
+        onClick={(e) => {
+          // Tickets need an account; after signing in they land on checkout.
+          if (!isSignedIn()) {
+            e.preventDefault();
+            window.location.assign(authUrl(checkoutHref));
+          }
+        }}
+      >
+        {bookingLabel(event)}
+      </a>
+    ) : (
+      // Started or over: no booking.
+      <button type="button" className="el-details__cta" disabled>
+        {timing.state === "ended"
+          ? "This event has ended"
+          : "This event has started"}
+      </button>
+    );
+
   return (
     <main className="event-details-page">
       <SiteNav showSearch={false} />
@@ -116,7 +133,7 @@ export default function EventDetails({ id }: { id: string }) {
             src={eventImage(event)}
             alt={eventImageAlt(event)}
             fill
-            sizes="(max-width: 760px) 100vw, 760px"
+            sizes="(max-width: 1040px) 100vw, 1040px"
             className="object-cover"
             // A missing photo leaves the placeholder behind it visible.
             onError={(e) => {
@@ -149,96 +166,88 @@ export default function EventDetails({ id }: { id: string }) {
           </button>
         </div>
 
-        <header className="el-details__head">
-          <p className="el-details__category">{eventCategory(event)}</p>
-          <h1 className="el-details__title">{event.title}</h1>
-          <p className="el-details__place">
-            {eventLocation(event)}
-            {!event.online && mapUrl && (
-              <a
-                className="el-details__map"
-                href={mapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Open map <ExternalLink aria-hidden="true" />
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            )}
-          </p>
-          {hostName(event) && (
-            <p className="el-details__host">Hosted by {hostName(event)}</p>
-          )}
-        </header>
+        <div className="el-details__layout">
+          <div className="el-details__main">
+            <header className="el-details__head">
+              <p className="el-details__category">{eventCategory(event)}</p>
+              <h1 className="el-details__title">{event.title}</h1>
+              <p className="el-details__place">
+                <MapPin aria-hidden="true" />
+                {eventLocation(event)}
+                {!event.online && mapUrl && (
+                  <a
+                    className="el-details__map"
+                    href={mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Open map <ExternalLink aria-hidden="true" />
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                )}
+              </p>
+              {hostName(event) && (
+                <p className="el-details__host">Hosted by {hostName(event)}</p>
+              )}
+            </header>
 
-        <div className="el-details__facts">
-          <p className="el-details__date">
-            <CalendarDays aria-hidden="true" />
-            {eventDate(event)}
-          </p>
-          {/* Price + main action. On phones this bar sticks to the bottom of the screen. */}
-          <div className="el-details__action">
-            <span className="el-card__price el-feat__price">
-              {free ? "Free" : price}
-            </span>
-            {timing.state === "upcoming" ? (
-              <a
-                className="el-details__cta"
-                href={checkoutHref}
-                onClick={(e) => {
-                  // Tickets need an account; after signing in they land on checkout.
-                  if (!isSignedIn()) {
-                    e.preventDefault();
-                    window.location.assign(authUrl(checkoutHref));
-                  }
-                }}
+            <section
+              className="el-details__card"
+              aria-labelledby="good-title"
+            >
+              <h2 id="good-title" className="sr-only">
+                Good to know
+              </h2>
+              <dl className="el-details__info">
+                {info.map(({ icon: Icon, label, value }) => (
+                  <div key={label}>
+                    <span className="el-details__info-icon" aria-hidden="true">
+                      <Icon />
+                    </span>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+
+            {description && (
+              <section
+                className="el-details__card"
+                aria-labelledby="about-title"
               >
-                {bookingLabel(event)}
-              </a>
-            ) : (
-              // Started or over: no booking.
-              <button type="button" className="el-details__cta" disabled>
-                {timing.state === "ended"
-                  ? "This event has ended"
-                  : "This event has started"}
-              </button>
+                <h2 id="about-title" className="el-details__card-title">
+                  About
+                </h2>
+                <p className="el-details__text">{description}</p>
+              </section>
             )}
           </div>
+
+          {/* Price + main action. Desktop: a sticky ticket card. Phones: only the bar stuck to the bottom. */}
+          <aside className="el-details__ticket" aria-label="Tickets">
+            <p className="el-details__ticket-price">
+              <span className="el-card__price">{free ? "Free" : price}</span>
+              {!free && <span className="el-details__per">per ticket</span>}
+            </p>
+            <ul className="el-details__ticket-facts">
+              <li>
+                <CalendarDays aria-hidden="true" />
+                {eventDate(event)}
+              </li>
+              <li>
+                <MapPin aria-hidden="true" />
+                {eventLocation(event)}
+              </li>
+            </ul>
+            <div className="el-details__action">
+              <span className="el-card__price el-feat__price el-details__bar-price">
+                {free ? "Free" : price}
+              </span>
+              {action}
+            </div>
+          </aside>
         </div>
-
-        {description && (
-          <section
-            className="el-details__section"
-            aria-labelledby="about-title"
-          >
-            <h2 id="about-title">About</h2>
-            <p className="el-details__text">{description}</p>
-            {tags.length ? (
-              <ul className="el-details__tags" aria-label="Tags">
-                {tags.map((tag) => (
-                  <li key={tag}>{tag}</li>
-                ))}
-              </ul>
-            ) : null}
-          </section>
-        )}
-
-        {goodToKnow.length > 0 && (
-          <section className="el-details__section" aria-labelledby="good-title">
-            <h2 id="good-title">Good to know</h2>
-            <dl className="el-details__facts-list">
-              {goodToKnow.map(({ icon: Icon, label, value }) => (
-                <div key={label}>
-                  <dt>
-                    <Icon aria-hidden="true" />
-                    {label}
-                  </dt>
-                  <dd>{value}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-        )}
       </article>
     </main>
   );
