@@ -24,10 +24,10 @@
   --page-background: var(--color-page);
 
   /* Explore hero band: no background of its own; navbar, title and illustration sit on the page colour */
-  --hero-band-padding-top: 48px; /* navbar -> heading */
+  --hero-band-padding-top: 64px; /* navbar -> heading */
   --hero-band-padding-top-mobile: 32px;
-  --hero-band-title-gap: 32px; /* title row -> search bar */
-  --hero-band-title-gap-mobile: 24px;
+  --hero-band-title-gap: 48px; /* title row -> search bar */
+  --hero-band-title-gap-mobile: 28px;
 
   /* Madrid: the silhouette colour (small illustration next to the title, and the unused full-bleed
      skyline in components/madrid-skyline.tsx). Decorative, aria-hidden, so no text contrast needed. */
