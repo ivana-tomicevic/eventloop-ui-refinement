@@ -205,6 +205,10 @@
   --shadow-chip: 0 1px 2px rgb(90 50 40 / 0.06);
   /* The bookmark circle on a card photo: a soft ring so it separates from light photos too */
   --shadow-save: 0 0 0 1px rgb(90 50 40 / 0.08), 0 1px 3px rgb(90 50 40 / 0.18);
+  /* The bare card bookmark: white outline with a dark shadow; saved = ink with a white halo */
+  --color-save-icon: #ffffff;
+  --shadow-save-icon: drop-shadow(0 1px 2px rgb(21 20 26 / 0.55));
+  --shadow-save-icon-active: drop-shadow(0 0 1px #ffffff) drop-shadow(0 0 1px #ffffff) drop-shadow(0 1px 2px rgb(21 20 26 / 0.3));
 
   /* shadcn/ui names, mapped onto the tokens above */
   --color-background: var(--color-page);
@@ -297,8 +301,8 @@
   --card-media-ratio: 16 / 10;
   --card-padding: 14px 16px 16px;
   --card-inset: 10px; /* date chip and heart, from the image edge */
-  --card-save-size: 28px; /* visible circle; the tap area stays --tap-min (44px) */
-  --card-save-icon: 15px;
+  --card-save-size: 28px; /* icon box; the tap area stays --tap-min (44px) */
+  --card-save-icon: 22px; /* bare bookmark on the photo, no circle */
   --card-line-gap: 3px; /* category -> title -> location */
   --card-meta-gap: 14px; /* location -> price row */
   --chip-padding: 4px 10px;

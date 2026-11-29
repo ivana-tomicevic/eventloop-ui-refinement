@@ -418,6 +418,13 @@
   right: auto;
   flex: none;
 }
+/* Timeline: the bookmark sits on the white card, not on a photo: ink outline, no shadow */
+.el-card__save.el-tl-card__save {
+  color: var(--color-text);
+}
+.el-card__save.el-tl-card__save svg {
+  filter: none;
+}
 /* Nothing on tonight */
 .el-tl-empty {
   padding: var(--empty-padding);

@@ -93,13 +93,12 @@
   height: var(--card-save-size);
   padding: 0;
   border: 0;
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-save);
-  color: var(--color-text);
+  border-radius: var(--radius-button);
+  background: transparent; /* no circle: just the bookmark on the photo */
+  color: var(--color-save-icon);
   cursor: pointer;
 }
-/* 44x44 touch target around the smaller visible circle */
+/* 44x44 touch target around the icon */
 .el-card__save::after {
   content: "";
   position: absolute;
@@ -112,12 +111,16 @@
 .el-card__save svg {
   width: var(--card-save-icon);
   height: var(--card-save-icon);
+  /* A soft shadow keeps the white outline readable on light photos */
+  filter: var(--shadow-save-icon);
 }
-/* Saved: the same bookmark filled with ink (fill="currentColor") on a soft peach circle, so a row of
-   saved cards stays light. Ink on peach 14.8:1. No red: coral is for urgency only. */
+/* Saved: the bookmark turns solid ink (fill="currentColor"). A thin white halo keeps it visible
+   on dark photos. */
 .el-card__save--active {
-  background: var(--color-saved-bg);
   color: var(--color-text);
+}
+.el-card__save--active svg {
+  filter: var(--shadow-save-icon-active);
 }
 .el-card__save:focus-visible {
   outline: 2px solid var(--color-focus);
