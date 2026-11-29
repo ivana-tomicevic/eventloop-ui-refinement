@@ -153,11 +153,6 @@
 }
 
 /* ---------- Create an event ---------- */
-/* The page itself: a neutral off-white, so white cards and fields stand apart (not peach on peach) */
-.el-create-page {
-  min-height: 100vh;
-  background: var(--color-create-page);
-}
 /* Title + one line, then the form (four white section cards) beside a sticky preview + actions */
 .el-create__head {
   margin: 0 0 var(--create-head-gap);
@@ -192,7 +187,7 @@
   padding: var(--create-section-padding);
   border-radius: var(--radius-card);
   background: var(--color-surface);
-  box-shadow: var(--shadow-create-card);
+  box-shadow: var(--shadow-card);
 }
 .el-create__section-head {
   display: grid;
@@ -325,7 +320,7 @@
   width: var(--create-upload-icon);
   height: var(--create-upload-icon);
   border-radius: var(--radius-button);
-  background: var(--color-create-page);
+  background: var(--color-field);
 }
 .el-create__upload svg {
   width: var(--icon-md);
@@ -369,7 +364,7 @@
   padding: var(--space-4);
   border-radius: var(--radius-card);
   background: var(--color-surface);
-  box-shadow: var(--shadow-create-card);
+  box-shadow: var(--shadow-card);
 }
 .el-create__actions [role="alert"]:empty {
   display: none;
@@ -388,7 +383,7 @@
   border-color: var(--color-create-line-hover);
 }
 .el-create__draft:hover {
-  background: var(--color-create-page);
+  background: var(--color-hover-warm);
 }
 
 @media (max-width: 900px) {
