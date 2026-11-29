@@ -189,6 +189,80 @@
     max-width: var(--illus-width-tablet);
   }
 }
+/* Explore hero: a bigger, tighter title; "Don't stay in." in ink on a peach marker stroke
+   (the same peach as the "Tonight" chip), and a small live line above it. */
+.el-hero-band .el-hero h1,
+.el-hero-band .el-hero__aside {
+  font-size: var(--text-explore-hero);
+  letter-spacing: var(--tracking-explore-hero);
+  line-height: var(--line-height-explore-hero);
+}
+.el-hero-band .el-hero__aside {
+  display: inline;
+  margin-left: calc(-1 * var(--space-1));
+  padding: 0 var(--space-1);
+  background: linear-gradient(
+    transparent 58%,
+    var(--color-hot) 58%,
+    var(--color-hot) 92%,
+    transparent 92%
+  );
+  color: var(--color-text);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.el-hero__eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  margin: 0 0 var(--hero-eyebrow-gap);
+  color: var(--color-text-secondary);
+  font-size: var(--text-hero-eyebrow);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.2;
+}
+.el-hero__eyebrow strong {
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+}
+.el-hero__eyebrow-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: currentColor;
+  opacity: 0.5;
+}
+@media (min-width: 721px) and (max-width: 1024px) {
+  .el-hero-band .el-hero h1,
+  .el-hero-band .el-hero__aside {
+    font-size: var(--text-explore-hero-tablet);
+  }
+}
+@media (max-width: 720px) {
+  .el-hero-band .el-hero h1,
+  .el-hero-band .el-hero__aside {
+    font-size: var(--text-explore-hero-mobile);
+  }
+  .el-hero__eyebrow {
+    font-size: var(--text-hero-eyebrow-mobile);
+  }
+}
+/* Laptops: Madrid stands on the search bar. The title and the illustration sit on the bottom of the
+   row, and the illustration drops by its ground's height (49 of 250 in the viewBox), so the ground
+   line lands on the search bar's top edge. */
+@media (min-width: 1025px) {
+  .el-hero-row {
+    align-items: flex-end;
+    margin-bottom: 0;
+  }
+  .el-hero-row .el-hero {
+    margin-bottom: var(--hero-band-title-gap);
+  }
+  .el-hero-row .el-madrid-illus {
+    margin-bottom: calc(-1 * var(--illus-width) * 49 / 680 - 1px);
+  }
+}
 /* Phones: no illustration, the title takes the full width */
 @media (max-width: 639px) {
   .el-madrid-illus {

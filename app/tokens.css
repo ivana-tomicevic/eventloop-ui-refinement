@@ -49,7 +49,11 @@
   --color-illus-coral: #f8b79a;
   --color-illus-blush: #e0a9be;
   --color-illus-bear: #c9a38f;
-  --illus-width: 440px; /* desktop */
+  /* Night version (from 17:00 to 06:00): the sun turns into a pale moon, a few stars, lit windows */
+  --color-illus-moon: #fdf1cf;
+  --color-illus-moon-glow: #f2efe8;
+  --color-illus-window: #ffd98a;
+  --illus-width: 560px; /* desktop: its ground line sits on the search bar's top edge */
   --illus-width-tablet: 300px; /* 640-1024px */
   --search-bar-height: 64px; /* Explore search bar (desktop) */
   --search-overhang: 0px; /* Explore search bar reaches this far past the column on each side; 0 = sits on the column like everything else */
@@ -175,7 +179,8 @@
   --text-section-label: 15px; /* small section headings ("Preview" in Create an event) */
   --tracking-title: -0.4px;
   /* One header for every Explore section (title + right slot, then the sub line) */
-  --text-section-head: 19px;
+  --text-section-head: 22px;
+  --tracking-section-head: -0.015em;
   --line-height-section-head: 1.25;
   --text-section-sub: 13px;
   --section-sub-gap: 3px; /* title -> sub line */
@@ -303,6 +308,9 @@
 
   /* Event card (docs/explore-reference.html) */
   --card-media-ratio: 16 / 10;
+  --card-grid-media-ratio: 16 / 9; /* event cards in the grid: a bit lower, so the text gets room */
+  --grid-gap-x: 28px;
+  --grid-gap-y: 32px;
   --card-padding: 14px 16px 16px;
   --card-inset: 10px; /* date chip and heart, from the image edge */
   --card-save-size: 28px; /* icon box; the tap area stays --tap-min (44px) */
@@ -384,6 +392,15 @@
   --line-height-hero-aside: 1.05;
   --line-height-hero: 1.05;
   --tracking-hero: -0.02em;
+  /* Explore hero only (the Saved title and event details keep the sizes above) */
+  --text-explore-hero: 60px;
+  --text-explore-hero-tablet: 46px; /* 721-1024px, next to the smaller illustration */
+  --text-explore-hero-mobile: 38px;
+  --tracking-explore-hero: -0.035em;
+  --line-height-explore-hero: 0.98;
+  --text-hero-eyebrow: 14px; /* "Sun 29 Nov · 20:30 · 11 events tonight" */
+  --text-hero-eyebrow-mobile: 13px;
+  --hero-eyebrow-gap: 14px;
   --hero-padding: 28px 32px;
   --hero-padding-mobile: 20px;
   --radius-hero: 24px;

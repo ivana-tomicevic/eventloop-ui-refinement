@@ -3,10 +3,34 @@
  * the KIO towers, the Puerta de Alcalá and the bear with the strawberry tree. Decorative only
  * (aria-hidden). Colours come from the --color-illus-* tokens; fills and strokes are set as CSS
  * (style) so var() works everywhere. Styles: app/explore-header.css (.el-madrid-illus).
+ * `night` (from 17:00 to 06:00): the sun becomes a pale moon, a few stars come out and some
+ * windows light up, so the picture matches "Tonight in Madrid".
  */
 const fill = (token: string) => ({ fill: `var(${token})` });
 
-export default function MadridIllustration() {
+/** Four-point star centred on x, y */
+const star = (x: number, y: number, r: number) =>
+  `M${x} ${y - r * 2.2}L${x + r * 0.6} ${y - r * 0.6}L${x + r * 2.2} ${y}L${x + r * 0.6} ${y + r * 0.6}` +
+  `L${x} ${y + r * 2.2}L${x - r * 0.6} ${y + r * 0.6}L${x - r * 2.2} ${y}L${x - r * 0.6} ${y - r * 0.6}Z`;
+const STARS: [number, number, number][] = [
+  [60, 30, 2.5],
+  [170, 60, 2],
+  [250, 22, 3],
+  [470, 40, 2.5],
+  [560, 70, 2],
+  [640, 30, 3],
+  [520, 110, 1.8],
+];
+/** Lit windows, drawn under the ink lines so the window bars show on top */
+const WINDOWS: [number, number, number, number][] = [
+  [71, 139, 14, 12],
+  [103, 169, 14, 12],
+  [197, 152, 14, 18],
+  [436, 184, 8, 14],
+  [492, 184, 8, 14],
+];
+
+export default function MadridIllustration({ night = false }: { night?: boolean }) {
   return (
     <svg
       className="el-madrid-illus"
@@ -14,8 +38,22 @@ export default function MadridIllustration() {
       aria-hidden="true"
       focusable="false"
     >
-      <circle cx="330" cy="135" r="125" style={fill("--color-illus-sun-glow")} />
-      <circle cx="330" cy="135" r="92" style={fill("--color-illus-sun")} />
+      {night ? (
+        <>
+          <circle cx="350" cy="100" r="100" style={fill("--color-illus-moon-glow")} />
+          <circle cx="350" cy="100" r="56" style={fill("--color-illus-moon")} />
+          <g opacity="0.55" style={fill("--color-illus-line")}>
+            {STARS.map(([x, y, r]) => (
+              <path key={`${x}-${y}`} d={star(x, y, r)} />
+            ))}
+          </g>
+        </>
+      ) : (
+        <>
+          <circle cx="330" cy="135" r="125" style={fill("--color-illus-sun-glow")} />
+          <circle cx="330" cy="135" r="92" style={fill("--color-illus-sun")} />
+        </>
+      )}
       <g fillOpacity="0.88" transform="translate(5 4)">
         <path
           style={fill("--color-illus-rose")}
@@ -39,6 +77,13 @@ export default function MadridIllustration() {
         />
         <ellipse cx="608" cy="186" rx="8" ry="14" style={fill("--color-illus-bear")} />
       </g>
+      {night && (
+        <g style={fill("--color-illus-window")}>
+          {WINDOWS.map(([x, y, w, h]) => (
+            <rect key={`${x}-${y}`} x={x} y={y} width={w} height={h} rx="1.5" />
+          ))}
+        </g>
+      )}
       <g
         fill="none"
         strokeWidth="2"

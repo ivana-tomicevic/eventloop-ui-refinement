@@ -25,8 +25,8 @@
   margin: 0;
   color: var(--color-title);
   font-size: var(--text-section-head);
-  font-weight: var(--font-weight-medium);
-  letter-spacing: 0;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-section-head);
   line-height: var(--line-height-section-head);
 }
 .el-sec__sub {
@@ -181,7 +181,7 @@
 .el-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-4);
+  gap: var(--grid-gap-y) var(--grid-gap-x);
 }
 
 @media (max-width: 900px) {

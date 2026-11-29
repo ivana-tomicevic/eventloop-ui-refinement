@@ -43,7 +43,7 @@
 
 .el-card__media {
   position: relative;
-  aspect-ratio: var(--card-media-ratio);
+  aspect-ratio: var(--card-grid-media-ratio);
   overflow: hidden;
   border-radius: calc(var(--radius-card) - 1px) calc(var(--radius-card) - 1px) 0
     0;

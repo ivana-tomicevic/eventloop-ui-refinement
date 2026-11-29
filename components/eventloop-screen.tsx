@@ -322,6 +322,8 @@ export default function EventloopScreen({
   const [early, setEarly] = useState(false);
   /** Today's date for the small date line under each When pill; set after mount (same reason). */
   const [today, setToday] = useState<Date | null>(null);
+  /** From 17:00 to 06:00 the Madrid illustration shows the night. Set after mount (same reason). */
+  const [night, setNight] = useState(false);
   const options = timeOptions.map((o) =>
     o.id === "tonight" && early
       ? {
@@ -355,6 +357,7 @@ export default function EventloopScreen({
     setEvents(list);
     setEarly(new Date().getHours() < 17);
     setToday(new Date());
+    setNight(new Date().getHours() >= 17 || new Date().getHours() < 6);
     setLoaded(true);
     // Explore opens on "Tonight" when something is on tonight, otherwise "All" — never an empty first view.
     // A search handed over from another page (?q=) starts on "All" so its results aren't hidden.
@@ -661,6 +664,31 @@ export default function EventloopScreen({
       className={"el-hero" + (picked ? " el-hero--tinted" : "")}
       data-vibe={picked?.id}
     >
+      {/* Explore: a small live line above the title, "Sun 29 Nov · 20:30 · 11 events tonight" */}
+      {!savedOnly && today && (
+        <p className="el-hero__eyebrow">
+          <strong>
+            {today.toLocaleDateString("en-GB", {
+              weekday: "short",
+              day: "numeric",
+              month: "short",
+            })}
+          </strong>
+          <span className="el-hero__eyebrow-dot" aria-hidden="true" />
+          {today.toLocaleTimeString("en-GB", {
+            hour: "2-digit",
+            minute: "2-digit",
+          })}
+          {loaded && !picked && filtered.length > 0 && (
+            <>
+              <span className="el-hero__eyebrow-dot" aria-hidden="true" />
+              {activeTime.id === "all"
+                ? count(filtered.length)
+                : `${count(filtered.length)} ${activeTime.when}`}
+            </>
+          )}
+        </p>
+      )}
       <h1 id="explore-title" aria-live="polite">
         {savedOnly ? (
           "Your saved events"
@@ -704,7 +732,7 @@ export default function EventloopScreen({
           <div className="el-hero-band__inner">
             <div className="el-hero-row">
               {hero}
-              <MadridIllustration />
+              <MadridIllustration night={night} />
             </div>
           </div>
         </div>
