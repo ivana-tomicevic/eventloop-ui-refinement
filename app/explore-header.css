@@ -212,6 +212,10 @@
   align-items: stretch;
   margin-bottom: var(--explore-header-gap);
 }
+/* Explore: the category chips sit right under the search (Saved has no chips and keeps the bigger gap) */
+.el-hero-band + .eventloop-content .el-explore-header {
+  margin-bottom: var(--explore-chips-gap);
+}
 /* ---------- Header: title + vibe on a card, a faint sunset until a vibe is picked ---------- */
 .el-hero {
   position: relative;
@@ -351,9 +355,10 @@
 .el-category-row {
   display: flex;
   gap: var(--space-2);
-  /* search bar -> chips is the header's gap (32px); chips -> first section heading the same */
+  /* search bar -> chips is short (--explore-chips-gap), chips -> first section heading is long
+     (--explore-results-gap): search + chips read as one block, results as the next */
   margin: calc(-1 * var(--space-1)) calc(-1 * var(--space-1))
-    calc(var(--explore-header-gap) - var(--space-1));
+    calc(var(--explore-results-gap) - var(--space-1));
   padding: var(--space-1);
   overflow-x: auto;
   scrollbar-width: none;
@@ -378,12 +383,9 @@
   height: var(--tap-min);
   transform: translateY(-50%);
 }
-/* Wide screens: the chips spread from the search's left edge to its right edge
-   (natural widths, at least 8px apart). Narrower: the scrolling row above. */
+/* Wide screens: the chips stay left-aligned under the search (natural widths, 8px apart),
+   so they read as its shortcuts. Narrower: the scrolling row above. */
 @media (min-width: 1024px) {
-  .el-category-row {
-    justify-content: space-between;
-  }
   .el-category-row .el-vibe {
     white-space: nowrap;
   }
@@ -942,6 +944,12 @@
   .el-hero-row {
     margin-bottom: var(--hero-band-title-gap-mobile);
   }
+  .el-hero-band + .eventloop-content .el-explore-header {
+    margin-bottom: var(--explore-chips-gap-mobile);
+  }
+  .el-category-row {
+    margin-bottom: calc(var(--explore-results-gap-mobile) - var(--space-1));
+  }
   /* Segments and vibe chips: one row that scrolls sideways, no visible scrollbar, 44px tall. */
   .el-time-filter {
     align-self: stretch;
@@ -1074,6 +1082,12 @@
   font: inherit;
   font-size: var(--text-input);
   line-height: 1.4;
+}
+/* Bigger search text where the bar is one row (the stacked card at 720px and below keeps 16px) */
+@media (min-width: 721px) {
+  .el-search-card__field input {
+    font-size: var(--text-search-input);
+  }
 }
 .el-search-card__field input::placeholder {
   color: var(--color-text-muted);

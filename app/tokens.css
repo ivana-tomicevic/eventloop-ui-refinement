@@ -24,10 +24,10 @@
   --page-background: var(--color-page);
 
   /* Explore hero band: no background of its own; navbar, title and illustration sit on the page colour */
-  --hero-band-padding-top: 40px; /* navbar -> heading */
-  --hero-band-padding-top-mobile: 24px;
-  --hero-band-title-gap: 28px; /* title row -> search bar */
-  --hero-band-title-gap-mobile: 20px;
+  --hero-band-padding-top: 48px; /* navbar -> heading */
+  --hero-band-padding-top-mobile: 32px;
+  --hero-band-title-gap: 32px; /* title row -> search bar */
+  --hero-band-title-gap-mobile: 24px;
 
   /* Madrid: the silhouette colour (small illustration next to the title, and the unused full-bleed
      skyline in components/madrid-skyline.tsx). Decorative, aria-hidden, so no text contrast needed. */
@@ -51,8 +51,8 @@
   --color-illus-bear: #c9a38f;
   --illus-width: 440px; /* desktop */
   --illus-width-tablet: 300px; /* 640-1024px */
-  --search-bar-height: 64px; /* Explore search bar (desktop) */
-  --search-overhang: 40px; /* Explore search bar reaches this far past the column on each side (full from ~1280px) */
+  --search-bar-height: 76px; /* Explore search bar (desktop) */
+  --search-overhang: 0px; /* Explore search bar reaches this far past the column on each side; 0 = sits on the column like everything else */
   --search-overhang-edge: 16px; /* ...but always keeps at least this much room to the screen edge (1200-1280px) */
   --search-seg-min-width: 128px; /* When / Area / Vibe segments, so the bar doesn't jump as values change */
 
@@ -356,7 +356,12 @@
   --search-height: 52px;
   --explore-title-gap: 20px; /* title -> search */
   --explore-row-gap: var(--space-4); /* search -> filters -> categories */
-  --explore-header-gap: var(--space-6); /* categories -> first section */
+  --explore-header-gap: var(--space-6); /* categories -> first section (pages without the Explore grouping) */
+  --explore-chips-gap: var(--space-3); /* search -> category chips: close, they read as part of the search */
+  --explore-chips-gap-mobile: var(--space-2);
+  --explore-results-gap: 64px; /* category chips -> first section: a clear break between finding and browsing */
+  --explore-results-gap-mobile: 44px;
+  --text-search-input: 18px; /* Explore search field, desktop */
   --category-chip-height: 40px; /* tap area is still 44px */
   --text-filter: 15px; /* area control, panel rows */
   --area-list-width: 220px;
