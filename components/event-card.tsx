@@ -46,7 +46,7 @@ export default function EventCard({
   return (
     <article className="el-card">
       <Wrapper className="el-card__link" {...link}>
-        <div className="el-card__media">
+        <div className="el-card__media el-card__media--fade">
           <Image
             src={eventImage(event)}
             alt={eventImageAlt(event)}

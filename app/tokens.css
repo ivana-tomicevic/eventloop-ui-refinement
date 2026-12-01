@@ -309,6 +309,25 @@
   /* Event card (docs/explore-reference.html) */
   --card-media-ratio: 16 / 10;
   --card-grid-media-ratio: 16 / 9; /* event cards in the grid: a bit lower, so the text gets room */
+  /* The photo melts into the white card: solid at the top, fading out over its lower part.
+     The text block moves up over the faded strip, where the photo is almost gone (ink stays 4.5:1+). */
+  --card-fade-media-ratio: 16 / 10; /* a bit taller, because the lowest part fades away */
+  --card-fade-mask: linear-gradient(
+    to bottom,
+    rgb(0 0 0) 0%,
+    rgb(0 0 0) 42%,
+    rgb(0 0 0 / 0.96) 50%,
+    rgb(0 0 0 / 0.88) 57%,
+    rgb(0 0 0 / 0.76) 64%,
+    rgb(0 0 0 / 0.6) 71%,
+    rgb(0 0 0 / 0.43) 78%,
+    rgb(0 0 0 / 0.27) 85%,
+    rgb(0 0 0 / 0.14) 91%,
+    rgb(0 0 0 / 0.05) 96%,
+    transparent 100%
+  ); /* eased: no visible edge where the fade starts */
+  --card-fade-overlap: 34px; /* how far the text block reaches up into the fade */
+  --text-card-title-fade: 17px; /* the title starts the white part now that there is no hard photo edge */
   --grid-gap-x: 28px;
   --grid-gap-y: 32px;
   --card-padding: 14px 16px 16px;

@@ -49,6 +49,21 @@
     0;
   background: var(--photo-placeholder);
 }
+/* Grid event card: the photo fades into the white card instead of ending in a hard edge.
+   The mask works on the whole photo box, so the placeholder fades too; the chip and the
+   bookmark sit in the solid top part. */
+.el-card__media--fade {
+  aspect-ratio: var(--card-fade-media-ratio);
+  -webkit-mask-image: var(--card-fade-mask);
+  mask-image: var(--card-fade-mask);
+}
+.el-card__media--fade + .el-card__body {
+  position: relative;
+  margin-top: calc(-1 * var(--card-fade-overlap));
+}
+.el-card__media--fade + .el-card__body .el-card__title {
+  font-size: var(--text-card-title-fade);
+}
 .el-card__media img {
   display: block;
   width: 100%;
