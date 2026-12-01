@@ -13,6 +13,7 @@ import {
   liveChipLabel,
   type EventRecord,
 } from "./event-data";
+import GoingLine from "./going-line";
 
 /**
  * Featured "Pick of the night" card — docs/explore-reference.html (.card.feat).
@@ -66,6 +67,7 @@ export default function FeaturedCard({
           <p className="el-card__category">{eventCategory(event)}</p>
           <h3 className="el-card__title el-feat__title">{event.title}</h3>
           <p className="el-card__meta el-feat__meta">{eventLocation(event)}</p>
+          <GoingLine event={event} />
           {event.language && (
             <p className="el-card__lang el-feat__lang">
               <Languages aria-hidden="true" />

@@ -13,6 +13,7 @@ import {
   liveChipLabel,
   type EventRecord,
 } from "./event-data";
+import GoingLine from "./going-line";
 
 /**
  * Event card — matches docs/explore-reference.html (.card).
@@ -75,6 +76,7 @@ export default function EventCard({
           <p className="el-card__category">{eventCategory(event)}</p>
           <h3 className="el-card__title">{event.title}</h3>
           <p className="el-card__meta">{eventLocation(event)}</p>
+          <GoingLine event={event} />
           <div className="el-card__footer">
             {/* "Free" or "€18": the same bold ink price either way */}
             <span className="el-card__price">{price}</span>

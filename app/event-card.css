@@ -179,6 +179,40 @@
   font-weight: var(--font-weight-regular);
 }
 
+/* "38 going · 7 spots left": quiet line under the location; "spots left" in ink so it reads first */
+.el-card__body .el-going {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: calc(var(--going-gap) - var(--card-meta-gap)) 0 var(--card-meta-gap);
+  color: var(--color-text-secondary);
+  font-size: var(--text-meta);
+  font-weight: var(--font-weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+.el-going__faces {
+  display: flex;
+}
+.el-going__faces span {
+  width: var(--going-face-size);
+  height: var(--going-face-size);
+  border: 2px solid var(--color-surface);
+  border-radius: var(--radius-pill);
+  background: var(--going-face-1);
+}
+.el-going__faces span + span {
+  margin-left: var(--going-face-overlap);
+}
+.el-going__faces span:nth-child(2) {
+  background: var(--going-face-2);
+}
+.el-going__faces span:nth-child(3) {
+  background: var(--going-face-3);
+}
+.el-going__left {
+  color: var(--color-text);
+}
+
 /* Price row pinned to the bottom so cards in a row line up */
 .el-card__footer {
   display: flex;

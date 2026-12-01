@@ -328,6 +328,13 @@
   ); /* eased: no visible edge where the fade starts */
   --card-fade-overlap: 34px; /* how far the text block reaches up into the fade */
   --text-card-title-fade: 17px; /* the title starts the white part now that there is no hard photo edge */
+  /* "38 going · 7 spots left": three dots in the Madrid illustration colours stand in for faces */
+  --going-face-size: 18px;
+  --going-face-overlap: -5px;
+  --going-face-1: var(--color-illus-sun);
+  --going-face-2: var(--color-illus-mauve);
+  --going-face-3: var(--color-illus-apricot);
+  --going-gap: 6px; /* location -> going line */
   --grid-gap-x: 28px;
   --grid-gap-y: 32px;
   --card-padding: 14px 16px 16px;
