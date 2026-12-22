@@ -291,10 +291,48 @@
   line-height: 1;
 }
 .ex-plus__intro p {
-  margin: var(--space-4) 0 var(--space-5);
+  margin: var(--space-3) 0 var(--space-5);
   color: var(--color-text-muted);
   font-size: var(--text-plus-lead);
-  line-height: 1.5;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+/* What happens when you come: number in rose (people), bold line, quiet line */
+.ex-plus__steps {
+  display: grid;
+  gap: var(--space-5);
+  margin: auto 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.ex-plus__steps li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--space-3);
+  align-items: center;
+  counter-increment: step;
+  line-height: 1.35;
+}
+.ex-plus__steps li::before {
+  content: counter(step);
+  display: grid;
+  grid-row: span 2;
+  place-items: center;
+  width: var(--plus-step-size);
+  height: var(--plus-step-size);
+  border-radius: var(--radius-pill);
+  background: var(--color-solo);
+  color: var(--color-text);
+  font-weight: var(--font-weight-bold);
+}
+.ex-plus__steps strong {
+  font-size: var(--text-price);
+  font-weight: var(--font-weight-bold);
+}
+.ex-plus__steps span {
+  color: var(--color-text-muted);
+  font-size: var(--text-section-label);
 }
 .ex-plus__all {
   display: inline-flex;
@@ -451,7 +489,25 @@
 @media (max-width: 900px) {
   .ex-plus {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-5);
+    gap: 0;
+  }
+  /* Heading, photo, then how it works */
+  .ex-plus__intro {
+    display: contents;
+  }
+  .ex-plus__show {
+    margin-bottom: var(--space-5);
+  }
+  .ex-plus__steps,
+  .ex-plus__all {
+    order: 1;
+  }
+  .ex-plus__steps {
+    gap: var(--space-4);
+    margin: 0 0 var(--space-5);
+  }
+  .ex-plus__all {
+    justify-self: start;
   }
 }
 

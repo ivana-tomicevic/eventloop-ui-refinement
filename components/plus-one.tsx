@@ -13,9 +13,16 @@ import {
   type EventRecord,
 } from "./event-data";
 
+/** What happens when you come without company; the same for every event in this section. */
+const STEPS = [
+  { title: "Come 15 minutes early", text: "The host waits for you at a set spot." },
+  { title: "Meet the others", text: "The host introduces everyone who came solo." },
+  { title: "Go in together", text: "You already know a few faces." },
+];
+
 /**
  * "No plus-one needed" on Explore: the evenings where the host introduces the people who come
- * alone. Text and "See all" on the left, one large photo at a time on the right, with the event's
+ * alone. How it works and "See all" on the left, one large photo at a time on the right, with the event's
  * facts over it. The photos are one sideways scrolling row, so phones can swipe; the arrows do the
  * same and go round. Styles: .ex-plus in app/explore-screen.css.
  */
@@ -52,10 +59,15 @@ export default function PlusOne({
         <h2 id="plus-title">
           No <span className="whitespace-nowrap">plus-one</span> needed
         </h2>
-        <p>
-          You don&apos;t have to bring anyone. These are nights where it&apos;s easy to meet people,
-          and the host introduces you to the others. Just come, you&apos;re welcome.
-        </p>
+        <p>You don&apos;t have to bring anyone. Just come, you&apos;re welcome.</p>
+        <ol className="ex-plus__steps">
+          {STEPS.map((step) => (
+            <li key={step.title}>
+              <strong>{step.title}</strong>
+              <span>{step.text}</span>
+            </li>
+          ))}
+        </ol>
         <a className="ex-plus__all" href="/?when=all&solo=1" aria-label="See all events with a host introduction">
           See all
         </a>
