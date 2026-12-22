@@ -1,6 +1,6 @@
 /* Reminders (components/reminders.tsx): the strip on Explore and the dot on "Saved". Tokens only. */
 
-/* ---------- The dot on "Saved": one of them starts soon. Burgundy = yours (picked or saved) ---------- */
+/* ---------- The dot on "Saved": one of them starts soon. Dark terracotta = yours (picked or saved) ---------- */
 .el-nav__dot {
   display: inline-block;
   width: 8px;
@@ -29,7 +29,7 @@
   gap: var(--space-1);
   padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-pill);
-  background: var(--color-live); /* ochre = time */
+  background: var(--color-live); /* mustard = time */
   color: var(--color-on-live);
   font-size: var(--text-pill);
   font-weight: var(--font-weight-semibold);

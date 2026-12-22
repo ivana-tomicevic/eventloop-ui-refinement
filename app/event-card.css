@@ -119,7 +119,7 @@
   width: var(--card-save-icon);
   height: var(--card-save-icon);
 }
-/* Saved: the same bookmark filled with burgundy (fill="currentColor") on the same white circle. */
+/* Saved: the same bookmark filled with dark terracotta (fill="currentColor") on the same white circle. */
 .el-card__save--active {
   background: var(--color-saved-bg);
   color: var(--color-picked);
@@ -161,7 +161,7 @@
   margin-top: auto;
   padding-top: var(--space-2);
 }
-/* Three circles instead of faces, in the rose that stands for people */
+/* Three circles instead of faces, in the terracotta that stands for people */
 .el-going {
   display: flex;
   align-items: center;

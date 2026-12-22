@@ -6,7 +6,7 @@
  * and also generates utilities (bg-brand, text-text-muted, rounded-card, text-page-title, ...).
  *
  * Contrast (WCAG AA, 4.5:1 for text), checked:
- *   text        on page 15.5:1, on surface 16.8:1, on brand-soft 14.1:1, on live 12.5:1, on solo 11.2:1
+ *   text        on page 15.5:1, on surface 16.8:1, on brand-soft 14.1:1, on live 8.1:1, on solo 6.1:1
  *   text-muted  on page 5.2:1, on surface 5.7:1, on brand-soft 4.8:1, on solo-soft 4.9:1 (not on live or solo)
  *   on-brand    on brand (ink) 16.8:1, on brand-hover 11.3:1
  *   free        on free-soft 5.6:1
@@ -78,9 +78,9 @@
   /* Logo: the wordmark and the "e" mark, in ink */
   --color-logo: var(--color-text);
 
-  /* Burgundy: ONLY picked or saved, i.e. the line under the picked day and a saved bookmark (9.5:1 on surface) */
-  --color-picked: #7a2a33;
-  /* Saved bookmark: filled in burgundy. Unsaved: outline. Same white circle for both. */
+  /* Dark terracotta: ONLY picked or saved, i.e. the line under the picked day and a saved bookmark (5.7:1 on surface, 5.3:1 on page) */
+  --color-picked: #9c5140;
+  /* Saved bookmark: filled in dark terracotta. Unsaved: outline. Same white circle for both. */
   --color-saved-bg: var(--color-surface);
 
   /* Form errors (text, 5.1:1 on surface) */
@@ -98,19 +98,19 @@
   --color-focus: #1d1d1f;
 
   /* "Hot": the "Tonight · 19:00" date chip on cards (and one confetti piece). Quiet paper chip with ink text;
-     ochre is kept for events that start soon. */
+     mustard is kept for events that start soon. */
   --color-chip-time: var(--color-surface);
   --color-hot: var(--color-chip-time);
-  /* Ochre: ONLY time, i.e. "In 20 min" and the when/where icons. Always a background with ink text. */
-  --color-live: #f2dca4;
+  /* Mustard: ONLY time, i.e. "In 20 min" and the when/where icons. Always a background with ink text. */
+  --color-live: #d3ae5e;
   --color-on-live: #1d1d1f;
-  /* Pale rose: ONLY people, i.e. the "Host introduces you" tag, the host and the meet-up box. Ink text */
-  --color-solo: #eccbc9;
+  /* Terracotta (a muted Pantone 16-1330 TCX, Muted Clay): ONLY people, i.e. the "Host introduces you" tag, the host and the meet-up box. Ink text */
+  --color-solo: #c98d78;
   /* The three "17 going" circles */
-  --going-face-1: #eccbc9;
-  --going-face-2: #d9a5a3;
-  --going-face-3: #b9797a;
-  --color-solo-soft: #f8ecea; /* the same rose on large areas */
+  --going-face-1: #e3bfb0;
+  --going-face-2: #c98d78;
+  --going-face-3: #a9604c;
+  --color-solo-soft: #f5e8e1; /* the same terracotta on large areas */
   --color-switch-off: #8b8a8e;
 
   /* Explore header tints (135deg gradient a -> b): neutral for "any vibe", then one pair per vibe.

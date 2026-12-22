@@ -304,7 +304,7 @@
   background: var(--color-text-muted);
   box-shadow: 0 0 0 var(--space-1) var(--color-page); /* a gap in the line around the dot */
 }
-/* "Now": an ochre dot on the line, an ochre line across, and the time on an ochre label */
+/* "Now": a mustard dot on the line, a mustard line across, and the time on a mustard label */
 .el-tl__now {
   min-height: var(--space-5);
 }
@@ -405,7 +405,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-/* The ochre "In 40 min" / "Started 12 min ago" chip, in the text instead of on a photo */
+/* The mustard "In 40 min" / "Started 12 min ago" chip, in the text instead of on a photo */
 .el-card__chip.el-tl-card__chip {
   position: static;
   justify-self: start;

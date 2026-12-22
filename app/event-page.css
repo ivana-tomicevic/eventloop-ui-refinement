@@ -186,7 +186,7 @@
   font-size: var(--text-input);
   line-height: 1.3;
 }
-/* Ochre = when and where, rose = people */
+/* Mustard = when and where, terracotta = people */
 .ev__icon {
   display: grid;
   flex: none;

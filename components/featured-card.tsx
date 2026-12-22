@@ -30,7 +30,7 @@ export default function FeaturedCard({
   onSave: (id: string | number) => void;
 }) {
   const price = eventPrice(event);
-  /** Ochre chip while it starts within 2 hours or started less than 2 hours ago. */
+  /** Mustard chip while it starts within 2 hours or started less than 2 hours ago. */
   const live = liveChipLabel(event);
   const description = event.summary || event.description;
   return (
