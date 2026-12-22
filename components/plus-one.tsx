@@ -2,6 +2,8 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import Going from "./going";
+import LanguageCode from "./language-code";
 import {
   eventDate,
   eventImage,
@@ -71,7 +73,7 @@ export default function PlusOne({
                     alt={eventImageAlt(event)}
                     fill
                     priority={i === 0}
-                    sizes="(max-width: 900px) 100vw, 720px"
+                    sizes="(max-width: 900px) 100vw, 900px"
                     className="object-cover"
                     onError={(e) => {
                       e.currentTarget.style.visibility = "hidden";
@@ -79,11 +81,12 @@ export default function PlusOne({
                   />
                   <span className="ex-plus__tags">
                     {chip && <span className={chip.soon ? "ex-plus__soon" : undefined}>{chip.label}</span>}
-                    {event.language && <span className="ex-plus__lang">{event.language}</span>}
+                    {event.language && <LanguageCode className="ex-plus__lang" language={event.language} />}
                   </span>
                   <span className="ex-plus__facts">
                     <strong className="ex-plus__title">{event.title}</strong>
                     <span>{[when, place].filter(Boolean).join(" · ")}</span>
+                    <Going event={event} />
                     <strong className="ex-plus__price">{eventPrice(event)}</strong>
                   </span>
                 </a>

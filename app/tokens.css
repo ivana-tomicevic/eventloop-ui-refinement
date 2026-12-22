@@ -106,6 +106,10 @@
   --color-on-live: #1d1d1f;
   /* Pale rose: ONLY people, i.e. the "Host introduces you" tag, the host and the meet-up box. Ink text */
   --color-solo: #eccbc9;
+  /* The three "17 going" circles */
+  --going-face-1: #eccbc9;
+  --going-face-2: #d9a5a3;
+  --going-face-3: #b9797a;
   --color-solo-soft: #f8ecea; /* the same rose on large areas */
   --color-switch-off: #8b8a8e;
 
@@ -249,11 +253,13 @@
   --nav-mark-radius: 8px;
   --avatar-size: 32px;
   --page-max-width: 1040px; /* organizer screens */
-  /* Explore / Saved column: the visible width of the logo..avatar, title, search bar, chips,
+  /* Event page column: the visible width of the logo..avatar, title, search bar, chips,
      sections and grid. The wrappers add --page-gutter on each side, so below
      1120px + 2 x gutter the column shrinks and keeps that side padding. */
   --content-max-width: 1120px;
   --content-max-width-padded: calc(var(--content-max-width) + 2 * var(--page-gutter));
+  /* Explore and Saved use almost the whole screen; the cap keeps four cards a row from growing huge */
+  --wide-max-width: 1440px;
   --page-gutter: 24px;
   --page-padding: 32px var(--page-gutter) 56px;
   --page-gutter-mobile: 16px;
@@ -300,6 +306,8 @@
   /* Event card (docs/explore-reference.html) */
   --card-photo-ratio: 7 / 5; /* lower than the big photo above, so that one stays the loudest */
   --radius-photo: 18px;
+  --going-face-size: 20px;
+  --going-face-overlap: -8px;
   --card-photo-gap: 12px; /* photo -> title */
   /* Darkens the bottom of a photo so white text on it stays readable */
   --photo-shade-card: linear-gradient(to bottom, transparent 40%, rgb(0 0 0 / 0.8));
@@ -377,7 +385,7 @@
   --text-plus-event-mobile: 26px;
   --tracking-plus-title: -0.03em;
   --plus-columns: minmax(0, 1fr) minmax(0, 1.82fr);
-  --plus-height: 440px;
+  --plus-height: clamp(440px, 34vw, 500px);
   --plus-height-mobile: 400px;
   --radius-plus: 28px;
   --plus-inset: 28px;

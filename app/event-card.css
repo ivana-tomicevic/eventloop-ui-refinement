@@ -153,12 +153,45 @@
   line-height: 1.25;
   letter-spacing: 0;
 }
-/* Time and venue, with the price at the end of the row; phones: the price goes below */
+/* Last row: who is going on the left, the price at the end; at the bottom, so a row of cards lines up */
 .el-card__footer {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-1) var(--space-3);
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-2);
+}
+/* Three circles instead of faces, in the rose that stands for people */
+.el-going {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-meta);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.el-going__faces {
+  display: flex;
+}
+.el-going__faces span {
+  width: var(--going-face-size);
+  height: var(--going-face-size);
+  border: 2px solid var(--going-ring, var(--color-page));
+  border-radius: var(--radius-pill);
+  background: var(--going-face-1);
+}
+.el-going__faces span + span {
+  margin-left: var(--going-face-overlap);
+}
+.el-going__faces span:nth-child(2) {
+  background: var(--going-face-2);
+}
+.el-going__faces span:nth-child(3) {
+  background: var(--going-face-3);
+}
+.el-card--boxed {
+  --going-ring: var(--color-surface);
 }
 .el-card__meta {
   min-width: 0;
@@ -169,6 +202,7 @@
 }
 .el-card__price {
   flex: none;
+  margin-left: auto;
   color: var(--color-text);
   font-size: var(--text-price);
   font-weight: var(--font-weight-bold);
@@ -220,10 +254,6 @@
 @media (max-width: 720px) {
   .el-card__title {
     font-size: var(--text-input);
-  }
-  .el-card__footer {
-    flex-direction: column;
-    align-items: flex-start;
   }
   .el-card__meta {
     font-size: var(--text-meta);

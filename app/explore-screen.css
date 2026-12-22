@@ -387,6 +387,11 @@
   font-weight: var(--font-weight-heavy);
   line-height: 1.15;
 }
+.ex-plus__facts .el-going {
+  --going-ring: rgb(0 0 0 / 0.5);
+  color: inherit;
+  font-size: var(--text-input);
+}
 .ex-plus__title,
 .ex-plus__price {
   font-size: var(--text-plus-event);

@@ -149,7 +149,7 @@
 /* The navbar is see-through over the band: no white bar, no bottom border */
 /* ...and it sits in the same column as the title and the search bar (same max-width, same left edge) */
 .el-hero-band .el-nav {
-  max-width: var(--content-max-width-padded);
+  max-width: var(--wide-max-width);
   margin-inline: auto;
   padding-inline: var(--page-gutter);
   border-bottom: 0;
@@ -157,7 +157,7 @@
 }
 /* Same column as the page content below */
 .el-hero-band__inner {
-  max-width: var(--content-max-width-padded);
+  max-width: var(--wide-max-width);
   margin: 0 auto;
   padding: var(--hero-band-padding-top) var(--page-gutter) 0;
 }
@@ -200,7 +200,7 @@
 /* ---------- Page container ---------- */
 .eventloop-content.explore-content {
   width: 100%;
-  max-width: var(--content-max-width-padded);
+  max-width: var(--wide-max-width);
   margin: 0 auto;
   padding: var(--page-padding);
 }
@@ -1047,7 +1047,7 @@
       -1 *
         min(
           var(--search-overhang),
-          (100vw - var(--content-max-width)) / 2 - var(--search-overhang-edge)
+          (100vw - var(--wide-max-width)) / 2 - var(--search-overhang-edge)
         )
     );
   }

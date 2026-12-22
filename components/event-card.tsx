@@ -10,9 +10,12 @@ import {
   soonChip,
   type EventRecord,
 } from "./event-data";
+import Going from "./going";
+import LanguageCode from "./language-code";
 
 /**
- * Event card: photo with the language over its darkened bottom edge, then title, time and venue, price.
+ * Event card: photo with the language over its darkened bottom edge, then title, time and venue, and a row with
+ * who is going and the price.
  * No box around it: the photo is the card. The whole card is one link; the save bookmark is a separate button laid over the image
  * (a button can't live inside a link).
  * Organizer screens reuse it: without `onSave` there is no heart, and `href={null}` makes a
@@ -68,12 +71,13 @@ export default function EventCard({
               {chipRest && <span className="el-card__chip-rest">{chipRest}</span>}
             </span>
           )}
-          {event.language && <span className="el-card__lang">{event.language}</span>}
+          {event.language && <LanguageCode className="el-card__lang" language={event.language} />}
         </div>
         <div className="el-card__body">
           <h3 className="el-card__title">{event.title}</h3>
+          <p className="el-card__meta">{[when, place].filter(Boolean).join(" · ")}</p>
           <div className="el-card__footer">
-            <p className="el-card__meta">{[when, place].filter(Boolean).join(" · ")}</p>
+            <Going event={event} />
             {/* "Free" or "€18": the same bold ink price either way */}
             <span className="el-card__price">{price}</span>
           </div>
