@@ -82,8 +82,8 @@
   /* Logo: the wordmark and the "e" mark, in ink */
   --color-logo: var(--color-text);
 
-  /* Wine: ONLY picked or saved, i.e. the line under the picked day and the dot on Saved (10.8:1 on surface, 10:1 on page) */
-  --color-picked: #6e2232;
+  /* Plum again: ONLY the line under the picked day and the dot on Saved */
+  --color-picked: var(--color-plum);
 
   /* Form errors (text, 5.1:1 on surface) */
   --color-error: #c4282d;
