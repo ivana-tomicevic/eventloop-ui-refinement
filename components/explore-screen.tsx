@@ -248,6 +248,11 @@ export default function ExploreScreen() {
                 These hosts come 15 minutes early, find everyone who&apos;s on their own and introduce
                 you to each other.
               </p>
+              <div className="ex-alone__print" aria-hidden="true">
+                <span>
+                  <Image src="/photos/events/tapas-table.jpg" alt="" fill sizes="210px" className="object-cover" />
+                </span>
+              </div>
             </div>
             <ul>
               {alone.map((e) => (
@@ -260,10 +265,9 @@ export default function ExploreScreen() {
                       <strong>{e.title}</strong>
                       <span>
                         Meet {eventHost(e)?.name || "the host"} at {meetUp(e)?.time}
-                        {!oneDay && `, ${eventDate(e).split(" · ")[0]}`}
                       </span>
                       <small>
-                        {[e.neighbourhood, eventPrice(e)].filter(Boolean).join(" · ")}
+                        {[!oneDay && eventDate(e).split(" · ")[0], e.neighbourhood, eventPrice(e)].filter(Boolean).join(" · ")}
                       </small>
                     </span>
                   </a>

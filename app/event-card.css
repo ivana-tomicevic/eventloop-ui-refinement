@@ -143,7 +143,7 @@
   margin-bottom: var(--card-line-gap);
   color: var(--color-text);
   font-size: var(--text-card-title);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-bold);
   line-height: 1.25;
   letter-spacing: 0;
 }

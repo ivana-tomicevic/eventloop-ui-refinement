@@ -6,8 +6,8 @@
  * and also generates utilities (bg-brand, text-text-muted, rounded-card, text-page-title, ...).
  *
  * Contrast (WCAG AA, 4.5:1 for text), checked:
- *   text        on page 15.7:1, on surface 16.8:1, on brand-soft 14.2:1
- *   text-muted  on page 5.1:1, on surface 5.5:1, on brand-soft 4.6:1
+ *   text        on page 15.7:1, on surface 17.7:1, on brand-soft 14.2:1
+ *   text-muted  on page 5.1:1, on surface 5.8:1, on brand-soft 4.6:1
  *   on-brand    on brand (ink) 17.7:1, on brand-hover 12.8:1
  *   on-live     ink on peach 9.0:1 (peach is a BACKGROUND only, never text)
  *   free        on free-soft 5.6:1
@@ -16,7 +16,8 @@
 @theme static {
   /* Surfaces */
   --color-page: #f4f1ea; /* warm paper, every screen */
-  --color-surface: #fbf9f4; /* cards, header, inputs: lighter paper */
+  --color-surface: #ffffff; /* cards, header, inputs */
+  --color-paper-sheet: #e6dfd1; /* the sheet askew behind a framed photo */
   /* Every screen, the Explore hero included: one flat warm colour, no gradient. */
   --page-background: var(--color-page);
 
@@ -104,6 +105,7 @@
   --color-on-live: #1a1814;
   /* Pink: ONLY "Host introduces you": the tag, the "Going alone?" part of Explore, the meet-up box. Ink text (11:1) */
   --color-solo: #f4bfd6;
+  --color-solo-soft: #f9dbe7; /* the same pink on large areas */
   --color-switch-off: #8f8878;
 
   /* Explore header tints (135deg gradient a -> b): neutral for "any vibe", then one pair per vibe.
@@ -189,10 +191,12 @@
   --font-weight-medium: 600;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
+  --font-weight-heavy: 800; /* page titles and section headings */
 
   /* Shadows */
-  /* Every card at rest: a 1px hairline ring, no lift. Soft shadows only on things that float. */
-  --shadow-card: 0 0 0 1px var(--color-border);
+  /* Every card at rest: white on paper with a very soft shadow. */
+  --shadow-card: 0 0 0 1px rgb(60 50 35 / 0.05), 0 6px 20px rgb(60 50 35 / 0.06);
+  --shadow-float: 0 0 0 1px rgb(60 50 35 / 0.06), 0 12px 36px rgb(60 50 35 / 0.18); /* the booking bar */
   --shadow-raised: 0 4px 18px rgb(60 50 35 / 0.04);
   --shadow-popover: 0 12px 30px rgb(60 50 35 / 0.11);
   /* For inputs that show focus on their wrapper: 2px gap, then a 2px ink ring */
@@ -315,11 +319,15 @@
 
   /* Event details */
   --details-max-width: 760px;
-  --event-photo-ratio: 21 / 9;
+  --event-photo-ratio: 3 / 2;
   --event-photo-ratio-mobile: 4 / 3;
-  --event-card-width: 380px;
-  --text-event-title: 40px;
-  --text-event-title-mobile: 28px;
+  --event-card-width: 480px;
+  --frame-width: 10px;
+  --frame-tilt: 3deg;
+  --fact-icon: 40px;
+  --text-event-section: 24px;
+  --text-event-title: 52px;
+  --text-event-title-mobile: 34px;
   --text-lead: 18px;
   --details-hero-ratio: 16 / 9;
   --details-hero-ratio-mobile: 4 / 3;
@@ -345,14 +353,16 @@
 
   /* Vibe in Explore's title ("for [any vibe]") and its panel ("What kind of night?") */
   /* Explore header: the title, and the tinted card it sits on once a vibe is picked */
-  --text-hero: 44px;
+  --text-hero: 52px;
   --text-hero-mobile: 32px;
   --text-explore-title-mobile: clamp(24px, 8vw, 32px); /* "This weekend in Madrid" on one line down to 320px */
   --hand-scale: 1.15em; /* handwriting runs small next to Urbanist */
   --when-gap: clamp(14px, 5vw, 24px);
   --filter-panel-width: 440px;
   --calendar-width: 340px;
+  --text-alone-title: 28px;
   --alone-photo: 84px;
+  --alone-print: 210px; /* the framed photo in "Going alone tonight?" */
   --alone-card-mobile: 290px;
   --switch-width: 48px;
   --switch-height: 28px;
