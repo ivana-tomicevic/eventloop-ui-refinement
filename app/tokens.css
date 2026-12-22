@@ -6,8 +6,8 @@
  * and also generates utilities (bg-brand, text-text-muted, rounded-card, text-page-title, ...).
  *
  * Contrast (WCAG AA, 4.5:1 for text), checked:
- *   text        on page 15.7:1, on surface 17.7:1, on brand-soft 14.2:1
- *   text-muted  on page 5.1:1, on surface 5.8:1, on brand-soft 4.6:1
+ *   text        on page 16.8:1, on surface 17.5:1, on brand-soft 15.3:1
+ *   text-muted  on page 5.5:1, on surface 5.7:1, on brand-soft 5.0:1
  *   on-brand    on brand (ink) 17.7:1, on brand-hover 12.8:1
  *   on-live     ink on peach 9.0:1 (peach is a BACKGROUND only, never text)
  *   free        on free-soft 5.6:1
@@ -15,9 +15,9 @@
  */
 @theme static {
   /* Surfaces */
-  --color-page: #f4f1ea; /* warm paper, every screen */
+  --color-page: #fbfaf8; /* almost white, a touch warm: every screen */
   --color-surface: #ffffff; /* cards, header, inputs */
-  --color-paper-sheet: #e6dfd1; /* the sheet askew behind a framed photo */
+  --color-paper-sheet: #eceae7; /* the sheet askew behind a framed photo */
   /* Every screen, the Explore hero included: one flat warm colour, no gradient. */
   --page-background: var(--color-page);
 
@@ -55,22 +55,22 @@
   --search-seg-min-width: 128px; /* When / Area / Vibe segments, so the bar doesn't jump as values change */
 
   /* Text */
-  --color-text: #1a1814;
-  --color-text-muted: #6a655c; /* warm grey */
+  --color-text: #19191b;
+  --color-text-muted: #66656a; /* warm grey */
   /* Explore section headers: the title, and the sub line + "Show all" */
-  --color-title: #1a1814;
-  --color-subtitle: #6a655c;
-  --color-text-secondary: #6a655c; /* nav links, unselected segments, category icons */
+  --color-title: #19191b;
+  --color-subtitle: #66656a;
+  --color-text-secondary: #66656a; /* nav links, unselected segments, category icons */
 
   /* Borders: warm hairlines on paper */
-  --color-border: #d9d3c6; /* hairlines: dividers, card and section lines */
-  --color-border-strong: #c4bcab; /* inputs, secondary buttons */
+  --color-border: #e9e7e4; /* hairlines: dividers, card and section lines */
+  --color-border-strong: #d2d0cd; /* inputs, secondary buttons */
 
   /* Brand = ink: primary buttons, selected segments/filters, active items */
-  --color-brand: #1a1814;
-  --color-brand-hover: #35322b;
-  --color-brand-soft: #ebe6db; /* selected chips/hover; pair with an ink border when selected */
-  --color-hover-warm: #ebe6db; /* hover fill for ghost buttons */
+  --color-brand: #19191b;
+  --color-brand-hover: #363639;
+  --color-brand-soft: #f1f0ee; /* selected chips/hover; pair with an ink border when selected */
+  --color-hover-warm: #f1f0ee; /* hover fill for ghost buttons */
   --color-on-brand: #ffffff;
 
   /* No accent colour of its own: older uses resolve to ink */
@@ -87,26 +87,26 @@
   --color-error-border: #e5484d; /* input border in the error state (non-text) */
 
   /* Input fields: filled at rest, white with a muted border on focus */
-  --color-field: #f4f1ea;
-  --color-field-hover: #ebe6db;
+  --color-field: #fbfaf8;
+  --color-field-hover: #f1f0ee;
 
   /* Modal backdrop */
-  --color-scrim: rgb(26 24 20 / 0.4);
+  --color-scrim: rgb(25 25 27 / 0.4);
 
   /* Focus ring: ink, drawn with a 2px gap */
-  --color-focus: #1a1814;
+  --color-focus: #19191b;
 
   /* "Hot": the "Tonight · 19:00" date chip on cards (and one confetti piece). Quiet paper chip with ink text;
      peach is kept for events that start soon. */
   --color-chip-time: var(--color-surface);
   --color-hot: var(--color-chip-time);
   /* Peach: ONLY live / soon states (starts or started < 2h), always a background with ink text. Never peach text. */
-  --color-live: #f7a66e;
-  --color-on-live: #1a1814;
+  --color-live: #ffc9a3;
+  --color-on-live: #19191b;
   /* Pink: ONLY "Host introduces you": the tag, the "Going alone?" part of Explore, the meet-up box. Ink text (11:1) */
-  --color-solo: #f4bfd6;
-  --color-solo-soft: #f9dbe7; /* the same pink on large areas */
-  --color-switch-off: #8f8878;
+  --color-solo: #f9d5e2;
+  --color-solo-soft: #fdeef4; /* the same pink on large areas */
+  --color-switch-off: #8b8a8e;
 
   /* Explore header tints (135deg gradient a -> b): neutral for "any vibe", then one pair per vibe.
      Very light: about 10% saturation or less; ink text 15.7:1+ and muted text 4.8:1+ on all. */
@@ -159,8 +159,6 @@
   /* Type */
   /* One family everywhere: Urbanist */
   --font-display: var(--font-sans);
-  /* Handwriting: ONLY the word "Madrid" on Explore */
-  --font-hand: var(--font-caveat), cursive;
   --font-sans:
     var(--font-urbanist), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     Arial, sans-serif;
@@ -195,19 +193,19 @@
 
   /* Shadows */
   /* Every card at rest: white on paper with a very soft shadow. */
-  --shadow-card: 0 0 0 1px rgb(60 50 35 / 0.05), 0 6px 20px rgb(60 50 35 / 0.06);
-  --shadow-float: 0 0 0 1px rgb(60 50 35 / 0.06), 0 12px 36px rgb(60 50 35 / 0.18); /* the booking bar */
-  --shadow-raised: 0 4px 18px rgb(60 50 35 / 0.04);
-  --shadow-popover: 0 12px 30px rgb(60 50 35 / 0.11);
+  --shadow-card: 0 0 0 1px rgb(30 28 40 / 0.05), 0 6px 20px rgb(30 28 40 / 0.06);
+  --shadow-float: 0 0 0 1px rgb(30 28 40 / 0.06), 0 12px 36px rgb(30 28 40 / 0.18); /* the booking bar */
+  --shadow-raised: 0 4px 18px rgb(30 28 40 / 0.04);
+  --shadow-popover: 0 12px 30px rgb(30 28 40 / 0.11);
   /* For inputs that show focus on their wrapper: 2px gap, then a 2px ink ring */
   --shadow-focus: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--color-focus);
-  --shadow-sheet: 0 8px 32px rgb(60 50 35 / 0.06); /* onboarding card */
+  --shadow-sheet: 0 8px 32px rgb(30 28 40 / 0.06); /* onboarding card */
   --shadow-search: 0 0 0 1px var(--color-border); /* Explore search card */
   /* White category pills: one faint edge, quieter than --shadow-search so the search bar stays the
      loudest control. Reaches 3px (offset + blur), inside the scrolling row's 4px (--space-1) padding. */
   --shadow-chip: 0 0 0 1px var(--color-border);
   /* The bookmark circle on a card photo: a soft ring so it separates from light photos too */
-  --shadow-save: 0 0 0 1px rgb(60 50 35 / 0.08), 0 1px 3px rgb(60 50 35 / 0.18);
+  --shadow-save: 0 0 0 1px rgb(30 28 40 / 0.08), 0 1px 3px rgb(30 28 40 / 0.18);
 
   /* shadcn/ui names, mapped onto the tokens above */
   --color-background: var(--color-page);
@@ -290,7 +288,7 @@
   /* Vibe chips */
   --vibe-padding: 9px 15px;
   --vibe-icon-gap: 6px;
-  --vibe-border-selected: #c4bcab; /* slightly darker warm border on a selected chip */
+  --vibe-border-selected: #d2d0cd; /* slightly darker warm border on a selected chip */
   --vibe-transition: 150ms ease;
   /* Category chips: every icon uses --color-text-secondary (no per-category colours).
      The blue below is kept only for one booking-success confetti piece (app/onboarding.css). */
@@ -356,14 +354,12 @@
   --text-hero: 52px;
   --text-hero-mobile: 32px;
   --text-explore-title-mobile: clamp(24px, 8vw, 32px); /* "This weekend in Madrid" on one line down to 320px */
-  --hand-scale: 1.15em; /* handwriting runs small next to Urbanist */
   --when-gap: clamp(14px, 5vw, 24px);
   --filter-panel-width: 440px;
   --calendar-width: 340px;
   --text-alone-title: 28px;
-  --alone-photo: 84px;
-  --alone-print: 210px; /* the framed photo in "Going alone tonight?" */
-  --alone-card-mobile: 290px;
+  --host-dot: 28px; /* the host's initial on a card */
+  --alone-card-mobile: 82%; /* the edge of the next card stays in view */
   --switch-width: 48px;
   --switch-height: 28px;
   --text-hero-sub: 16px;

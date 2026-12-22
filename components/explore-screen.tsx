@@ -1,18 +1,14 @@
 "use client";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Search, SlidersHorizontal } from "lucide-react";
-import Image from "next/image";
 import SiteNav from "./site-nav";
 import EventCard from "./event-card";
 import DatePicker from "./date-picker";
 import FilterPanel from "./filter-panel";
 import { CATEGORIES } from "./vibes";
 import { authUrl, isSignedIn, startHosting, toggleSave } from "./auth";
-import { eventHost, readHostProfile } from "./host";
+import { readHostProfile } from "./host";
 import {
-  eventDate,
-  eventImage,
-  eventPrice,
   getEvents,
   getSavedIds,
   isPastForExplore,
@@ -48,7 +44,7 @@ const PANEL_OFF = {
   language: "",
 } satisfies Partial<ExploreFilters>;
 /** Events on top of Explore where the host meets the people who come alone. */
-const MAX_MEET = 4;
+const MAX_MEET = 3;
 const names = (list: string[]) =>
   list.length < 2 ? list.join("") : `${list.slice(0, -1).join(", ")} or ${list.at(-1)}`;
 
@@ -172,6 +168,15 @@ export default function ExploreScreen() {
       ? { title: "Nothing matches all of that.", label: "Clear all", go: clearAll }
       : { title: "Nothing on right now. New events drop every week." };
   };
+  const card = (e: EventRecord) => (
+    <EventCard
+      key={e.id}
+      event={e}
+      timeOnly={oneDay}
+      saved={saved.includes(String(e.id))}
+      onSave={(id) => setSaved(toggleSave(id))}
+    />
+  );
   const empty = loaded && !results.length ? wayOut() : null;
 
   return (
@@ -182,7 +187,7 @@ export default function ExploreScreen() {
       <div className="eventloop-content explore-content ex">
         <div className="ex-top">
           <h1 className="ex-title">
-            {title} in <span>Madrid</span>
+            {title} in Madrid
           </h1>
           <div className="ex-when" role="group" aria-label="When">
             {tabs.map((w) => (
@@ -242,38 +247,11 @@ export default function ExploreScreen() {
 
         {alone.length > 0 && (
           <section className="ex-alone" aria-labelledby="alone-title">
-            <div>
-              <h2 id="alone-title">Going alone{day || filters.when === "all" ? "" : ` ${phrase}`}?</h2>
-              <p>
-                These hosts come 15 minutes early, find everyone who&apos;s on their own and introduce
-                you to each other.
-              </p>
-              <div className="ex-alone__print" aria-hidden="true">
-                <span>
-                  <Image src="/photos/events/tapas-table.jpg" alt="" fill sizes="210px" className="object-cover" />
-                </span>
-              </div>
-            </div>
-            <ul>
-              {alone.map((e) => (
-                <li key={e.id}>
-                  <a href={`/events/${e.id}`}>
-                    <span className="ex-alone__photo">
-                      <Image src={eventImage(e)} alt="" fill sizes="96px" className="object-cover" />
-                    </span>
-                    <span>
-                      <strong>{e.title}</strong>
-                      <span>
-                        Meet {eventHost(e)?.name || "the host"} at {meetUp(e)?.time}
-                      </span>
-                      <small>
-                        {[!oneDay && eventDate(e).split(" · ")[0], e.neighbourhood, eventPrice(e)].filter(Boolean).join(" · ")}
-                      </small>
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <h2 id="alone-title">Going alone{day || filters.when === "all" ? "" : ` ${phrase}`}?</h2>
+            <p className="ex-alone__lead">
+              The host meets you 15 minutes early and introduces you to the others.
+            </p>
+            <div className="el-grid">{alone.map(card)}</div>
           </section>
         )}
 
@@ -307,15 +285,7 @@ export default function ExploreScreen() {
               </div>
             )}
             <div className="el-grid">
-              {rest.map((e) => (
-                <EventCard
-                  key={e.id}
-                  event={e}
-                  timeOnly={oneDay}
-                  saved={saved.includes(String(e.id))}
-                  onSave={(id) => setSaved(toggleSave(id))}
-                />
-              ))}
+              {rest.map(card)}
             </div>
           </section>
         )}

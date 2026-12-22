@@ -20,13 +20,6 @@
   letter-spacing: var(--tracking-hero);
   line-height: var(--line-height-hero);
 }
-.ex-title span {
-  font-family: var(--font-hand);
-  font-size: var(--hand-scale);
-  font-weight: var(--font-weight-bold);
-  letter-spacing: 0;
-  line-height: 0; /* the taller handwriting doesn't push the line apart */
-}
 .ex-when {
   display: flex;
   gap: var(--when-gap);
@@ -271,107 +264,21 @@
 
 /* ---------- Going alone: the evenings where the host introduces you ---------- */
 .ex-alone {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
-  gap: var(--space-4) var(--space-6);
-  margin-bottom: var(--space-6);
-  padding: var(--space-5);
-  border-radius: var(--radius-sheet);
-  background: var(--color-solo-soft);
+  margin-bottom: var(--space-7);
 }
-.ex-alone :is(h2, p) {
+.ex-alone > :is(h2, p) {
   margin: 0;
 }
 .ex-alone h2 {
   font-size: var(--text-alone-title);
   font-weight: var(--font-weight-heavy);
   letter-spacing: var(--tracking-title);
-  line-height: 1.1;
+  line-height: 1.15;
 }
-.ex-alone p {
-  margin-top: var(--space-2);
-  font-size: var(--text-filter);
-  line-height: 1.45;
-}
-/* A print on the table: white frame, a sheet of paper askew behind it */
-.ex-alone__print {
-  position: relative;
-  isolation: isolate;
-  width: var(--alone-print);
-  margin: var(--space-5) 0 var(--space-1) var(--space-1);
-  padding: var(--space-2);
-  border-radius: var(--radius-card);
-}
-.ex-alone__print::before,
-.ex-alone__print::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  border-radius: inherit;
-}
-.ex-alone__print::after {
-  background: var(--color-surface);
-  box-shadow: var(--shadow-card);
-}
-.ex-alone__print::before {
-  background: var(--color-solo);
-  transform: rotate(calc(-1.4 * var(--frame-tilt)));
-}
-.ex-alone__print span {
-  position: relative;
-  display: block;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  border-radius: var(--space-2);
-}
-.ex-alone ul {
-  display: grid;
-  align-content: center;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.ex-alone a {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  height: 100%;
-  padding: var(--space-2);
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font-size: var(--text-meta);
-  line-height: 1.35;
-  text-decoration: none;
-}
-.ex-alone a:hover strong {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.ex-alone__photo {
-  position: relative;
-  flex: none;
-  width: var(--alone-photo);
-  aspect-ratio: 1;
-  overflow: hidden;
-  border-radius: var(--radius-button);
-  background: var(--photo-placeholder);
-}
-.ex-alone a > span:last-child {
-  display: grid;
-  gap: var(--card-line-gap);
-  min-width: 0;
-}
-.ex-alone strong {
-  font-size: var(--text-input);
-  font-weight: var(--font-weight-semibold);
-}
-.ex-alone small {
+.ex-alone p.ex-alone__lead {
+  margin: var(--space-1) 0 var(--space-4);
   color: var(--color-text-muted);
-  font-size: inherit;
+  font-size: var(--text-input);
 }
 
 /* ---------- Results ---------- */
@@ -579,40 +486,30 @@
   }
 }
 
-@media (max-width: 900px) {
-  .ex-alone__print {
-    display: none;
-  }
-  .ex-alone {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
 @media (max-width: 720px) {
   /* The cards scroll sideways, so the other events stay within reach */
   .ex-alone {
-    margin: 0 calc(-1 * var(--page-gutter-mobile)) var(--space-5);
-    padding: var(--space-4) 0;
-    border-radius: 0;
+    margin-bottom: var(--space-5);
   }
-  .ex-alone > div {
-    padding-inline: var(--page-gutter-mobile);
-  }
-  .ex-alone ul {
+  .ex .ex-alone .el-grid {
     display: flex;
-    padding-inline: var(--page-gutter-mobile);
+    gap: var(--space-3);
+    margin-inline: calc(-1 * var(--page-gutter-mobile));
+    padding: var(--space-1) var(--page-gutter-mobile) var(--space-5);
     overflow-x: auto;
     scroll-padding-inline: var(--page-gutter-mobile);
     scroll-snap-type: x proximity;
     scrollbar-width: none;
   }
-  .ex-alone ul::-webkit-scrollbar {
+  .ex-alone .el-grid::-webkit-scrollbar {
     display: none;
   }
-  .ex-alone li {
+  .ex-alone .el-card {
     flex: 0 0 var(--alone-card-mobile);
+    height: auto;
     scroll-snap-align: start;
   }
-  .ex-alone li:only-child {
+  .ex-alone .el-card:only-child {
     flex-basis: 100%;
   }
   .eventloop-content.explore-content.ex {

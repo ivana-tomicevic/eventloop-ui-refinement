@@ -110,27 +110,6 @@
   font-weight: var(--font-weight-heavy);
   letter-spacing: var(--tracking-title);
 }
-/* The one drawn detail on the page */
-.ev .ev__drawn {
-  position: relative;
-  width: fit-content;
-  margin-bottom: var(--space-5);
-}
-.ev__drawn svg {
-  position: absolute;
-  top: calc(100% + var(--space-1));
-  left: 0;
-  width: 100%;
-  height: var(--space-2);
-  overflow: visible;
-  fill: none;
-  stroke: var(--color-live);
-  stroke-linecap: round;
-  stroke-width: 3px;
-}
-.ev__drawn path {
-  vector-effect: non-scaling-stroke;
-}
 .ev__plan {
   display: grid;
   gap: var(--space-3);

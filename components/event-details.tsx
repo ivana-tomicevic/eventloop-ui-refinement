@@ -139,12 +139,7 @@ export default function EventDetails({ id }: { id: string }) {
 
           {event.plan && event.plan.length > 0 && (
             <section aria-labelledby="plan-title">
-              <h2 id="plan-title" className="ev__drawn">
-                What you&apos;ll do
-                <svg viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true">
-                  <path d="M2 6C36 2 80 2 118 5" />
-                </svg>
-              </h2>
+              <h2 id="plan-title">What you&apos;ll do</h2>
               <ol className="ev__plan">
                 {event.plan.map((step) => (
                   <li key={step}>{step}</li>

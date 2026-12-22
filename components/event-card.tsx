@@ -7,12 +7,15 @@ import {
   eventImage,
   eventImageAlt,
   eventPrice,
+  eventTiming,
+  meetUp,
   soonChip,
   type EventRecord,
 } from "./event-data";
+import { eventHost } from "./host";
 
 /**
- * Event card: photo, title, time and neighbourhood, price, and at most one tag.
+ * Event card: photo, title, time and neighbourhood, price; with a host meet-up also "Meet Sara at 19:45".
  * The whole card is one link; the save heart is a separate button laid over the image
  * (a button can't live inside a link).
  * Organizer screens reuse it: without `onSave` there is no heart, and `href={null}` makes a
@@ -44,6 +47,9 @@ export default function EventCard({
   const [day, time] = eventDate(event).split(" · ");
   const when = time ? (timeOnly ? time : `${day} ${time}`) : day;
   const place = event.online ? "Online" : event.neighbourhood || event.venue || event.location;
+  /** "Meet Sara at 19:45": the host introduces the people who come alone. */
+  const meet = eventTiming(event).state === "upcoming" ? meetUp(event) : null;
+  const host = eventHost(event)?.name || "the host";
   const Wrapper = href === null ? "div" : "a";
   const link = href === null ? {} : { href: href ?? `/events/${event.id}` };
   return (
@@ -69,10 +75,15 @@ export default function EventCard({
         <div className="el-card__body">
           <h3 className="el-card__title">{event.title}</h3>
           <p className="el-card__meta">{[when, place].filter(Boolean).join(" · ")}</p>
+          {meet && (
+            <p className="el-card__meet">
+              <span aria-hidden="true">{host.replace(/^the /, "").charAt(0).toUpperCase()}</span>
+              Meet {host} at {meet.time}
+            </p>
+          )}
           <div className="el-card__footer">
             {/* "Free" or "€18": the same bold ink price either way */}
             <span className="el-card__price">{price}</span>
-            {event.soloFriendly && <span className="el-card__solo">Host introduces you</span>}
           </div>
           {note && <p className="el-card__note">{note}</p>}
         </div>
