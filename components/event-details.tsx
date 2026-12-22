@@ -28,7 +28,8 @@ import {
   type EventRecord,
 } from "./event-data";
 import { authUrl, isSignedIn, toggleSave } from "./auth";
-import { hostName } from "./host";
+import { eventHost } from "./host";
+import { ComingAlone } from "./meet-up";
 
 /** "4 spots left" shows from here down; more than that is no news. */
 const FEW_SPOTS = 10;
@@ -101,9 +102,7 @@ export default function EventDetails({ id }: { id: string }) {
   // The price already says "free entry" or "ticket required"; anything else is worth a line.
   const entry = /^(free entry|ticket required)$/i.test(event.entry || "") ? "" : event.entry;
   const about = event.description || event.summary;
-  // Events made in the app have the account's host profile instead of a demo host.
-  const profile = hostName(event);
-  const host = event.host || (profile ? { name: profile, line: undefined } : null);
+  const host = eventHost(event);
   /** Started, over or full: the button stays in place but says why it can't be used. */
   const closed =
     timing.state === "ended"
@@ -149,6 +148,8 @@ export default function EventDetails({ id }: { id: string }) {
           </header>
           {about && <p className="ev__about">{about}</p>}
 
+          {timing.state === "upcoming" && <ComingAlone event={event} />}
+
           {event.plan && event.plan.length > 0 && (
             <section aria-labelledby="plan-title">
               <h2 id="plan-title">What you&apos;ll do</h2>
@@ -172,9 +173,6 @@ export default function EventDetails({ id }: { id: string }) {
                   {host.line}
                 </p>
               </div>
-              {event.soloFriendly && (
-                <p className="ev__alone">Coming alone? {host.name} will introduce you to people.</p>
-              )}
             </section>
           )}
         </div>

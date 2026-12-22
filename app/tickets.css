@@ -211,3 +211,9 @@
 }
 
 /* ---------- Confirmation ---------- */
+
+/* "Meet Sara at 19:45": booked with "I'm coming alone" */
+.el-ticket__body .el-ticket__meet {
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+}

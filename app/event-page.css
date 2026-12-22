@@ -74,7 +74,7 @@
   font-size: var(--text-lead);
   line-height: 1.5;
 }
-.ev__main section {
+.ev__main section:not(.el-meet) {
   margin-top: var(--space-6);
   padding-top: var(--space-5);
   border-top: 1px solid var(--color-border);
@@ -131,11 +131,6 @@
   background: var(--color-brand-soft);
   font-size: var(--text-feat-title);
   font-weight: var(--font-weight-semibold);
-}
-.ev .ev__alone {
-  margin-top: var(--space-4);
-  font-size: var(--text-input);
-  line-height: 1.5;
 }
 
 /* ---------- Right: when, where, booking ---------- */
@@ -272,7 +267,7 @@
   .ev__main header {
     margin-top: var(--space-5);
   }
-  .ev__main section {
+  .ev__main section:not(.el-meet) {
     order: 2;
   }
   .ev__card {

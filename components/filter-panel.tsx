@@ -105,7 +105,7 @@ export default function FilterPanel({
             <label className="ex-switch">
               <span>
                 Host introduces you to people
-                <small>Every event is open to solo guests. Here the host makes the first introductions.</small>
+                <small>Every event is open to solo guests. Here the host meets you 15 minutes early.</small>
               </span>
               <input
                 type="checkbox"

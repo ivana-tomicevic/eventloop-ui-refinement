@@ -1,17 +1,22 @@
 "use client";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Search, SlidersHorizontal } from "lucide-react";
+import Image from "next/image";
 import SiteNav from "./site-nav";
 import EventCard from "./event-card";
 import DatePicker from "./date-picker";
 import FilterPanel from "./filter-panel";
 import { CATEGORIES } from "./vibes";
 import { authUrl, isSignedIn, startHosting, toggleSave } from "./auth";
-import { readHostProfile } from "./host";
+import { eventHost, readHostProfile } from "./host";
 import {
+  eventDate,
+  eventImage,
+  eventPrice,
   getEvents,
   getSavedIds,
   isPastForExplore,
+  meetUp,
   type EventRecord,
 } from "./event-data";
 import {
@@ -42,12 +47,15 @@ const PANEL_OFF = {
   price: "",
   language: "",
 } satisfies Partial<ExploreFilters>;
+/** Events on top of Explore where the host meets the people who come alone. */
+const MAX_MEET = 4;
 const names = (list: string[]) =>
   list.length < 2 ? list.join("") : `${list.slice(0, -1).join(", ")} or ${list.at(-1)}`;
 
 /**
  * Explore. The title names the picked time ("Tonight in Madrid"); under it the days, the search
- * with Filters, and five vibes; then the events, soonest first. Everything else lives in the Filters panel.
+ * with Filters, and five vibes; then the evenings where the host introduces the people who come
+ * alone, and the other events, soonest first. Everything else lives in the Filters panel.
  */
 export default function ExploreScreen() {
   const [events, setEvents] = useState<EventRecord[]>([]);
@@ -116,6 +124,7 @@ export default function ExploreScreen() {
   };
   const vibe = EXPLORE_VIBES.find((v) => v.id === filters.vibe);
   const inPanel = panelCount(filters);
+  const oneDay = filters.when === "tonight" || filters.when === "tomorrow" || Boolean(day);
   const query = filters.query.trim();
   const active = [
     query && `“${query}”`,
@@ -126,6 +135,11 @@ export default function ExploreScreen() {
     filters.price && (filters.price === "free" ? "Free" : "Up to €10"),
     filters.language && (filters.language === "english" ? "In English" : "In Spanish"),
   ].filter(Boolean);
+  /** On top until something is filtered; then every match is in one list. An event is never in both. */
+  const alone = active.length
+    ? []
+    : results.filter((e) => (meetUp(e)?.at ?? 0) > clock).slice(0, MAX_MEET);
+  const rest = results.filter((e) => !alone.includes(e));
   const clearAll = () => change(NO_FILTERS);
 
   /** The empty state names one thing to drop that brings events back; then it tries another day. */
@@ -166,22 +180,24 @@ export default function ExploreScreen() {
         <SiteNav showSearch={false} />
       </div>
       <div className="eventloop-content explore-content ex">
-        <h1 className="ex-title">
-          {title} in <span>Madrid</span>
-        </h1>
-        <div className="ex-when" role="group" aria-label="When">
-          {tabs.map((w) => (
-            <button
-              key={w.id}
-              type="button"
-              className="ex-when__day"
-              aria-pressed={filters.when === w.id}
-              onClick={() => change({ when: w.id })}
-            >
-              {w.label}
-            </button>
-          ))}
-          <DatePicker value={day || (filters.when === "all" ? "all" : "")} days={days} onPick={pickDay} />
+        <div className="ex-top">
+          <h1 className="ex-title">
+            {title} in <span>Madrid</span>
+          </h1>
+          <div className="ex-when" role="group" aria-label="When">
+            {tabs.map((w) => (
+              <button
+                key={w.id}
+                type="button"
+                className="ex-when__day"
+                aria-pressed={filters.when === w.id}
+                onClick={() => change({ when: w.id })}
+              >
+                {w.label}
+              </button>
+            ))}
+            <DatePicker value={day || (filters.when === "all" ? "all" : "")} days={days} onPick={pickDay} />
+          </div>
         </div>
 
         <div className="ex-controls">
@@ -224,12 +240,47 @@ export default function ExploreScreen() {
           ))}
         </div>
 
+        {alone.length > 0 && (
+          <section className="ex-alone" aria-labelledby="alone-title">
+            <div>
+              <h2 id="alone-title">Going alone{day || filters.when === "all" ? "" : ` ${phrase}`}?</h2>
+              <p>
+                These hosts come 15 minutes early, find everyone who&apos;s on their own and introduce
+                you to each other.
+              </p>
+            </div>
+            <ul>
+              {alone.map((e) => (
+                <li key={e.id}>
+                  <a href={`/events/${e.id}`}>
+                    <span className="ex-alone__photo">
+                      <Image src={eventImage(e)} alt="" fill sizes="96px" className="object-cover" />
+                    </span>
+                    <span>
+                      <strong>{e.title}</strong>
+                      <span>
+                        Meet {eventHost(e)?.name || "the host"} at {meetUp(e)?.time}
+                        {!oneDay && `, ${eventDate(e).split(" · ")[0]}`}
+                      </span>
+                      <small>
+                        {[e.neighbourhood, eventPrice(e)].filter(Boolean).join(" · ")}
+                      </small>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         {loaded && (
           <section aria-labelledby="results-title">
-            {results.length > 0 && (
+            {rest.length > 0 && (
               <div className="ex-summary">
                 <h2 id="results-title" aria-live="polite">
-                  {results.length} {results.length === 1 ? "event" : "events"} {phrase}
+                  {alone.length > 0
+                    ? `Also ${phrase}`
+                    : `${rest.length} ${rest.length === 1 ? "event" : "events"} ${phrase}`}
                   {active.length > 0 && <span> · {active.join(" · ")}</span>}
                 </h2>
                 {active.length > 0 ? (
@@ -237,7 +288,7 @@ export default function ExploreScreen() {
                     Clear all
                   </button>
                 ) : (
-                  <p>Soonest first</p>
+                  <p>{alone.length > 0 ? `${rest.length} ${rest.length === 1 ? "event" : "events"}` : "Soonest first"}</p>
                 )}
               </div>
             )}
@@ -252,11 +303,11 @@ export default function ExploreScreen() {
               </div>
             )}
             <div className="el-grid">
-              {results.map((e) => (
+              {rest.map((e) => (
                 <EventCard
                   key={e.id}
                   event={e}
-                  timeOnly={filters.when === "tonight" || Boolean(day)}
+                  timeOnly={oneDay}
                   saved={saved.includes(String(e.id))}
                   onSave={(id) => setSaved(toggleSave(id))}
                 />

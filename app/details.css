@@ -276,3 +276,45 @@
   min-height: var(--tap-min);
 }
 
+
+/* ---------- "Host introduces you": the meet-up (components/meet-up.tsx) ---------- */
+.el-meet {
+  margin-top: var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--color-solo);
+  color: var(--color-text);
+  font-size: var(--text-input);
+  line-height: 1.45;
+  text-align: left;
+}
+.el-meet :is(h2, p) {
+  margin: 0;
+}
+.el-meet h2 {
+  margin-bottom: var(--space-1);
+}
+.el-meet .el-meet__note {
+  margin-top: var(--space-2);
+  font-size: var(--text-meta);
+}
+.el-meet--choice {
+  display: flex;
+  gap: var(--space-3);
+  margin-top: 0;
+  padding: var(--space-4);
+  font-size: var(--text-meta);
+  cursor: pointer;
+}
+.el-meet--choice input {
+  flex: none;
+  width: var(--icon-md);
+  height: var(--icon-md);
+  margin: 0;
+  accent-color: var(--color-brand);
+}
+.el-meet--choice strong {
+  display: block;
+  font-size: var(--text-input);
+  line-height: 1.2;
+}

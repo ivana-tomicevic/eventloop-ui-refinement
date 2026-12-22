@@ -4,7 +4,7 @@ import { ChevronDown, ImagePlus } from "lucide-react";
 import OrganizerNav from "./organizer-nav";
 import EventCard from "./event-card";
 import { CATEGORIES, NEIGHBOURHOODS } from "./vibes";
-import { findEvent, saveEvent, type EventRecord } from "./event-data";
+import { MEET_EARLY_MIN, MEET_MAX_PEOPLE, findEvent, saveEvent, type EventRecord } from "./event-data";
 import { currentUserId } from "./auth";
 import { isMine } from "./host";
 import FieldError from "./field-error";
@@ -22,6 +22,8 @@ type Form = {
   description: string;
   image: string; // data URL or /path
   soloFriendly: boolean;
+  meetSpot: string; // where the host meets the people who come alone
+  capacity: string; // how many people fit; asked only with soloFriendly
 };
 type Field = keyof Form;
 type Errors = Partial<Record<Field, string>>;
@@ -37,6 +39,8 @@ const empty: Form = {
   description: "",
   image: "",
   soloFriendly: false,
+  meetSpot: "",
+  capacity: "",
 };
 const ORDER: Field[] = [
   "title",
@@ -48,6 +52,8 @@ const ORDER: Field[] = [
   "price",
   "description",
   "image",
+  "capacity",
+  "meetSpot",
 ];
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -73,6 +79,13 @@ function validate(f: Form, publishing: boolean): Errors {
   if (f.description.trim().length < 20)
     e.description = "Tell people what to expect (20+ characters).";
   if (!f.image) e.image = "Add a cover photo.";
+  if (f.soloFriendly) {
+    const people = Number(f.capacity);
+    if (!Number.isInteger(people) || people < 2) e.capacity = "How many people fit?";
+    else if (people > MEET_MAX_PEOPLE)
+      e.capacity = `Introductions work for up to ${MEET_MAX_PEOPLE} people. Untick this for a bigger event.`;
+    if (!f.meetSpot.trim()) e.meetSpot = "Where do you meet them?";
+  }
   return e;
 }
 
@@ -97,6 +110,8 @@ function toEvent(
     description: f.description.trim() || undefined,
     image: f.image || undefined,
     soloFriendly: f.soloFriendly || undefined,
+    meetSpot: (f.soloFriendly && f.meetSpot.trim()) || undefined,
+    capacity: f.soloFriendly ? Number(f.capacity) || undefined : base?.capacity,
     status,
     ownerId: base?.ownerId || currentUserId(),
     deleted: false,
@@ -130,6 +145,8 @@ export default function CreateEventPage() {
       description: existing.description || existing.summary || "",
       image: existing.image || "",
       soloFriendly: Boolean(existing.soloFriendly),
+      meetSpot: existing.meetSpot || "",
+      capacity: existing.capacity ? String(existing.capacity) : "",
     });
   }, []);
 
@@ -362,14 +379,40 @@ export default function CreateEventPage() {
                 onChange={(e) => set("soloFriendly", e.target.checked)}
               />
               <span>
-                <strong>I introduce guests to each other</strong>
+                <strong>I introduce people who come alone</strong>
                 <span className="el-join__hint">
-                  Everyone can come alone. Tick this if you make the first
-                  introductions, and your event gets the &ldquo;Host introduces
+                  You&apos;re there {MEET_EARLY_MIN} minutes early, at the spot you name,
+                  and introduce them to each other. For events up to{" "}
+                  {MEET_MAX_PEOPLE} people. Yours gets the &ldquo;Host introduces
                   you&rdquo; tag.
                 </span>
               </span>
             </label>
+            {form.soloFriendly && (
+              <div className="el-pay__row">
+                <label className="el-join__field">
+                  How many people fit?
+                  <input
+                    {...described("capacity")}
+                    inputMode="numeric"
+                    placeholder="20"
+                    value={form.capacity}
+                    onChange={(e) => set("capacity", e.target.value.replace(/\D/g, ""))}
+                  />
+                  {error("capacity")}
+                </label>
+                <label className="el-join__field">
+                  Where do you meet them?
+                  <input
+                    {...described("meetSpot")}
+                    placeholder="By the bar"
+                    value={form.meetSpot}
+                    onChange={(e) => set("meetSpot", e.target.value)}
+                  />
+                  {error("meetSpot")}
+                </label>
+              </div>
+            )}
 
             <div role="alert">
               {saveFailed && (
