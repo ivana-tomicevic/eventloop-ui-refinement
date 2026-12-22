@@ -358,6 +358,8 @@
   --filter-panel-width: 440px;
   --calendar-width: 340px;
   --text-alone-title: 28px;
+  --bubble-padding: 20px; /* "Going alone tonight?"; stays under --page-gutter */
+  --radius-bubble: 32px;
   --host-dot: 28px; /* the host's initial on a card */
   --alone-card-mobile: 82%; /* the edge of the next card stays in view */
   --switch-width: 48px;
