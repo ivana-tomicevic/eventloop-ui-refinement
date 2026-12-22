@@ -102,7 +102,7 @@
   /* Peach: ONLY live / soon states (starts or started < 2h), always a background with ink text. Never peach text. */
   --color-live: #f7a66e;
   --color-on-live: #1a1814;
-  /* Pink: ONLY the "Solo-friendly" tag, with ink text (11:1) */
+  /* Pink: ONLY the "Host introduces you" tag, with ink text (11:1) */
   --color-solo: #f4bfd6;
   --color-switch-off: #8f8878;
 

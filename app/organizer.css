@@ -309,7 +309,7 @@
   font-size: var(--text-body);
 }
 
-/* "Welcome people coming alone" tick in Create an event */
+/* "I introduce guests to each other" tick in Create an event */
 .el-create__check {
   display: flex;
   align-items: flex-start;

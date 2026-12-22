@@ -23,7 +23,8 @@ Web app for discovering small local events (by interest, mood, AI-style search).
 - Font: Urbanist everywhere (--font-sans). Handwriting (Caveat, --font-hand) ONLY for the word "Madrid" on Explore.
 - Explore header: one title that follows the picked time ("Tonight in Madrid", "This weekend in Madrid"). Under it the days as text with an underline (Tonight / Tomorrow / Weekend / Pick a date, "Today" before 17:00). The calendar (`components/date-picker.tsx`) offers only days with events, plus "Any date", then search + Filters, then the vibes. No card, no illustration.
 - Shapes: pills ONLY for the vibes and small tags. Fields, buttons and the choices in the Filters panel have 12px corners.
-- Peach (--color-live) ONLY for "In 20 min": events starting within the hour. Pink (--color-solo) ONLY for the "Solo-friendly" tag. Both are backgrounds with ink text, never text colours.
+- Peach (--color-live) ONLY for "In 20 min": events starting within the hour. Pink (--color-solo) ONLY for the "Host introduces you" tag. Both are backgrounds with ink text, never text colours.
+- Every event is open to people who come alone; never write copy that suggests otherwise (no "Solo-friendly"). The tag says what the host does: "Host introduces you".
 - Event card: photo, title, time + neighbourhood, price, Save, at most one tag. Nothing else.
 - Event page: photo, title, "What you'll do", host; price, Save and "Grab a spot" always in view (card on desktop, bottom bar on phones). A line without data is left out. "spots left" only from 10 down. Hosts, plans and numbers of the demo events live in `components/demo-details.ts`.
 - Explore filters: time, search and five vibes are on the screen; "What are you into?", "Which barrio?", "Going alone?", Price and Language are in the Filters panel, in that order. No Timeline and no category row.

@@ -122,7 +122,7 @@ export default function ExploreScreen() {
     vibe?.label,
     ...CATEGORIES.filter((c) => filters.what.includes(c.id)).map((c) => c.label),
     ...filters.where,
-    filters.solo && "Solo-friendly",
+    filters.solo && "Host introduces you",
     filters.price && (filters.price === "free" ? "Free" : "Up to €10"),
     filters.language && (filters.language === "english" ? "In English" : "In Spanish"),
   ].filter(Boolean);
@@ -135,7 +135,7 @@ export default function ExploreScreen() {
       { on: !!filters.where.length, title: `Nothing in ${names(filters.where)} ${phrase}.`, label: "Try all Madrid", next: { where: [] } },
       { on: !!filters.language, title: `Nothing in ${filters.language === "english" ? "English" : "Spanish"} ${phrase}.`, label: "Try any language", next: { language: "" } },
       { on: !!filters.price, title: `Nothing at that price ${phrase}.`, label: "Try any price", next: { price: "" } },
-      { on: filters.solo, title: `Nothing solo-friendly ${phrase}.`, label: "Show everything else", next: { solo: false } },
+      { on: filters.solo, title: `No host introductions ${phrase}.`, label: "Show everything else", next: { solo: false } },
       { on: !!filters.what.length, title: `No ${names(what)} ${phrase}.`, label: "Try anything", next: { what: [] } },
       { on: !!vibe, title: `Nothing for “${vibe?.label}” ${phrase}.`, label: "Try any vibe", next: { vibe: "" } },
       { on: !!query, title: `Nothing for “${query}” ${phrase}.`, label: "Clear search", next: { query: "" } },

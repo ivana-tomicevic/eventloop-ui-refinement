@@ -169,7 +169,7 @@
   line-height: 1.2;
 }
 
-/* The one tag a card can have: the host welcomes people who come alone */
+/* The one tag a card can have: the host introduces guests to each other */
 .el-card__solo {
   padding: var(--chip-padding);
   border-radius: var(--radius-pill);

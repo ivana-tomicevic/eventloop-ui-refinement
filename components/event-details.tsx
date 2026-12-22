@@ -145,7 +145,7 @@ export default function EventDetails({ id }: { id: string }) {
         <div className="ev__main">
           <header>
             <h1>{event.title}</h1>
-            {event.soloFriendly && <span className="el-card__solo">Solo-friendly</span>}
+            {event.soloFriendly && <span className="el-card__solo">Host introduces you</span>}
           </header>
           {about && <p className="ev__about">{about}</p>}
 
@@ -173,7 +173,7 @@ export default function EventDetails({ id }: { id: string }) {
                 </p>
               </div>
               {event.soloFriendly && (
-                <p className="ev__alone">Coming alone? Good. Say hi to {host.name} when you get there.</p>
+                <p className="ev__alone">Coming alone? {host.name} will introduce you to people.</p>
               )}
             </section>
           )}

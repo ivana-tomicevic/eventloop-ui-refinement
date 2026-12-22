@@ -368,8 +368,7 @@
   padding: 0;
   border: 0;
 }
-.ex-panel legend,
-.ex-switch {
+.ex-panel legend {
   font-size: var(--text-input);
   font-weight: var(--font-weight-semibold);
 }
@@ -379,10 +378,12 @@
 }
 .ex-switch {
   display: flex;
+  width: 100%;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
   min-height: var(--tap-min);
+  font-size: var(--text-filter);
   cursor: pointer;
 }
 .ex-switch small {

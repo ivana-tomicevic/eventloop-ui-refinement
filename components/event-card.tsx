@@ -72,7 +72,7 @@ export default function EventCard({
           <div className="el-card__footer">
             {/* "Free" or "€18": the same bold ink price either way */}
             <span className="el-card__price">{price}</span>
-            {event.soloFriendly && <span className="el-card__solo">Solo-friendly</span>}
+            {event.soloFriendly && <span className="el-card__solo">Host introduces you</span>}
           </div>
           {note && <p className="el-card__note">{note}</p>}
         </div>

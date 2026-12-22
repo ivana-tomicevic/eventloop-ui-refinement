@@ -362,11 +362,11 @@ export default function CreateEventPage() {
                 onChange={(e) => set("soloFriendly", e.target.checked)}
               />
               <span>
-                <strong>Welcome people coming alone</strong>
+                <strong>I introduce guests to each other</strong>
                 <span className="el-join__hint">
-                  Encourage guests to come on their own. They can meet others
-                  who share the interest, and your event will be shown in
-                  &ldquo;No plus-one needed&rdquo;.
+                  Everyone can come alone. Tick this if you make the first
+                  introductions, and your event gets the &ldquo;Host introduces
+                  you&rdquo; tag.
                 </span>
               </span>
             </label>

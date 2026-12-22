@@ -100,18 +100,21 @@ export default function FilterPanel({
               ))}
             </fieldset>
           )}
-          <label className="ex-switch">
-            <span>
-              Going alone?
-              <small>Only events where the host welcomes you solo</small>
-            </span>
-            <input
-              type="checkbox"
-              role="switch"
-              checked={filters.solo}
-              onChange={(e) => onChange({ solo: e.target.checked })}
-            />
-          </label>
+          <fieldset>
+            <legend>Going alone?</legend>
+            <label className="ex-switch">
+              <span>
+                Host introduces you to people
+                <small>Every event is open to solo guests. Here the host makes the first introductions.</small>
+              </span>
+              <input
+                type="checkbox"
+                role="switch"
+                checked={filters.solo}
+                onChange={(e) => onChange({ solo: e.target.checked })}
+              />
+            </label>
+          </fieldset>
           <fieldset>
             <legend>Price</legend>
             {PRICES.map((p) => (
