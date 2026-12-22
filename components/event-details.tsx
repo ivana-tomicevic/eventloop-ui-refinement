@@ -189,7 +189,7 @@ export default function EventDetails({ id }: { id: string }) {
           <section className="ev__card" aria-label="When and where">
             <ul className="ev__facts">
               <li>
-                <span className="ev__icon ev__icon--time">
+                <span className="ev__icon ev__icon--when">
                   <CalendarDays aria-hidden="true" />
                 </span>
                 <span>
@@ -198,7 +198,7 @@ export default function EventDetails({ id }: { id: string }) {
                 </span>
               </li>
               <li>
-                <span className="ev__icon ev__icon--time">
+                <span className="ev__icon ev__icon--where">
                   <MapPin aria-hidden="true" />
                 </span>
                 <span>
@@ -213,7 +213,7 @@ export default function EventDetails({ id }: { id: string }) {
               </li>
               {Boolean(event.sold) && (
                 <li>
-                  <span className="ev__icon ev__icon--people">
+                  <span className="ev__icon ev__icon--going">
                     <Users aria-hidden="true" />
                   </span>
                   <span>{event.sold} going</span>
@@ -221,7 +221,7 @@ export default function EventDetails({ id }: { id: string }) {
               )}
               {event.language && (
                 <li>
-                  <span className="ev__icon ev__icon--people">
+                  <span className="ev__icon ev__icon--language">
                     <Languages aria-hidden="true" />
                   </span>
                   <span>
@@ -232,7 +232,7 @@ export default function EventDetails({ id }: { id: string }) {
               )}
               {entry && (
                 <li>
-                  <span className="ev__icon ev__icon--time">
+                  <span className="ev__icon ev__icon--extra">
                     <Ticket aria-hidden="true" />
                   </span>
                   <span>{entry}</span>

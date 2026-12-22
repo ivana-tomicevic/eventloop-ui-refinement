@@ -186,7 +186,7 @@
   font-size: var(--text-input);
   line-height: 1.3;
 }
-/* Mustard = when and where, dusty rose = people */
+/* One shade of the palette per fact, so each is found by colour */
 .ev__icon {
   display: grid;
   flex: none;
@@ -195,11 +195,25 @@
   height: var(--fact-icon);
   border-radius: var(--radius-button);
 }
-.ev__icon--time {
+.ev__icon--when {
   background: var(--color-live);
+  color: var(--color-on-live);
 }
-.ev__icon--people {
+.ev__icon--where {
+  background: var(--color-fact-where);
+  color: var(--color-on-plum);
+}
+.ev__icon--going {
   background: var(--color-solo);
+  color: var(--color-on-solo);
+}
+.ev__icon--language {
+  background: var(--color-plum);
+  color: var(--color-on-plum);
+}
+.ev__icon--extra {
+  background: var(--color-fact-extra);
+  color: var(--color-plum);
 }
 .ev__facts small {
   display: block;

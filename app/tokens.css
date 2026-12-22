@@ -106,7 +106,7 @@
      mustard is kept for events that start soon. */
   --color-chip-time: var(--color-surface);
   --color-hot: var(--color-chip-time);
-  /* Mustard: ONLY time, i.e. "In 20 min" and the when/where icons. Always a background with plum text. */
+  /* Mustard: ONLY time, i.e. "In 20 min" and the date icon. Always a background with plum text. */
   --color-live: #e2b566;
   --color-on-live: var(--color-plum); /* white would be 1.9:1 */
   /* Dusty rose: ONLY people, i.e. the "Host introduces you" tag, the host and the meet-up box. Ink text */
@@ -117,6 +117,9 @@
   --going-face-2: #b98f8a;
   --going-face-3: #875257;
   --color-solo-soft: #ebdcd8; /* the same rose on large areas */
+  /* Event page icons: the two shades not used elsewhere (mauve and the ochre pillow of the moodboard) */
+  --color-fact-where: #7d474c;
+  --color-fact-extra: #c99a68;
   --color-switch-off: #8b8a8e;
 
   /* Explore header tints (135deg gradient a -> b): neutral for "any vibe", then one pair per vibe.
