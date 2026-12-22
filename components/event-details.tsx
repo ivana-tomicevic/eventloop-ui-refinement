@@ -25,7 +25,6 @@ import {
 import { authUrl, isSignedIn, toggleSave } from "./auth";
 import { eventHost } from "./host";
 import { ComingAlone } from "./meet-up";
-import Going from "./going";
 
 /** "4 spots left" shows from here down; more than that is no news. */
 const FEW_SPOTS = 10;
@@ -42,9 +41,9 @@ function backToExplore(e: React.MouseEvent) {
 }
 
 /**
- * Event page: the photo and the facts, joined like a ticket, then what makes it easy to show up alone:
- * the host meets you, what to expect, who hosts. Price and "Grab a spot" stay in view in a bar
- * that floats at the bottom. A line without data is left out. Styles: app/event-page.css.
+ * Event page. Left: title, host, one short text and what happens if you come alone. Right: one ticket
+ * with the photo and the facts. Price and "Grab a spot" float at the bottom. Nothing is said twice, and
+ * a line without data is left out. Styles: app/event-page.css.
  */
 export default function EventDetails({ id }: { id: string }) {
   // undefined = still reading localStorage, null = no event with this id
@@ -125,35 +124,13 @@ export default function EventDetails({ id }: { id: string }) {
             {host && (
               <p className="ev__by">
                 Hosted by <strong>{host.name}</strong>
-                {event.soloFriendly && <span className="el-card__solo">Host introduces you</span>}
+                {host.line && <span>{host.line}</span>}
               </p>
             )}
           </header>
           {about && <p className="ev__about">{about}</p>}
 
           {timing.state === "upcoming" && <ComingAlone event={event} />}
-
-          {event.plan && event.plan.length > 0 && (
-            <section aria-labelledby="plan-title">
-              <h2 id="plan-title">What to expect</h2>
-              <p className="ev__plan">{event.plan.map((line) => `${line}.`).join(" ")}</p>
-            </section>
-          )}
-
-          {host && (
-            <section aria-labelledby="host-title">
-              <h2 id="host-title">Your host</h2>
-              <div className="ev__host">
-                <span className="ev__avatar" aria-hidden="true">
-                  {host.name.charAt(0)}
-                </span>
-                <p>
-                  <strong>{host.name}</strong>
-                  {host.line}
-                </p>
-              </div>
-            </section>
-          )}
         </div>
 
         {/* One ticket: the photo, a tear line, then the facts. */}
@@ -210,7 +187,7 @@ export default function EventDetails({ id }: { id: string }) {
               <div>
                 <dt>Who</dt>
                 <dd>
-                  <Going event={event} />
+                  {event.sold} going
                 </dd>
               </div>
             )}
@@ -231,10 +208,6 @@ export default function EventDetails({ id }: { id: string }) {
 
         {/* Floats at the bottom of the screen, so booking is always one tap away. */}
         <div className="ev__book" role="group" aria-label="Booking">
-          <p className="ev__name" aria-hidden="true">
-            <strong>{event.title}</strong>
-            {eventDate(event)}
-          </p>
           <p className="ev__price">
             {eventPrice(event)}
             {!closed && left !== null && left <= FEW_SPOTS && (

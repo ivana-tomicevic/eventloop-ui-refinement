@@ -5,7 +5,7 @@ import { eventHost } from "./host";
 /**
  * The promise behind "Host introduces you": the host comes 15 minutes early to a named spot and
  * introduces the people who came alone to each other. Only for small events (MEET_MAX_PEOPLE).
- * Styles: .el-meet in app/details.css.
+ * Styles: .el-meet in app/details.css, .ev__alone in app/event-page.css.
  */
 
 /** "Sara will meet you at 19:45, by the game shelf"; "" when the event has no meet-up. */
@@ -18,16 +18,12 @@ export function meetLine(event: EventRecord) {
 export function ComingAlone({ event }: { event: EventRecord }) {
   const line = meetLine(event);
   if (!line) return null;
-  const host = eventHost(event)?.name || "the host";
   return (
-    <section className="el-meet" aria-labelledby="alone-title">
+    <section className="ev__alone" aria-labelledby="alone-title">
       <h2 id="alone-title">Coming alone?</h2>
       <p>
-        <strong>{line}.</strong> You&apos;ll get a good spot and an introduction to the others who
-        came alone.
-      </p>
-      <p className="el-meet__note">
-        Tick &ldquo;I&apos;m coming alone&rdquo; when you book. Only {host} sees it.
+        {line}, and introduce you to the others. Just tick &ldquo;I&apos;m coming alone&rdquo; when you
+        book.
       </p>
     </section>
   );

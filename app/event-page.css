@@ -74,20 +74,17 @@
   font-size: var(--text-body);
 }
 
-/* ---------- Left: title, what you'll do, host ---------- */
+/* ---------- Left: title, host, one text, coming alone ---------- */
 .ev__main {
   padding-top: var(--space-4);
 }
 .ev .ev__by {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-1) var(--space-2);
   margin-top: var(--space-3);
   font-size: var(--text-input);
 }
-.ev__by .el-card__solo {
-  margin-left: var(--space-1);
+.ev__by span {
+  display: block;
+  color: var(--color-text-muted);
 }
 .ev :is(h1, h2, p) {
   margin: 0;
@@ -98,53 +95,23 @@
   letter-spacing: var(--tracking-hero);
   line-height: 1.1;
 }
-.ev__main .el-card__solo {
-  font-size: var(--text-body);
-}
 .ev .ev__about {
-  margin-top: var(--space-3);
-  color: var(--color-text-muted);
+  margin-top: var(--space-6);
   font-size: var(--text-lead);
   line-height: 1.5;
 }
-.ev__main section:not(.el-meet) {
-  margin-top: var(--space-7);
+/* Coming alone: plain text like the rest, no box */
+.ev__alone {
+  margin-top: var(--space-6);
 }
-.ev h2 {
-  margin-bottom: var(--space-4);
-  font-size: var(--text-event-section);
+.ev__alone h2 {
+  margin-bottom: var(--space-1);
+  font-size: var(--text-lead);
   font-weight: var(--font-weight-heavy);
-  letter-spacing: var(--tracking-title);
 }
-.ev__plan {
-  font-size: var(--text-input);
-  line-height: 1.6;
-}
-.ev__host {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-}
-.ev__host p {
-  color: var(--color-text-muted);
-  font-size: var(--text-input);
-  line-height: 1.4;
-}
-.ev__host strong {
-  display: block;
-  color: var(--color-text);
-  font-weight: var(--font-weight-semibold);
-}
-.ev__avatar {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: var(--space-7);
-  height: var(--space-7);
-  border-radius: var(--radius-pill);
-  background: var(--color-brand-soft);
-  font-size: var(--text-feat-title);
-  font-weight: var(--font-weight-semibold);
+.ev .ev__alone p {
+  font-size: var(--text-lead);
+  line-height: 1.5;
 }
 
 /* ---------- Lower half of the ticket: label over value, no icons, no colour ---------- */
@@ -206,29 +173,13 @@
   left: 50%;
   display: flex;
   align-items: center;
-  gap: var(--space-4);
-  width: min(var(--content-max-width), 100% - 2 * var(--page-gutter));
+  gap: var(--space-6);
+  width: max-content;
   padding: var(--space-2) var(--space-2) var(--space-2) var(--space-6);
   border-radius: var(--radius-pill);
   background: var(--color-surface);
   box-shadow: var(--shadow-float);
   transform: translateX(-50%);
-}
-.ev .ev__name {
-  min-width: 0;
-  margin-right: auto;
-  color: var(--color-text-muted);
-  font-size: var(--text-meta);
-  line-height: 1.3;
-}
-.ev__name strong {
-  display: block;
-  overflow: hidden;
-  color: var(--color-text);
-  font-size: var(--text-lead);
-  font-weight: var(--font-weight-bold);
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 .ev__price {
   font-size: var(--text-page-title);
@@ -310,10 +261,6 @@
     gap: var(--space-3);
     width: calc(100% - 2 * var(--space-2));
     padding-left: var(--space-5);
-  }
-  /* The title is right above; the price takes its place */
-  .ev__name {
-    display: none;
   }
   .ev__book .ev__price {
     margin-right: auto;
