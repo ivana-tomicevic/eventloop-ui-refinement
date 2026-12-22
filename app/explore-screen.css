@@ -227,9 +227,10 @@
   border-color: var(--color-text);
 }
 .ex-chip[aria-pressed="true"] {
-  border-color: var(--color-picked);
-  background: var(--color-picked);
-  color: var(--color-on-picked);
+  border-color: var(--color-solo);
+  background: var(--color-solo);
+  color: var(--color-on-solo);
+  font-weight: var(--font-weight-semibold);
 }
 /* Choices inside the Filters panel: boxes, so only the vibes are pills */
 .ex-chip--box {

@@ -81,7 +81,7 @@
   /* Logo: the wordmark and the "e" mark, in ink */
   --color-logo: var(--color-text);
 
-  /* Bordeaux, the signature: whatever is picked (day, vibe, filters, switches), the dot on Saved,
+  /* Bordeaux, the signature: the line under the picked day, switches, the dot on Saved,
      the "Reminder" pill and the focus ring. Never a normal button */
   --color-picked: #7a2038;
   --color-on-picked: #ffffff; /* 10:1 */
@@ -107,7 +107,7 @@
   /* Mustard: ONLY time, i.e. "In 20 min". Always a background with plum text. */
   --color-live: #e2b566;
   --color-on-live: var(--color-plum); /* white would be 1.9:1 */
-  /* Dusty rose: ONLY people, i.e. the "Host introduces you" tag, the host and the meet-up box. Ink text */
+  /* Dusty rose: a pressed vibe or filter, and people, i.e. the "Host introduces you" tag, the host and the meet-up box. Ink text */
   --color-solo: #c39c97;
   --color-on-solo: var(--color-plum);
   /* The three "17 going" circles */
