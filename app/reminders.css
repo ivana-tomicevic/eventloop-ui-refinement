@@ -1,6 +1,6 @@
 /* Reminders (components/reminders.tsx): the strip on Explore and the dot on "Saved". Tokens only. */
 
-/* ---------- The dot on "Saved": one of them starts soon. Dark terracotta = yours (picked or saved) ---------- */
+/* ---------- The dot on "Saved": one of them starts soon. Wine = yours (picked or saved) ---------- */
 .el-nav__dot {
   display: inline-block;
   width: 8px;

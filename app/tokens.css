@@ -6,9 +6,9 @@
  * and also generates utilities (bg-brand, text-text-muted, rounded-card, text-page-title, ...).
  *
  * Contrast (WCAG AA, 4.5:1 for text), checked:
- *   text        on page 15.5:1, on surface 16.8:1, on brand-soft 14.1:1, on live 8.1:1, on solo 6.1:1
- *   text-muted  on page 5.2:1, on surface 5.7:1, on brand-soft 4.8:1, on solo-soft 4.9:1 (not on live or solo)
- *   on-brand    on brand (ink) 16.8:1, on brand-hover 11.3:1
+ *   text        on page 15.5:1, on surface 16.8:1, on brand-soft 14.1:1, on live 6.7:1, on solo 8.1:1
+ *   text-muted  on page 5.2:1, on surface 5.7:1, on brand-soft 4.8:1, on solo-soft 4.6:1 (not on live or solo)
+ *   on-brand    on brand (plum) 14.4:1, on brand-hover 10.8:1
  *   free        on free-soft 5.6:1
  *   error       on surface 5.6:1, on page 5.2:1
  */
@@ -65,9 +65,9 @@
   --color-border: #e3e3e6; /* hairlines: dividers, card and section lines */
   --color-border-strong: #d2d2d7; /* inputs, secondary buttons */
 
-  /* Brand = ink: primary buttons, selected segments/filters, active items */
-  --color-brand: #1d1d1f;
-  --color-brand-hover: #3a3a3d;
+  /* Brand = plum: primary buttons, selected filters, active items. Text stays ink. */
+  --color-brand: #4b1922;
+  --color-brand-hover: #66293a;
   --color-brand-soft: #ebebee; /* selected chips/hover; pair with an ink border when selected */
   --color-hover-warm: #ebebee; /* hover fill for ghost buttons */
   --color-on-brand: #ffffff;
@@ -78,9 +78,9 @@
   /* Logo: the wordmark and the "e" mark, in ink */
   --color-logo: var(--color-text);
 
-  /* Dark terracotta: ONLY picked or saved, i.e. the line under the picked day and a saved bookmark (5.7:1 on surface, 5.3:1 on page) */
-  --color-picked: #9c5140;
-  /* Saved bookmark: filled in dark terracotta. Unsaved: outline. Same white circle for both. */
+  /* Wine: ONLY picked or saved, i.e. the line under the picked day and a saved bookmark (10.8:1 on surface, 10:1 on page) */
+  --color-picked: #6e2232;
+  /* Saved bookmark: filled in wine. Unsaved: outline. Same white circle for both. */
   --color-saved-bg: var(--color-surface);
 
   /* Form errors (text, 5.1:1 on surface) */
@@ -102,15 +102,15 @@
   --color-chip-time: var(--color-surface);
   --color-hot: var(--color-chip-time);
   /* Mustard: ONLY time, i.e. "In 20 min" and the when/where icons. Always a background with ink text. */
-  --color-live: #d3ae5e;
+  --color-live: #cc9a50;
   --color-on-live: #1d1d1f;
-  /* Terracotta (a muted Pantone 16-1330 TCX, Muted Clay): ONLY people, i.e. the "Host introduces you" tag, the host and the meet-up box. Ink text */
-  --color-solo: #c98d78;
+  /* Dusty rose: ONLY people, i.e. the "Host introduces you" tag, the host and the meet-up box. Ink text */
+  --color-solo: #d8a9a4;
   /* The three "17 going" circles */
-  --going-face-1: #e3bfb0;
-  --going-face-2: #c98d78;
-  --going-face-3: #a9604c;
-  --color-solo-soft: #f5e8e1; /* the same terracotta on large areas */
+  --going-face-1: #d8a9a4;
+  --going-face-2: #c08a87;
+  --going-face-3: #905559;
+  --color-solo-soft: #f3e4e1; /* the same rose on large areas */
   --color-switch-off: #8b8a8e;
 
   /* Explore header tints (135deg gradient a -> b): neutral for "any vibe", then one pair per vibe.
