@@ -338,10 +338,9 @@
 
   /* Event details */
   --details-max-width: 760px;
-  --event-photo-ratio: 2 / 1;
+  --event-photo-ratio: 3 / 2;
   --event-photo-ratio-mobile: 4 / 3;
-  --event-width: 840px;
-  --event-fact-min: 130px;
+  --event-card-width: 480px;
   --ticket-notch: 11px;
   --ticket-hole: 7px;
   --ticket-edge: drop-shadow(0 0 0.6px rgb(30 28 40 / 0.35)) drop-shadow(0 6px 14px rgb(30 28 40 / 0.07));

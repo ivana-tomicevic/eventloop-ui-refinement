@@ -42,7 +42,7 @@ function backToExplore(e: React.MouseEvent) {
 }
 
 /**
- * Event page: the photo and the facts, joined like a ticket, and below it what makes it easy to show up alone:
+ * Event page: the photo and the facts, joined like a ticket, then what makes it easy to show up alone:
  * the host meets you, what to expect, who hosts. Price and "Grab a spot" stay in view in a bar
  * that floats at the bottom. A line without data is left out. Styles: app/event-page.css.
  */
@@ -119,8 +119,45 @@ export default function EventDetails({ id }: { id: string }) {
           <ArrowLeft aria-hidden="true" />
           Explore
         </a>
-        {/* One ticket: the photo, a tear line, then the title and the facts. */}
-        <section className="ev__ticket" aria-labelledby="event-title">
+        <div className="ev__main">
+          <header>
+            <h1>{event.title}</h1>
+            {host && (
+              <p className="ev__by">
+                Hosted by <strong>{host.name}</strong>
+                {event.soloFriendly && <span className="el-card__solo">Host introduces you</span>}
+              </p>
+            )}
+          </header>
+          {about && <p className="ev__about">{about}</p>}
+
+          {timing.state === "upcoming" && <ComingAlone event={event} />}
+
+          {event.plan && event.plan.length > 0 && (
+            <section aria-labelledby="plan-title">
+              <h2 id="plan-title">What to expect</h2>
+              <p className="ev__plan">{event.plan.map((line) => `${line}.`).join(" ")}</p>
+            </section>
+          )}
+
+          {host && (
+            <section aria-labelledby="host-title">
+              <h2 id="host-title">Your host</h2>
+              <div className="ev__host">
+                <span className="ev__avatar" aria-hidden="true">
+                  {host.name.charAt(0)}
+                </span>
+                <p>
+                  <strong>{host.name}</strong>
+                  {host.line}
+                </p>
+              </div>
+            </section>
+          )}
+        </div>
+
+        {/* One ticket: the photo, a tear line, then the facts. */}
+        <section className="ev__ticket" aria-label="When and where">
           <div className="ev__photo">
             <Image
               src={eventImage(event)}
@@ -149,87 +186,48 @@ export default function EventDetails({ id }: { id: string }) {
               <Bookmark fill={saved ? "currentColor" : "none"} aria-hidden="true" />
             </button>
           </div>
-          <div className="ev__stub">
-            <header>
-              <h1 id="event-title">{event.title}</h1>
-              {host && (
-                <p className="ev__by">
-                  Hosted by <strong>{host.name}</strong>
-                  {event.soloFriendly && <span className="el-card__solo">Host introduces you</span>}
-                </p>
-              )}
-            </header>
-            <dl className="ev__facts">
+          <dl className="ev__facts">
+            <div>
+              <dt>When</dt>
+              <dd>
+                {eventDate(event)}
+                {event.durationMinutes && <small>{formatDuration(event.durationMinutes)}</small>}
+              </dd>
+            </div>
+            <div>
+              <dt>Where</dt>
+              <dd>
+                {eventLocation(event)}
+                {mapUrl && (
+                  <a href={mapUrl} target="_blank" rel="noopener noreferrer">
+                    Open map <ExternalLink aria-hidden="true" />
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                )}
+              </dd>
+            </div>
+            {Boolean(event.sold) && (
               <div>
-                <dt>When</dt>
+                <dt>Who</dt>
                 <dd>
-                  {eventDate(event)}
-                  {event.durationMinutes && <small>{formatDuration(event.durationMinutes)}</small>}
+                  <Going event={event} />
                 </dd>
               </div>
+            )}
+            {event.language && (
               <div>
-                <dt>Where</dt>
-                <dd>
-                  {eventLocation(event)}
-                  {mapUrl && (
-                    <a href={mapUrl} target="_blank" rel="noopener noreferrer">
-                      Open map <ExternalLink aria-hidden="true" />
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  )}
-                </dd>
+                <dt>Language</dt>
+                <dd>{event.language}</dd>
               </div>
-              {Boolean(event.sold) && (
-                <div>
-                  <dt>Who</dt>
-                  <dd>
-                    <Going event={event} />
-                  </dd>
-                </div>
-              )}
-              {event.language && (
-                <div>
-                  <dt>Language</dt>
-                  <dd>{event.language}</dd>
-                </div>
-              )}
-              {entry && (
-                <div>
-                  <dt>Entry</dt>
-                  <dd>{entry}</dd>
-                </div>
-              )}
-            </dl>
-          </div>
+            )}
+            {entry && (
+              <div>
+                <dt>Entry</dt>
+                <dd>{entry}</dd>
+              </div>
+            )}
+          </dl>
         </section>
-
-        <div className="ev__main">
-          {about && <p className="ev__about">{about}</p>}
-
-          {timing.state === "upcoming" && <ComingAlone event={event} />}
-
-          {event.plan && event.plan.length > 0 && (
-            <section aria-labelledby="plan-title">
-              <h2 id="plan-title">What to expect</h2>
-              <p className="ev__plan">{event.plan.map((line) => `${line}.`).join(" ")}</p>
-            </section>
-          )}
-
-          {host && (
-            <section aria-labelledby="host-title">
-              <h2 id="host-title">Your host</h2>
-              <div className="ev__host">
-                <span className="ev__avatar" aria-hidden="true">
-                  {host.name.charAt(0)}
-                </span>
-                <p>
-                  <strong>{host.name}</strong>
-                  {host.line}
-                </p>
-              </div>
-            </section>
-          )}
-        </div>
 
         {/* Floats at the bottom of the screen, so booking is always one tap away. */}
         <div className="ev__book" role="group" aria-label="Booking">

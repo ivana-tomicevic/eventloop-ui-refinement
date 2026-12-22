@@ -1,13 +1,20 @@
 /* Event page (components/event-details.tsx). Tokens only: see app/tokens.css. */
 .ev {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--event-card-width);
+  gap: 0 var(--space-7);
   width: 100%;
-  max-width: calc(var(--event-width) + 2 * var(--page-gutter));
+  max-width: var(--content-max-width-padded);
   margin: 0 auto;
   padding: var(--space-3) var(--page-gutter) calc(var(--details-bar-space) + var(--space-8));
 }
 .ev__back {
+  grid-column: 1 / -1;
+}
+.ev__back {
   display: inline-flex;
   align-items: center;
+  justify-self: start;
   gap: var(--space-2);
   min-height: var(--tap-min);
   margin-bottom: var(--space-2);
@@ -25,10 +32,12 @@
   width: var(--icon-md);
   height: var(--icon-md);
 }
-/* One column. First the ticket: photo on top, title and facts below, a tear line with a notch on each side between them.
+/* One ticket: photo on top, facts below, a tear line with a notch on each side between them.
    The notches are cut out of both halves, so the edge and shadow come from a filter that follows them. */
 .ev__ticket {
   display: grid;
+  align-self: start;
+  margin-top: var(--space-4);
   filter: var(--ticket-edge);
 }
 /* The tear line: a row of small holes over the seam */
@@ -41,11 +50,11 @@
   margin: calc(var(--ticket-hole) / -2) calc(var(--ticket-notch) + var(--space-2)) 0;
   background: radial-gradient(circle, var(--color-page) calc(var(--ticket-hole) / 2 - 0.5px), transparent calc(var(--ticket-hole) / 2)) center / calc(var(--ticket-hole) * 2) 100% round;
 }
-.ev__stub {
+.ev__facts {
   grid-area: 2 / 1;
 }
 .ev__photo,
-.ev__stub {
+.ev__facts {
   --notch-y: 100%;
   mask:
     radial-gradient(circle at 0 var(--notch-y), transparent var(--ticket-notch), #000 calc(var(--ticket-notch) + 0.5px)),
@@ -65,9 +74,9 @@
   font-size: var(--text-body);
 }
 
-/* ---------- Under the ticket: coming alone, what to expect, host ---------- */
+/* ---------- Left: title, what you'll do, host ---------- */
 .ev__main {
-  padding: var(--space-6) var(--space-6) 0;
+  padding-top: var(--space-4);
 }
 .ev .ev__by {
   display: flex;
@@ -89,10 +98,12 @@
   letter-spacing: var(--tracking-hero);
   line-height: 1.1;
 }
-.ev__by .el-card__solo {
+.ev__main .el-card__solo {
   font-size: var(--text-body);
 }
 .ev .ev__about {
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
   font-size: var(--text-lead);
   line-height: 1.5;
 }
@@ -136,18 +147,16 @@
   font-weight: var(--font-weight-semibold);
 }
 
-/* ---------- Lower half of the ticket: title, then label over value. No icons, no colour ---------- */
-.ev__stub {
+/* ---------- Lower half of the ticket: label over value, no icons, no colour ---------- */
+.ev__facts {
   --notch-y: 0;
-  padding: var(--space-6);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5) var(--space-4);
+  margin: 0;
+  padding: var(--space-6) var(--space-5) var(--space-5);
   border-radius: 0 0 var(--radius-sheet) var(--radius-sheet);
   background: var(--color-surface);
-}
-.ev__facts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(var(--event-fact-min), 100%), 1fr));
-  gap: var(--space-5) var(--space-4);
-  margin: var(--space-5) 0 0;
 }
 .ev__facts dt {
   margin-bottom: var(--space-1);
@@ -198,7 +207,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-4);
-  width: min(var(--event-width), 100% - 2 * var(--page-gutter));
+  width: min(var(--content-max-width), 100% - 2 * var(--page-gutter));
   padding: var(--space-2) var(--space-2) var(--space-2) var(--space-6);
   border-radius: var(--radius-pill);
   background: var(--color-surface);
@@ -263,6 +272,28 @@
   outline-offset: 2px;
 }
 
+/* Tablets and phones: one column. Title, ticket, then the rest. */
+@media (max-width: 900px) {
+  .ev {
+    display: flex;
+    flex-direction: column;
+  }
+  .ev__main {
+    display: contents;
+  }
+  .ev__ticket {
+    order: 1;
+    align-self: stretch;
+    margin-top: var(--space-5);
+  }
+  .ev .ev__about {
+    order: 2;
+    margin-top: var(--space-6);
+  }
+  .ev__main section {
+    order: 3;
+  }
+}
 @media (max-width: 720px) {
   .ev {
     padding-inline: var(--page-gutter-mobile);
@@ -270,12 +301,6 @@
   }
   .ev__photo {
     aspect-ratio: var(--event-photo-ratio-mobile);
-  }
-  .ev__stub {
-    padding: var(--space-5);
-  }
-  .ev__main {
-    padding: var(--space-5) var(--space-1) 0;
   }
   .ev h1 {
     font-size: var(--text-event-title-mobile);
