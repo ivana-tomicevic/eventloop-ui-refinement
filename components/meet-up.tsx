@@ -1,5 +1,5 @@
 "use client";
-import { MEET_EARLY_MIN, meetUp, type EventRecord } from "./event-data";
+import { meetUp, type EventRecord } from "./event-data";
 import { eventHost } from "./host";
 
 /**
@@ -8,25 +8,27 @@ import { eventHost } from "./host";
  * Styles: .el-meet in app/details.css.
  */
 
-/** "Meet Sara at 19:45, by the game shelf"; "" when the event has no meet-up. */
+/** "Sara will meet you at 19:45, by the game shelf"; "" when the event has no meet-up. */
 export function meetLine(event: EventRecord) {
   const meet = meetUp(event);
-  return meet ? `Meet ${eventHost(event)?.name || "the host"} at ${meet.time}, ${meet.spot}` : "";
+  return meet ? `${eventHost(event)?.name || "The host"} will meet you at ${meet.time}, ${meet.spot}` : "";
 }
 
 /** Event page: what happens if you come alone. */
 export function ComingAlone({ event }: { event: EventRecord }) {
   const line = meetLine(event);
   if (!line) return null;
-  const host = eventHost(event)?.name || "The host";
+  const host = eventHost(event)?.name || "the host";
   return (
     <section className="el-meet" aria-labelledby="alone-title">
       <h2 id="alone-title">Coming alone?</h2>
       <p>
-        <strong>{line}.</strong> That&apos;s {MEET_EARLY_MIN} minutes before the start. {host}{" "}
-        introduces you to the others who came alone.
+        <strong>{line}.</strong> You&apos;ll get a good spot and an introduction to the others who
+        came alone.
       </p>
-      <p className="el-meet__note">Tell us when you book. Other guests won&apos;t see it.</p>
+      <p className="el-meet__note">
+        Tick &ldquo;I&apos;m coming alone&rdquo; when you book. Only {host} sees it.
+      </p>
     </section>
   );
 }
@@ -50,7 +52,7 @@ export function AloneChoice({
       <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
       <span>
         <strong>I&apos;m coming alone</strong>
-        {line}. Only the host sees this.
+        {line}, and find you a good spot. Only {eventHost(event)?.name || "the host"} sees this.
       </span>
     </label>
   );

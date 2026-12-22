@@ -4,12 +4,7 @@ import Image from "next/image";
 import {
   ArrowLeft,
   Bookmark,
-  CalendarDays,
   ExternalLink,
-  Languages,
-  MapPin,
-  Ticket,
-  Users,
 } from "lucide-react";
 import SiteNav from "./site-nav";
 import {
@@ -30,6 +25,7 @@ import {
 import { authUrl, isSignedIn, toggleSave } from "./auth";
 import { eventHost } from "./host";
 import { ComingAlone } from "./meet-up";
+import Going from "./going";
 
 /** "4 spots left" shows from here down; more than that is no news. */
 const FEW_SPOTS = 10;
@@ -46,8 +42,8 @@ function backToExplore(e: React.MouseEvent) {
 }
 
 /**
- * Event page: the photo and the facts, then what makes it easy to show up alone: what you'll do,
- * who hosts, how many are going. Price, Save and "Grab a spot" stay in view in a bar
+ * Event page: the photo and the facts, joined like a ticket, then what makes it easy to show up alone:
+ * the host meets you, what to expect, who hosts. Price, Save and "Grab a spot" stay in view in a bar
  * that floats at the bottom. A line without data is left out. Styles: app/event-page.css.
  */
 export default function EventDetails({ id }: { id: string }) {
@@ -65,7 +61,7 @@ export default function EventDetails({ id }: { id: string }) {
       <main className="event-details-page">
         <SiteNav showSearch={false} />
         <div className="ev" aria-busy="true">
-          <div className="ev__frame">
+          <div className="ev__ticket">
             <div className="ev__photo" />
           </div>
           <p className="el-details__loading">Loading…</p>
@@ -139,12 +135,8 @@ export default function EventDetails({ id }: { id: string }) {
 
           {event.plan && event.plan.length > 0 && (
             <section aria-labelledby="plan-title">
-              <h2 id="plan-title">What you&apos;ll do</h2>
-              <ol className="ev__plan">
-                {event.plan.map((step) => (
-                  <li key={step}>{step}</li>
-                ))}
-              </ol>
+              <h2 id="plan-title">What to expect</h2>
+              <p className="ev__plan">{event.plan.map((line) => `${line}.`).join(" ")}</p>
             </section>
           )}
 
@@ -164,83 +156,69 @@ export default function EventDetails({ id }: { id: string }) {
           )}
         </div>
 
-        <div className="ev__side">
-          <div className="ev__frame">
-            <div className="ev__photo">
-              <Image
-                src={eventImage(event)}
-                alt={eventImageAlt(event)}
-                fill
-                sizes="(max-width: 900px) 100vw, 500px"
-                className="object-cover"
-                // A missing photo leaves the placeholder behind it visible.
-                onError={(e) => {
-                  e.currentTarget.style.visibility = "hidden";
-                }}
-                preload
-              />
-              {chip && (
-                <span className={"el-card__chip" + (chip.soon ? " el-card__chip--live" : "")}>
-                  {chip.label}
-                </span>
-              )}
-            </div>
+        {/* One ticket: the photo, a tear line, then the facts. */}
+        <section className="ev__ticket" aria-label="When and where">
+          <div className="ev__photo">
+            <Image
+              src={eventImage(event)}
+              alt={eventImageAlt(event)}
+              fill
+              sizes="(max-width: 900px) 100vw, 500px"
+              className="object-cover"
+              // A missing photo leaves the placeholder behind it visible.
+              onError={(e) => {
+                e.currentTarget.style.visibility = "hidden";
+              }}
+              preload
+            />
+            {chip && (
+              <span className={"el-card__chip" + (chip.soon ? " el-card__chip--live" : "")}>
+                {chip.label}
+              </span>
+            )}
           </div>
-          <section className="ev__card" aria-label="When and where">
-            <ul className="ev__facts">
-              <li>
-                <span className="ev__icon ev__icon--when">
-                  <CalendarDays aria-hidden="true" />
-                </span>
-                <span>
-                  {eventDate(event)}
-                  {event.durationMinutes && <small>{formatDuration(event.durationMinutes)}</small>}
-                </span>
-              </li>
-              <li>
-                <span className="ev__icon ev__icon--where">
-                  <MapPin aria-hidden="true" />
-                </span>
-                <span>
-                  {eventLocation(event)}
-                  {mapUrl && (
-                    <a href={mapUrl} target="_blank" rel="noopener noreferrer">
-                      Open map <ExternalLink aria-hidden="true" />
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  )}
-                </span>
-              </li>
-              {Boolean(event.sold) && (
-                <li>
-                  <span className="ev__icon ev__icon--going">
-                    <Users aria-hidden="true" />
-                  </span>
-                  <span>{event.sold} going</span>
-                </li>
-              )}
-              {event.language && (
-                <li>
-                  <span className="ev__icon ev__icon--language">
-                    <Languages aria-hidden="true" />
-                  </span>
-                  <span>
-                    <span className="sr-only">Language: </span>
-                    {event.language}
-                  </span>
-                </li>
-              )}
-              {entry && (
-                <li>
-                  <span className="ev__icon ev__icon--extra">
-                    <Ticket aria-hidden="true" />
-                  </span>
-                  <span>{entry}</span>
-                </li>
-              )}
-            </ul>
-          </section>
-        </div>
+          <dl className="ev__facts">
+            <div>
+              <dt>When</dt>
+              <dd>
+                {eventDate(event)}
+                {event.durationMinutes && <small>{formatDuration(event.durationMinutes)}</small>}
+              </dd>
+            </div>
+            <div>
+              <dt>Where</dt>
+              <dd>
+                {eventLocation(event)}
+                {mapUrl && (
+                  <a href={mapUrl} target="_blank" rel="noopener noreferrer">
+                    Open map <ExternalLink aria-hidden="true" />
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                )}
+              </dd>
+            </div>
+            {Boolean(event.sold) && (
+              <div>
+                <dt>Who</dt>
+                <dd>
+                  <Going event={event} />
+                </dd>
+              </div>
+            )}
+            {event.language && (
+              <div>
+                <dt>Language</dt>
+                <dd>{event.language}</dd>
+              </div>
+            )}
+            {entry && (
+              <div>
+                <dt>Entry</dt>
+                <dd>{entry}</dd>
+              </div>
+            )}
+          </dl>
+        </section>
 
         {/* Floats at the bottom of the screen, so booking is always one tap away. */}
         <div className="ev__book" role="group" aria-label="Booking">

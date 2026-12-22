@@ -306,15 +306,19 @@
   font-size: var(--text-meta);
   cursor: pointer;
 }
+.el-meet--choice:has(input:checked) {
+  box-shadow: inset 0 0 0 2px var(--color-plum);
+}
 .el-meet--choice input {
   flex: none;
-  width: var(--icon-md);
-  height: var(--icon-md);
+  width: var(--space-5);
+  height: var(--space-5);
   margin: 0;
   accent-color: var(--color-brand);
 }
 .el-meet--choice strong {
   display: block;
+  margin-bottom: var(--space-1);
   font-size: var(--text-input);
-  line-height: 1.2;
+  line-height: 1.5;
 }

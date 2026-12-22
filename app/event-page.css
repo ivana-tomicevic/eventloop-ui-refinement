@@ -32,34 +32,40 @@
   width: var(--icon-md);
   height: var(--icon-md);
 }
-/* The photo as a print: white frame, a sheet of paper askew behind it */
-.ev__frame {
-  position: relative;
-  isolation: isolate;
-  padding: var(--frame-width);
-  border-radius: var(--radius-sheet);
+/* One ticket: photo on top, facts below, a tear line with a notch on each side between them.
+   The notches are cut out of both halves, so the edge and shadow come from a filter that follows them. */
+.ev__ticket {
+  display: grid;
+  align-self: start;
+  margin-top: var(--space-4);
+  filter: var(--ticket-edge);
 }
-.ev__frame::before,
-.ev__frame::after {
+/* The tear line: a row of small holes over the seam */
+.ev__ticket::after {
   content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  border-radius: inherit;
+  z-index: 1;
+  grid-area: 2 / 1;
+  align-self: start;
+  height: var(--ticket-hole);
+  margin: calc(var(--ticket-hole) / -2) calc(var(--ticket-notch) + var(--space-2)) 0;
+  background: radial-gradient(circle, var(--color-page) calc(var(--ticket-hole) / 2 - 0.5px), transparent calc(var(--ticket-hole) / 2)) center / calc(var(--ticket-hole) * 2) 100% round;
 }
-.ev__frame::after {
-  background: var(--color-surface);
-  box-shadow: var(--shadow-card);
+.ev__facts {
+  grid-area: 2 / 1;
 }
-.ev__frame::before {
-  background: var(--color-paper-sheet);
-  transform: rotate(var(--frame-tilt));
+.ev__photo,
+.ev__facts {
+  --notch-y: 100%;
+  mask:
+    radial-gradient(circle at 0 var(--notch-y), transparent var(--ticket-notch), #000 calc(var(--ticket-notch) + 0.5px)),
+    radial-gradient(circle at 100% var(--notch-y), transparent var(--ticket-notch), #000 calc(var(--ticket-notch) + 0.5px));
+  mask-composite: intersect;
 }
 .ev__photo {
   position: relative;
   aspect-ratio: var(--event-photo-ratio);
   overflow: hidden;
-  border-radius: calc(var(--radius-sheet) - var(--frame-width));
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
   background: var(--photo-placeholder);
 }
 .ev__photo .el-card__chip {
@@ -111,26 +117,8 @@
   letter-spacing: var(--tracking-title);
 }
 .ev__plan {
-  display: grid;
-  gap: var(--space-3);
-  margin: 0;
-  padding: 0;
-  counter-reset: step;
-  list-style: none;
-}
-.ev__plan li {
-  display: flex;
-  gap: var(--space-4);
   font-size: var(--text-input);
-  line-height: 1.5;
-  counter-increment: step;
-}
-.ev__plan li::before {
-  content: counter(step);
-  flex: none;
-  width: var(--space-3);
-  color: var(--color-text-muted);
-  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
 }
 .ev__host {
   display: flex;
@@ -159,67 +147,34 @@
   font-weight: var(--font-weight-semibold);
 }
 
-/* ---------- Right: photo, when and where ---------- */
-.ev__side {
-  display: grid;
-  gap: var(--space-6);
-  align-content: start;
-  padding-top: var(--space-4);
-}
-.ev__card {
-  padding: var(--space-5);
-  border-radius: var(--radius-sheet);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-card);
-}
+/* ---------- Lower half of the ticket: label over value, no icons, no colour ---------- */
 .ev__facts {
+  --notch-y: 0;
   display: grid;
-  gap: var(--space-4);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5) var(--space-4);
   margin: 0;
-  padding: 0;
-  list-style: none;
+  padding: var(--space-6) var(--space-5) var(--space-5);
+  border-radius: 0 0 var(--radius-sheet) var(--radius-sheet);
+  background: var(--color-surface);
 }
-.ev__facts li {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
+.ev__facts dt {
+  margin-bottom: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-meta);
+}
+.ev__facts dd {
+  margin: 0;
   font-size: var(--text-input);
+  font-weight: var(--font-weight-semibold);
   line-height: 1.3;
-}
-/* One shade of the palette per fact, so each is found by colour */
-.ev__icon {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: var(--fact-icon);
-  height: var(--fact-icon);
-  border-radius: var(--radius-button);
-}
-.ev__icon--when {
-  background: var(--color-live);
-  color: var(--color-on-live);
-}
-.ev__icon--where {
-  background: var(--color-fact-where);
-  color: var(--color-on-plum);
-}
-.ev__icon--going {
-  background: var(--color-solo);
-  color: var(--color-on-solo);
-}
-.ev__icon--language {
-  background: var(--color-plum);
-  color: var(--color-on-plum);
-}
-.ev__icon--extra {
-  background: var(--color-fact-extra);
-  color: var(--color-plum);
 }
 .ev__facts small {
   display: block;
   margin-top: var(--card-line-gap);
   color: var(--color-text-muted);
   font-size: var(--text-meta);
+  font-weight: var(--font-weight-medium);
 }
 .ev__facts a {
   position: relative;
@@ -239,7 +194,7 @@
   height: var(--tap-min);
   transform: translateY(-50%);
 }
-.ev__facts a svg {
+.ev .ev__facts a svg {
   width: var(--icon-xs);
   height: var(--icon-xs);
 }
@@ -332,32 +287,26 @@
   outline-offset: 2px;
 }
 
-/* Tablets and phones: one column. Photo, title, facts, then the rest. */
+/* Tablets and phones: one column. Title, ticket, then the rest. */
 @media (max-width: 900px) {
   .ev {
     display: flex;
     flex-direction: column;
   }
-  .ev__main,
-  .ev__side {
+  .ev__main {
     display: contents;
   }
-  .ev__frame {
-    margin-top: var(--space-2);
-  }
-  .ev__main header {
+  .ev__ticket {
     order: 1;
-    margin-top: var(--space-6);
-  }
-  .ev__about {
-    order: 2;
-  }
-  .ev__card {
-    order: 3;
+    align-self: stretch;
     margin-top: var(--space-5);
   }
+  .ev .ev__about {
+    order: 2;
+    margin-top: var(--space-6);
+  }
   .ev__main section {
-    order: 4;
+    order: 3;
   }
 }
 @media (max-width: 720px) {
