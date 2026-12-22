@@ -272,14 +272,9 @@
 .ex-plus {
   display: grid;
   grid-template-columns: var(--plus-columns);
+  align-items: center;
   gap: var(--space-6);
   margin-bottom: var(--space-7);
-}
-/* The heading starts at the top of the photo, "See all" ends at its bottom */
-.ex-plus__intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
 }
 .ex-plus__intro :is(h2, p) {
   margin: 0;
@@ -297,53 +292,15 @@
   line-height: 1.4;
   text-wrap: balance;
 }
-/* What happens when you come: number in rose (people), bold line, quiet line */
-.ex-plus__steps {
-  display: grid;
-  gap: var(--space-5);
-  margin: auto 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: step;
-}
-.ex-plus__steps li {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  column-gap: var(--space-3);
-  align-items: center;
-  counter-increment: step;
-  line-height: 1.35;
-}
-.ex-plus__steps li::before {
-  content: counter(step);
-  display: grid;
-  grid-row: span 2;
-  place-items: center;
-  width: var(--plus-step-size);
-  height: var(--plus-step-size);
-  border-radius: var(--radius-pill);
-  background: var(--color-solo);
-  color: var(--color-text);
-  font-weight: var(--font-weight-bold);
-}
-.ex-plus__steps strong {
-  font-size: var(--text-price);
-  font-weight: var(--font-weight-bold);
-}
-.ex-plus__steps span {
-  color: var(--color-text-muted);
-  font-size: var(--text-section-label);
-}
 .ex-plus__all {
   display: inline-flex;
-  margin-top: auto;
   align-items: center;
-  min-height: var(--field-height);
+  min-height: var(--tap-min);
   padding: 0 var(--space-5);
   border-radius: var(--radius-pill);
   background: var(--color-brand);
   color: var(--color-on-brand);
-  font-size: var(--text-input);
+  font-size: var(--text-section-label);
   font-weight: var(--font-weight-semibold);
   text-decoration: none;
 }
@@ -390,6 +347,10 @@
 .ex .ex-plus__slide:focus-visible {
   outline: 3px solid var(--color-on-brand);
   outline-offset: -6px;
+}
+/* A wide crop: keep heads in the picture */
+.ex-plus__slide img {
+  object-position: 50% 25%;
 }
 .ex-plus__slide::before {
   content: "";
@@ -489,25 +450,7 @@
 @media (max-width: 900px) {
   .ex-plus {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
-  /* Heading, photo, then how it works */
-  .ex-plus__intro {
-    display: contents;
-  }
-  .ex-plus__show {
-    margin-bottom: var(--space-5);
-  }
-  .ex-plus__steps,
-  .ex-plus__all {
-    order: 1;
-  }
-  .ex-plus__steps {
-    gap: var(--space-4);
-    margin: 0 0 var(--space-5);
-  }
-  .ex-plus__all {
-    justify-self: start;
+    gap: var(--space-5);
   }
 }
 

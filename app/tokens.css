@@ -378,16 +378,15 @@
   --nav-control-height: 40px; /* search and Sign up in the navbar */
   --nav-search-width: 280px;
   /* "No plus-one needed" */
-  --text-plus-title: clamp(42px, 3.7vw, 54px);
-  --plus-step-size: 40px;
-  --text-plus-title-mobile: 32px;
-  --text-plus-lead: 19px;
-  --text-plus-event: 34px;
-  --text-plus-event-mobile: 26px;
+  --text-plus-title: 40px;
+  --text-plus-title-mobile: 28px;
+  --text-plus-lead: 17px;
+  --text-plus-event: 28px;
+  --text-plus-event-mobile: 24px;
   --tracking-plus-title: -0.03em;
   --plus-columns: minmax(0, 1fr) minmax(0, 1.82fr);
-  --plus-height: clamp(440px, 34vw, 500px);
-  --plus-height-mobile: 400px;
+  --plus-height: 400px;
+  --plus-height-mobile: 360px;
   --radius-plus: 28px;
   --plus-inset: 28px;
   --plus-inset-mobile: 18px;
