@@ -428,12 +428,12 @@
   padding: 0;
   border: 0;
   border-radius: var(--radius-pill);
-  background: var(--color-solo);
-  color: var(--color-on-solo);
+  background: var(--color-surface);
+  color: var(--color-text);
   cursor: pointer;
 }
 .ex-plus__browse button:hover {
-  background: var(--color-solo-soft);
+  background: var(--color-brand-soft);
 }
 .ex .ex-plus__browse button:focus-visible {
   outline-color: var(--color-on-photo);

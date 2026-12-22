@@ -6,10 +6,10 @@
  * and also generates utilities (bg-brand, text-text-muted, rounded-card, text-page-title, ...).
  *
  * Contrast (WCAG AA, 4.5:1 for text), checked:
- *   text        on page 15.5:1, on surface 16.8:1, on brand-soft 14.1:1, on solo-soft 13.2:1
+ *   text        on page 15.5:1, on surface 16.8:1, on brand-soft 14.1:1, on solo-soft 12.6:1
  *   text-muted  on page 5.2:1, on surface 5.7:1, on brand-soft 4.8:1, not on live, solo or solo-soft
- *   on-brand    on brand (plum) 8.4:1, on brand-hover 6.3:1
- *   plum text   on live 7.6:1, on solo 7.8:1, on solo-soft 11.3:1
+ *   on-brand    on brand (ink) 16.8:1, on brand-hover 11.3:1
+ *   plum text   on live 7.6:1, on solo 5.8:1, on solo-soft 10.8:1; on-plum on plum 8.0:1
  *   free        on free-soft 5.6:1
  *   error       on surface 5.6:1, on page 5.2:1
  */
@@ -66,12 +66,15 @@
   --color-border: #e3e3e6; /* hairlines: dividers, card and section lines */
   --color-border-strong: #d2d2d7; /* inputs, secondary buttons */
 
-  /* Brand = plum: primary buttons, selected filters, active items. Text stays ink. */
-  --color-brand: #4b1922;
-  --color-brand-hover: #66293a;
+  /* Brand = ink: primary buttons, selected filters, active items */
+  --color-brand: #1d1d1f;
+  --color-brand-hover: #3a3a3d;
+  /* Plum: letters on rose and mustard, and the "Reminder" pill */
+  --color-plum: #4b1922;
+  --color-on-plum: #dcbab5; /* dusty rose letters on plum */
   --color-brand-soft: #ebebee; /* selected chips/hover; pair with an ink border when selected */
   --color-hover-warm: #ebebee; /* hover fill for ghost buttons */
-  --color-on-brand: #e6bdb8; /* dusty rose letters on plum */
+  --color-on-brand: #ffffff;
   --color-on-photo: #ffffff; /* text over a darkened photo */
 
   /* Older uses of an accent resolve to ink */
@@ -105,15 +108,15 @@
   --color-hot: var(--color-chip-time);
   /* Mustard: ONLY time, i.e. "In 20 min" and the when/where icons. Always a background with plum text. */
   --color-live: #e2b566;
-  --color-on-live: var(--color-brand); /* white would be 1.9:1 */
+  --color-on-live: var(--color-plum); /* white would be 1.9:1 */
   /* Dusty rose: ONLY people, i.e. the "Host introduces you" tag, the host and the meet-up box. Ink text */
-  --color-solo: #e0b5b0;
-  --color-on-solo: var(--color-brand); /* the reverse of the buttons: plum letters on rose */
+  --color-solo: #c39c97;
+  --color-on-solo: var(--color-plum);
   /* The three "17 going" circles */
-  --going-face-1: #d8a9a4;
-  --going-face-2: #c08a87;
-  --going-face-3: #905559;
-  --color-solo-soft: #f3dfdb; /* the same rose on large areas */
+  --going-face-1: #d6b8b3;
+  --going-face-2: #b98f8a;
+  --going-face-3: #875257;
+  --color-solo-soft: #ebdcd8; /* the same rose on large areas */
   --color-switch-off: #8b8a8e;
 
   /* Explore header tints (135deg gradient a -> b): neutral for "any vibe", then one pair per vibe.

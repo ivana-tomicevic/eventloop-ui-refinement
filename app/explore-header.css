@@ -71,13 +71,13 @@
   flex-shrink: 0;
   padding: var(--button-padding);
   border-radius: var(--radius-pill);
-  background: var(--color-solo);
-  color: var(--color-on-solo);
+  background: var(--color-surface);
+  color: var(--color-text);
   font-size: var(--text-body);
   font-weight: var(--font-weight-medium);
 }
 .el-nav__join:hover {
-  background: var(--color-solo-soft);
+  background: var(--color-brand-soft);
 }
 
 /* Signed-in (demo) state: avatar + click-to-open menu */
