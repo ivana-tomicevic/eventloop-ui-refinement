@@ -30,13 +30,12 @@ export const NO_FILTERS: Omit<ExploreFilters, "when"> = {
 };
 
 const LOW_PRICE = 10;
+/** Nothing picked = any price, any language. */
 export const PRICES: { id: Price; label: string }[] = [
-  { id: "", label: "Any" },
   { id: "free", label: "Free" },
   { id: "low", label: `Up to €${LOW_PRICE}` },
 ];
 export const LANGUAGES: { id: Language; label: string }[] = [
-  { id: "", label: "Any" },
   { id: "english", label: "English" },
   { id: "spanish", label: "Spanish" },
 ];

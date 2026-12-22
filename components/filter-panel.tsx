@@ -119,9 +119,9 @@ export default function FilterPanel({
             <legend>Price</legend>
             {PRICES.map((p) => (
               <Choice
-                key={p.id || "any"}
+                key={p.id}
                 pressed={filters.price === p.id}
-                onClick={() => onChange({ price: p.id })}
+                onClick={() => onChange({ price: filters.price === p.id ? "" : p.id })}
               >
                 {p.label}
               </Choice>
@@ -131,9 +131,9 @@ export default function FilterPanel({
             <legend>Language</legend>
             {LANGUAGES.map((l) => (
               <Choice
-                key={l.id || "any"}
+                key={l.id}
                 pressed={filters.language === l.id}
-                onClick={() => onChange({ language: l.id })}
+                onClick={() => onChange({ language: filters.language === l.id ? "" : l.id })}
               >
                 {l.label}
               </Choice>

@@ -92,6 +92,8 @@ export default function ExploreScreen() {
   const closePanel = useCallback(() => setPanelOpen(false), []);
   const clock = now || new Date(0);
   const results = useMemo(() => filterEvents(events, filters, clock), [events, filters, clock]);
+  /** Said right above the list: most people rarely go alone, so this is the reason to dare. */
+  const introduced = results.filter((e) => e.soloFriendly).length;
   const places = useMemo(() => whereOptions(events, filters, clock), [events, filters, clock]);
   const resultsWith = (next: Partial<ExploreFilters>) =>
     filterEvents(events, { ...filters, ...next }, clock).length;
@@ -167,7 +169,13 @@ export default function ExploreScreen() {
       </div>
       <div className="eventloop-content explore-content ex">
         <h1 className="ex-title">
-          {title} in <span>Madrid</span>
+          {title} in{" "}
+          <span>
+            Madrid
+            <svg viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M3 9C34 3 78 2 117 5C88 5 60 8 42 12" />
+            </svg>
+          </span>
         </h1>
         <div className="ex-when" role="group" aria-label="When">
           {tabs.map((w) => (
@@ -215,7 +223,7 @@ export default function ExploreScreen() {
             <button
               key={v.id}
               type="button"
-              className="ex-chip"
+              className={"ex-chip" + (v.id === "meet-people" ? " ex-chip--people" : "")}
               aria-pressed={filters.vibe === v.id}
               onClick={() => change({ vibe: filters.vibe === v.id ? "" : v.id })}
             >
@@ -237,7 +245,11 @@ export default function ExploreScreen() {
                     Clear all
                   </button>
                 ) : (
-                  <p>Soonest first</p>
+                  introduced > 0 && (
+                    <button type="button" className="ex-people" onClick={() => change({ solo: true })}>
+                      <span>Host introduces you at {introduced}</span>
+                    </button>
+                  )
                 )}
               </div>
             )}

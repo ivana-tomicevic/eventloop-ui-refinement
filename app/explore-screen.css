@@ -5,6 +5,7 @@
 
 /* ---------- Title, then the days as plain text with a line under the picked one ---------- */
 .ex-title {
+  isolation: isolate; /* keeps the stroke behind the letters but above the page */
   margin: 0;
   color: var(--color-text);
   font-size: var(--text-hero);
@@ -13,11 +14,31 @@
   line-height: var(--line-height-hero);
 }
 .ex-title span {
+  position: relative;
+  display: inline-block;
   font-family: var(--font-hand);
   font-size: var(--hand-scale);
   font-weight: var(--font-weight-bold);
   letter-spacing: 0;
   line-height: 0; /* the taller handwriting doesn't push the line apart */
+}
+/* The one drawn detail on the page: a pen stroke under "Madrid" */
+.ex-title svg {
+  position: absolute;
+  z-index: -1;
+  top: var(--hand-stroke-top);
+  left: 0;
+  width: 100%;
+  height: var(--hand-stroke-height);
+  overflow: visible;
+  fill: none;
+  stroke: var(--color-live);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: var(--hand-stroke-width);
+}
+.ex-title path {
+  vector-effect: non-scaling-stroke;
 }
 .ex-when {
   display: flex;
@@ -34,8 +55,9 @@
   font: inherit;
   font-size: var(--text-input);
   text-align: left;
-  text-decoration: 2px underline transparent;
-  text-underline-offset: 8px;
+  text-decoration: var(--marker-size) underline transparent;
+  text-decoration-skip-ink: none;
+  text-underline-offset: var(--marker-offset);
   cursor: pointer;
 }
 .ex-when__day:hover {
@@ -44,7 +66,7 @@
 .ex-when__day[aria-pressed="true"] {
   color: var(--color-text);
   font-weight: var(--font-weight-semibold);
-  text-decoration-color: currentColor;
+  text-decoration-color: var(--color-live); /* peach marker = time */
 }
 
 /* "Pick a date": a small month calendar under its button */
@@ -135,8 +157,8 @@
 }
 .ex-cal button[aria-pressed="true"],
 .ex-cal button[aria-pressed="true"]:hover {
-  background: var(--color-brand);
-  color: var(--color-on-brand);
+  background: var(--color-live);
+  color: var(--color-on-live);
 }
 .ex-cal button:disabled {
   color: var(--color-text-muted);
@@ -225,6 +247,35 @@
   background: var(--color-brand);
   color: var(--color-on-brand);
 }
+/* Meeting people is pink everywhere: this vibe, the line above the list, the tag on a card */
+.ex-chip--people::before {
+  content: "";
+  width: var(--people-dot);
+  height: var(--people-dot);
+  border-radius: var(--radius-pill);
+  background: var(--color-solo);
+}
+.ex-people {
+  flex: none;
+  min-height: var(--tap-min);
+  margin-block: calc(-1 * var(--space-3));
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-filter);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+.ex-people span {
+  text-decoration: var(--marker-size) underline var(--color-solo);
+  text-decoration-skip-ink: none;
+  text-underline-offset: var(--marker-offset);
+}
+.ex-people:hover span {
+  text-decoration-thickness: var(--marker-size-hover);
+}
 /* Choices inside the Filters panel: boxes, so only the vibes are pills */
 .ex-chip--box {
   border-radius: var(--radius-button);
@@ -266,8 +317,9 @@
 .ex-summary {
   display: flex;
   align-items: baseline;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: var(--space-4);
+  gap: var(--space-3) var(--space-4);
   margin-bottom: var(--space-4);
   color: var(--color-text-muted);
   font-size: var(--text-filter);

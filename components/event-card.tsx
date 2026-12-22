@@ -68,7 +68,11 @@ export default function EventCard({
         </div>
         <div className="el-card__body">
           <h3 className="el-card__title">{event.title}</h3>
-          <p className="el-card__meta">{[when, place].filter(Boolean).join(" · ")}</p>
+          <p className="el-card__meta">
+            {when && <strong>{when}</strong>}
+            {when && place && " · "}
+            {place}
+          </p>
           <div className="el-card__footer">
             {/* "Free" or "€18": the same bold ink price either way */}
             <span className="el-card__price">{price}</span>

@@ -99,10 +99,10 @@
      peach is kept for events that start soon. */
   --color-chip-time: var(--color-surface);
   --color-hot: var(--color-chip-time);
-  /* Peach: ONLY live / soon states (starts or started < 2h), always a background with ink text. Never peach text. */
+  /* Peach: ONLY time: "In 20 min", the picked day, the stroke under "Madrid". Behind ink text, never as text. */
   --color-live: #f7a66e;
   --color-on-live: #1a1814;
-  /* Pink: ONLY the "Host introduces you" tag, with ink text (11:1) */
+  /* Pink: ONLY people: the "Host introduces you" tag, the line above the list, the "Meet people" vibe. Ink text (11:1) */
   --color-solo: #f4bfd6;
   --color-switch-off: #8f8878;
 
@@ -352,6 +352,15 @@
   --when-gap: clamp(14px, 5vw, 24px);
   --filter-panel-width: 440px;
   --calendar-width: 340px;
+  /* Marker: a thick coloured line behind the lower half of a word (peach = time, pink = people) */
+  --marker-size: 0.5em;
+  --marker-size-hover: 0.7em;
+  --marker-offset: -0.2em;
+  /* Pen stroke under "Madrid" */
+  --hand-stroke-top: 0.42em;
+  --hand-stroke-height: 0.24em;
+  --hand-stroke-width: 4px;
+  --people-dot: 10px;
   --switch-width: 48px;
   --switch-height: 28px;
   --text-hero-sub: 16px;
