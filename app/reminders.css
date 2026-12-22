@@ -1,119 +1,17 @@
-/* Reminders (components/reminders.tsx): the bell in the navbar and the strip on Explore. Tokens only. */
+/* Reminders (components/reminders.tsx): the strip on Explore and the dot on "Saved". Tokens only. */
 
-/* ---------- Bell ---------- */
-.el-bell {
-  position: relative;
-  flex: none;
-}
-.el-bell__button {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: var(--tap-min);
-  height: var(--tap-min);
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--color-text);
-  cursor: pointer;
-}
-.el-bell__button:hover,
-.el-bell__button[aria-expanded="true"] {
-  background: var(--color-surface);
-}
-.el-bell__button svg {
-  width: 20px;
-  height: 20px;
-}
-/* Burgundy = yours (picked or saved) */
-.el-bell__dot {
-  position: absolute;
-  top: 9px;
-  right: 10px;
-  width: 10px;
-  height: 10px;
-  border: 2px solid var(--color-page);
+/* ---------- The dot on "Saved": one of them starts soon. Burgundy = yours (picked or saved) ---------- */
+.el-nav__dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-left: var(--space-1);
   border-radius: var(--radius-pill);
   background: var(--color-picked);
+  vertical-align: middle;
 }
-.el-bell__panel {
-  position: absolute;
-  z-index: var(--z-popover);
-  top: calc(100% + var(--space-2));
-  right: 0;
-  width: var(--reminder-panel-width);
-  padding: var(--space-4);
-  border-radius: var(--radius-photo);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-popover);
-}
-.el-bell__panel :is(h2, p, ul) {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.el-bell__panel h2 {
-  font-size: var(--text-price);
-  font-weight: var(--font-weight-bold);
-}
-.el-bell__panel p {
-  margin-top: var(--space-2);
-  color: var(--color-text-muted);
-  font-size: var(--text-section-label);
-  line-height: 1.4;
-}
-.el-bell__panel ul {
-  margin: var(--space-2) 0;
-}
-.el-bell__panel li a {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--space-1) var(--space-3);
-  align-items: center;
-  margin-inline: calc(-1 * var(--space-2));
-  padding: var(--space-3) var(--space-2);
-  border-radius: var(--radius-button);
-  font-size: var(--text-section-label);
-}
-.el-bell__panel li a:hover {
-  background: var(--color-brand-soft);
-}
-.el-bell__panel li strong {
-  font-weight: var(--font-weight-semibold);
-}
-.el-bell__when {
-  color: var(--color-text-muted);
-  font-size: var(--text-pill);
-  white-space: nowrap;
-}
-.el-bell__place {
-  grid-column: 1 / -1;
-  color: var(--color-text-muted);
-  font-size: var(--text-meta);
-}
-/* Ochre = time */
-.el-bell__when--soon,
-.el-strip__when {
-  flex: none;
-  padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius-pill);
-  background: var(--color-live);
-  color: var(--color-on-live);
-  font-size: var(--text-pill);
-  font-weight: var(--font-weight-semibold);
-  white-space: nowrap;
-}
-.el-bell__all {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--tap-min);
-  font-size: var(--text-section-label);
-  font-weight: var(--font-weight-semibold);
-}
-.el-nav .el-bell__all {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.el-nav__saved {
+  display: none; /* only where the link has no room, see below */
 }
 
 /* ---------- Strip ---------- */
@@ -123,6 +21,16 @@
   margin-bottom: var(--space-4);
   border-radius: var(--radius-photo);
   background: var(--color-surface);
+}
+.el-strip__when {
+  flex: none;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-live); /* ochre = time */
+  color: var(--color-on-live);
+  font-size: var(--text-pill);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
 }
 .el-strip a {
   display: flex;
@@ -170,21 +78,6 @@
 }
 
 @media (max-width: 720px) {
-  /* The panel spans the screen under the navbar */
-  .el-bell {
-    position: static;
-  }
-  .el-bell__panel {
-    right: var(--page-gutter-mobile);
-    left: var(--page-gutter-mobile);
-    width: auto;
-  }
-  .el-bell__button {
-    width: 36px;
-  }
-  .el-bell__dot {
-    right: 6px;
-  }
   /* The reason goes on a second line under the title */
   .el-strip a {
     display: grid;
@@ -194,9 +87,36 @@
     grid-row: span 2;
   }
 }
+/* Signed out on phones the links are hidden (onboarding.css), so Saved is an icon */
+@media (max-width: 520px) {
+  .el-nav--guest .el-nav__saved {
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 36px;
+    height: var(--tap-min);
+    border-radius: var(--radius-pill);
+    color: var(--color-text);
+  }
+  .el-nav__saved svg {
+    width: 20px;
+    height: 20px;
+  }
+  .el-nav__saved .el-nav__dot {
+    position: absolute;
+    top: 8px;
+    right: 6px;
+    box-shadow: 0 0 0 2px var(--color-page);
+  }
+}
 /* Very small phones: Sign up opens a page with Log in on it */
 @media (max-width: 359px) {
   .el-nav--guest .el-nav__link[href^="/auth"] {
     display: none;
+  }
+  .el-nav,
+  .el-nav__links {
+    gap: var(--space-2);
   }
 }

@@ -413,16 +413,18 @@
   align-items: center;
   min-height: var(--tap-min);
 }
-@media (max-width: 480px) {
+@media (max-width: 720px) {
   .el-nav__become {
     display: none;
   }
 }
-/* Signed out on narrow phones: Saved/Tickets need an account anyway, so make room for Log in + Sign up. */
-@media (max-width: 400px) {
+/* Signed out on narrow phones: no room for Saved/Tickets next to Log in + Sign up; Saved becomes an icon (reminders.css). */
+@media (max-width: 520px) {
   .el-nav--guest .el-nav__link--member {
     display: none;
   }
+}
+@media (max-width: 400px) {
   .el-nav__avatar-button svg {
     display: none;
   }

@@ -1,11 +1,11 @@
 "use client";
 import { useEffect, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import { Search, LogOut } from "lucide-react";
+import { Bookmark, Search, LogOut } from "lucide-react";
 import AccountMenu, { type MenuItem } from "./account-menu";
 import { authUrl, signOut, startHosting, userName } from "./auth";
 import { readHostProfile } from "./host";
-import { ReminderBell } from "./reminders";
+import { useSavedSoon } from "./reminders";
 
 const links = [
   { href: "/", label: "Explore" },
@@ -32,6 +32,8 @@ export default function SiteNav({
   const [user, setUser] = useState("");
   const [hasHostProfile, setHasHostProfile] = useState(false);
   const [query, setQuery] = useState("");
+  const savedSoon = useSavedSoon();
+  const savedLabel = savedSoon ? "Saved, one starts soon" : "Saved";
 
   useEffect(() => {
     setUser(userName());
@@ -114,8 +116,10 @@ export default function SiteNav({
                 (link.href === "/" ? "" : " el-nav__link--member")
               }
               aria-current={active ? "page" : undefined}
+              aria-label={link.href === "/saved" ? savedLabel : undefined}
             >
               {link.label}
+              {link.href === "/saved" && savedSoon && <span className="el-nav__dot" aria-hidden="true" />}
             </a>
           );
         })}
@@ -134,7 +138,11 @@ export default function SiteNav({
       )}
       <span className="el-nav__spacer" />
       {searchSlot}
-      <ReminderBell />
+      {/* Signed out on phones there is no room for the "Saved" link, so it is an icon there */}
+      <a className="el-nav__saved" href="/saved" aria-label={savedLabel}>
+        <Bookmark aria-hidden="true" />
+        {savedSoon && <span className="el-nav__dot" aria-hidden="true" />}
+      </a>
       {user ? (
         <>
           {!hasHostProfile && (

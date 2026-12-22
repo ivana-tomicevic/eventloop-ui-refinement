@@ -1,9 +1,8 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { Bell, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { X } from "lucide-react";
 import { readBookings } from "./booking";
 import {
-  eventDate,
   eventTiming,
   formatDuration,
   getEvents,
@@ -12,24 +11,23 @@ import {
   type EventRecord,
 } from "./event-data";
 import { meetLine } from "./meet-up";
-import { useDismiss } from "./use-dismiss";
 
 /**
  * Reminders: every saved or booked event that hasn't started. Saving is what sets one, there is no
- * second switch. The demo has no backend, so they live inside the app: the bell in the navbar lists
- * them, and Explore shows a strip for the next one when it is close. No push, no email.
+ * second switch. The demo has no backend, so they live inside the app: Explore shows a strip for
+ * the next one when it is close, and "Saved" in the navbar gets a dot. No push, no email.
  * Styles: app/reminders.css.
  */
-type Reminder = { event: EventRecord; minutes: number; booked: boolean; meet: string };
+type Reminder = { event: EventRecord; minutes: number; booked: boolean; saved: boolean; meet: string };
 
-/** The strip and the dot on the bell show up this long before the start. */
+/** The strip and the dot show up this long before the start. */
 const SOON_MIN = 180;
-const MAX_LISTED = 4;
 const HIDDEN_KEY = "eventloop-reminder-hidden"; // ids of the strips that were closed
 
 function readReminders(now = new Date()): Reminder[] {
   const booked = new Map(readBookings().map((b) => [b.eventId, b]));
-  const ids = new Set([...booked.keys(), ...getSavedIds()]);
+  const saved = getSavedIds();
+  const ids = new Set([...booked.keys(), ...saved]);
   return getEvents()
     .filter((e) => ids.has(String(e.id)) && e.start && eventTiming(e, now).state === "upcoming")
     .map((event) => {
@@ -39,6 +37,7 @@ function readReminders(now = new Date()): Reminder[] {
         event,
         minutes: Math.max(1, Math.round((new Date(event.start!).getTime() - now.getTime()) / 60000)),
         booked: Boolean(booking),
+        saved: saved.includes(String(event.id)),
         // Booked as "I'm coming alone": when and where the host waits, until that moment has passed
         meet: meet && meet.at > now ? meetLine(event) : "",
       };
@@ -64,64 +63,10 @@ function useReminders() {
   return list;
 }
 
-const startsIn = (r: Reminder) =>
-  r.minutes <= SOON_MIN ? `In ${formatDuration(r.minutes)}` : eventDate(r.event).replace(" · ", " ");
-const placeOf = (e: EventRecord) => (e.online ? "Online" : e.venue || e.location || e.neighbourhood || "");
+const startsIn = (r: Reminder) => `In ${formatDuration(r.minutes)}`;
 
-/** The bell in the navbar, with a dot while something starts within three hours. */
-export function ReminderBell() {
-  const list = useReminders();
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  const buttonRef = useRef<HTMLButtonElement>(null);
-  const close = useCallback(() => setOpen(false), []);
-  useDismiss(open, ref, close, buttonRef);
-  const soon = list.filter((r) => r.minutes <= SOON_MIN).length;
-
-  return (
-    <div className="el-bell" ref={ref}>
-      <button
-        ref={buttonRef}
-        type="button"
-        className="el-bell__button"
-        aria-expanded={open}
-        aria-controls="reminders"
-        aria-label={soon ? `Reminders, ${soon} starting soon` : "Reminders"}
-        onClick={() => setOpen((v) => !v)}
-      >
-        <Bell aria-hidden="true" />
-        {soon > 0 && <span className="el-bell__dot" aria-hidden="true" />}
-      </button>
-      {open && (
-        <section className="el-bell__panel" id="reminders" aria-labelledby="reminders-title">
-          <h2 id="reminders-title">Coming up for you</h2>
-          {list.length ? (
-            <ul>
-              {list.slice(0, MAX_LISTED).map((r) => (
-                <li key={r.event.id}>
-                  <a href={`/events/${r.event.id}`}>
-                    <strong>{r.event.title}</strong>
-                    <span className={"el-bell__when" + (r.minutes <= SOON_MIN ? " el-bell__when--soon" : "")}>
-                      {startsIn(r)}
-                    </span>
-                    <span className="el-bell__place">
-                      {r.meet || [r.booked ? "You're going" : "Saved", placeOf(r.event)].filter(Boolean).join(" · ")}
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p>Save an event and we&apos;ll remind you here before it starts.</p>
-          )}
-          <a className="el-bell__all" href="/saved">
-            All saved events
-          </a>
-        </section>
-      )}
-    </div>
-  );
-}
+/** True while a saved event starts within three hours: the dot on "Saved" in the navbar. */
+export const useSavedSoon = () => useReminders().some((r) => r.saved && r.minutes <= SOON_MIN);
 
 const readHidden = (): string[] => {
   try {
@@ -140,7 +85,7 @@ export function ReminderStrip() {
   const next = list.find((r) => r.minutes <= SOON_MIN && !hidden.includes(String(r.event.id)));
   if (!next) return null;
   const hide = () => {
-    // Closing means "not now": the others that start soon don't take its place, the bell still has them.
+    // Closing means "not now": the others that start soon don't take its place, Saved and Tickets still have them.
     const ids = [...readHidden(), ...list.filter((r) => r.minutes <= SOON_MIN).map((r) => String(r.event.id))];
     setHidden(ids);
     try {
