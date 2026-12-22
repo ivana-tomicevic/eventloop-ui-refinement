@@ -6,16 +6,16 @@
  * and also generates utilities (bg-brand, text-text-muted, rounded-card, text-page-title, ...).
  *
  * Contrast (WCAG AA, 4.5:1 for text), checked:
- *   text        on page 14.5:1, on surface 16.8:1, on brand-soft 13.1:1, on solo-soft 12.6:1
- *   text-muted  on page 5.6:1, on surface 6.5:1, on brand-soft 5.1:1, not on live, solo or solo-soft
+ *   text        on page 15.0:1, on surface 16.8:1, on brand-soft 13.6:1, on solo-soft 12.6:1
+ *   text-muted  on page 5.8:1, on surface 6.5:1, on brand-soft 5.2:1, not on live, solo or solo-soft
  *   on-brand    on brand (ink) 16.8:1, on brand-hover 11.3:1
  *   plum text   on live 7.6:1, on solo 5.8:1, on solo-soft 10.8:1; on-plum on plum 8.0:1
  *   free        on free-soft 5.6:1
- *   error       on surface 5.6:1, on page 4.8:1
+ *   error       on surface 5.6:1, on page 5.0:1
  */
 @theme static {
   /* Surfaces */
-  --color-page: #f0eee9; /* Pantone 11-4201 Cloud Dancer: every screen */
+  --color-page: #f4f2ee; /* Pantone Cloud Dancer (#f0eee9), a step lighter: every screen */
   --color-surface: #ffffff; /* cards, header, inputs */
   /* Every screen, the Explore hero included: one flat colour, no gradient. */
   --page-background: var(--color-page);
@@ -62,8 +62,8 @@
   --color-text-secondary: #66666b; /* nav links, unselected segments, category icons */
 
   /* Borders: neutral hairlines */
-  --color-border: #dfdcd6; /* hairlines: dividers, card and section lines */
-  --color-border-strong: #cecac3; /* inputs, secondary buttons */
+  --color-border: #e3e0db; /* hairlines: dividers, card and section lines */
+  --color-border-strong: #d2cec8; /* inputs, secondary buttons */
 
   /* Brand = ink: primary buttons, selected filters, active items */
   --color-brand: #1d1d1f;
@@ -71,7 +71,7 @@
   /* Plum: letters on rose and mustard, and the "Reminder" pill */
   --color-plum: #4b1922;
   --color-on-plum: #dcbab5; /* dusty rose letters on plum */
-  --color-brand-soft: #e6e3dd; /* selected chips/hover; pair with an ink border when selected */
+  --color-brand-soft: #eae7e2; /* selected chips/hover; pair with an ink border when selected */
   --color-hover-warm: #ebebee; /* hover fill for ghost buttons */
   --color-on-brand: #ffffff;
   --color-on-photo: #ffffff; /* text over a darkened photo */
@@ -90,7 +90,7 @@
   --color-error-border: #e5484d; /* input border in the error state (non-text) */
 
   /* Input fields: filled at rest, white with a muted border on focus */
-  --color-field: #f0eee9;
+  --color-field: #f4f2ee;
   --color-field-hover: #ebebee;
 
   /* Modal backdrop */
