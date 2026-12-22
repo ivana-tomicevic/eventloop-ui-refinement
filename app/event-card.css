@@ -5,24 +5,31 @@
   flex-direction: column;
   height: 100%;
   min-width: 0;
-  border: 1px solid transparent; /* the shadow outlines the card */
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
+  border-radius: var(--radius-photo);
   color: var(--color-text);
-  box-shadow: var(--shadow-card);
-  transition:
-    transform 200ms ease,
-    box-shadow 200ms ease;
 }
-.el-card:hover {
-  transform: translateY(var(--card-hover-lift));
-  box-shadow: var(--shadow-popover);
+/* Organizer: status and actions belong to the card, so it gets a box */
+.el-card--boxed {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+.el-card--boxed .el-card__media {
+  border-radius: var(--radius-photo) var(--radius-photo) 0 0;
+}
+.el-card--boxed .el-card__body {
+  padding: var(--card-padding);
+}
+.el-card__media img {
+  transition: transform 300ms ease;
+}
+.el-card__link:is(a):hover .el-card__media img {
+  transform: scale(1.03);
 }
 @media (prefers-reduced-motion: reduce) {
-  .el-card {
+  .el-card__media img {
     transition: none;
   }
-  .el-card:hover {
+  .el-card__link:is(a):hover .el-card__media img {
     transform: none;
   }
 }
@@ -45,8 +52,7 @@
   position: relative;
   aspect-ratio: var(--card-photo-ratio);
   overflow: hidden;
-  border-radius: calc(var(--radius-card) - 1px) calc(var(--radius-card) - 1px) 0
-    0;
+  border-radius: var(--radius-photo);
   background: var(--photo-placeholder);
 }
 .el-card__media img {
@@ -113,10 +119,10 @@
   width: var(--card-save-icon);
   height: var(--card-save-icon);
 }
-/* Saved: the same bookmark filled with ink (fill="currentColor") on the same quiet circle. */
+/* Saved: the same bookmark filled with burgundy (fill="currentColor") on the same white circle. */
 .el-card__save--active {
   background: var(--color-saved-bg);
-  color: var(--color-text);
+  color: var(--color-picked);
 }
 .el-card__save:focus-visible {
   outline: 2px solid var(--color-focus);
@@ -127,7 +133,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: var(--card-padding);
+  padding: var(--card-photo-gap) 0 0;
 }
 .el-card__body :where(p, h3) {
   margin: 0;
@@ -140,62 +146,34 @@
   font-weight: var(--font-weight-medium);
 }
 .el-card__title {
-  margin-bottom: var(--card-line-gap);
+  margin-bottom: var(--space-2);
   color: var(--color-text);
   font-size: var(--text-card-title);
   font-weight: var(--font-weight-bold);
   line-height: 1.25;
   letter-spacing: 0;
 }
-.el-card__meta {
-  margin-bottom: var(--card-meta-gap);
-  color: var(--color-text-muted);
-  font-size: var(--text-meta);
-  font-weight: var(--font-weight-regular);
-}
-
-/* Price row pinned to the bottom so cards in a row line up */
+/* Time and venue, with the price at the end of the row; phones: the price goes below */
 .el-card__footer {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  margin-top: auto;
+  gap: var(--space-1) var(--space-3);
+}
+.el-card__meta {
+  min-width: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-section-label);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.4;
 }
 .el-card__price {
+  flex: none;
   color: var(--color-text);
   font-size: var(--text-price);
   font-weight: var(--font-weight-bold);
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
-}
-
-/* Who meets you if you come alone, and when */
-.el-card__meet {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin-bottom: var(--space-3);
-  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-1);
-  border-radius: var(--radius-pill);
-  background: var(--color-solo-soft);
-  color: var(--color-text);
-  font-size: var(--text-meta);
-  font-weight: var(--font-weight-semibold);
-}
-.el-card__body .el-card__meet {
-  width: fit-content;
-  margin-bottom: var(--space-3);
-}
-.el-card__meet span {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: var(--host-dot);
-  height: var(--host-dot);
-  border-radius: var(--radius-pill);
-  background: var(--color-solo);
-  font-size: var(--text-chip);
-  font-weight: var(--font-weight-bold);
 }
 
 /* The tag on the event page: the host introduces guests to each other */
@@ -209,25 +187,19 @@
   line-height: 1.3;
 }
 
-/* "Spanish & English": quiet line with a languages icon (right of the price; under the
-   location on the featured card). Shown only when the event has a language. */
-.el-card__lang {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  min-width: 0;
-  margin-left: var(--space-2);
-  color: var(--color-text-secondary);
+/* "Spanish & English": white over the darkened bottom of the photo. Only when the event has a language. */
+.el-card .el-card__lang {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: var(--card-photo-gap) var(--card-photo-gap);
+  background: var(--photo-shade-card);
+  color: var(--color-on-brand);
   font-size: var(--text-meta);
-  font-weight: var(--font-weight-medium);
-  text-align: right;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.3;
 }
-.el-card__lang svg {
-  flex-shrink: 0;
-  width: var(--icon-xs);
-  height: var(--icon-xs);
-}
-
 /* Optional bottom row inside the card, outside the link (organizer status + actions) */
 .el-card__actions {
   display: flex;
@@ -243,4 +215,23 @@
   margin-top: var(--space-2);
   color: var(--color-text-muted);
   font-size: var(--text-meta);
+}
+
+@media (max-width: 720px) {
+  .el-card__title {
+    font-size: var(--text-input);
+  }
+  .el-card__footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .el-card__meta {
+    font-size: var(--text-meta);
+  }
+  .el-card__lang {
+    font-size: var(--text-pill);
+  }
+  .el-card__chip-rest {
+    display: none;
+  }
 }

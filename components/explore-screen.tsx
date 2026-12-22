@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Search, SlidersHorizontal } from "lucide-react";
 import SiteNav from "./site-nav";
 import EventCard from "./event-card";
+import PlusOne from "./plus-one";
 import DatePicker from "./date-picker";
 import FilterPanel from "./filter-panel";
 import { CATEGORIES } from "./vibes";
@@ -43,15 +44,15 @@ const PANEL_OFF = {
   price: "",
   language: "",
 } satisfies Partial<ExploreFilters>;
-/** Events on top of Explore where the host meets the people who come alone. */
-const MAX_MEET = 3;
+/** Events in "No plus-one needed", where the host meets the people who come alone. */
+const MAX_MEET = 4;
 const names = (list: string[]) =>
   list.length < 2 ? list.join("") : `${list.slice(0, -1).join(", ")} or ${list.at(-1)}`;
 
 /**
- * Explore. The title names the picked time ("Tonight in Madrid"); under it the days, the search
- * with Filters, and five vibes; then the evenings where the host introduces the people who come
- * alone, and the other events, soonest first. Everything else lives in the Filters panel.
+ * Explore. The title names the picked time ("Tonight in Madrid"), with the days next to it; the
+ * search is in the navbar. Then five vibes and Filters, the evenings where the host introduces the
+ * people who come alone, and the other events, soonest first. Everything else lives in the Filters panel.
  */
 export default function ExploreScreen() {
   const [events, setEvents] = useState<EventRecord[]>([]);
@@ -177,12 +178,36 @@ export default function ExploreScreen() {
       onSave={(id) => setSaved(toggleSave(id))}
     />
   );
+  /** In the navbar: a pill on wide screens, a round button that opens over the navbar on phones. */
+  const search = (
+    <form
+      className={"ex-search" + (query ? " ex-search--on" : "")}
+      role="search"
+      onSubmit={(e) => {
+        e.preventDefault();
+        (document.activeElement as HTMLElement | null)?.blur();
+      }}
+    >
+      <label>
+        <Search aria-hidden="true" />
+        <input
+          type="search"
+          aria-label="Search events"
+          autoComplete="off"
+          enterKeyHint="search"
+          placeholder="What are you up for?"
+          value={filters.query}
+          onChange={(e) => change({ query: e.target.value })}
+        />
+      </label>
+    </form>
+  );
   const empty = loaded && !results.length ? wayOut() : null;
 
   return (
     <main className="eventloop-shell">
       <div className="el-hero-band">
-        <SiteNav showSearch={false} />
+        <SiteNav showSearch={false} search={search} />
       </div>
       <div className="eventloop-content explore-content ex">
         <div className="ex-top">
@@ -206,18 +231,22 @@ export default function ExploreScreen() {
         </div>
 
         <div className="ex-controls">
-          <form className="ex-search" role="search" onSubmit={(e) => e.preventDefault()}>
-            <Search aria-hidden="true" />
-            <input
-              type="search"
-              aria-label="Search events"
-              autoComplete="off"
-              enterKeyHint="search"
-              placeholder="What are you up for?"
-              value={filters.query}
-              onChange={(e) => change({ query: e.target.value })}
-            />
-          </form>
+          <div className="ex-vibes" role="group" aria-labelledby="vibe-label">
+            <span id="vibe-label" className="ex-vibes__label">
+              Vibe
+            </span>
+            {EXPLORE_VIBES.map((v) => (
+              <button
+                key={v.id}
+                type="button"
+                className="ex-chip"
+                aria-pressed={filters.vibe === v.id}
+                onClick={() => change({ vibe: filters.vibe === v.id ? "" : v.id })}
+              >
+                {v.label}
+              </button>
+            ))}
+          </div>
           <button
             type="button"
             className="ex-filters"
@@ -228,31 +257,9 @@ export default function ExploreScreen() {
             Filters{inPanel > 0 && ` · ${inPanel}`}
           </button>
         </div>
-        <div className="ex-vibes" role="group" aria-labelledby="vibe-label">
-          <span id="vibe-label" className="ex-vibes__label">
-            Vibe
-          </span>
-          {EXPLORE_VIBES.map((v) => (
-            <button
-              key={v.id}
-              type="button"
-              className="ex-chip"
-              aria-pressed={filters.vibe === v.id}
-              onClick={() => change({ vibe: filters.vibe === v.id ? "" : v.id })}
-            >
-              {v.label}
-            </button>
-          ))}
-        </div>
 
         {alone.length > 0 && (
-          <section className="ex-alone" aria-labelledby="alone-title">
-            <h2 id="alone-title">Going alone{day || filters.when === "all" ? "" : ` ${phrase}`}?</h2>
-            <p className="ex-alone__lead">
-              The host meets you 15 minutes early and introduces you to the others.
-            </p>
-            <div className="el-grid">{alone.map(card)}</div>
-          </section>
+          <PlusOne key={alone.map((e) => e.id).join()} events={alone} timeOnly={oneDay} />
         )}
 
         {loaded && (

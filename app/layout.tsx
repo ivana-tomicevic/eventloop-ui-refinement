@@ -1,12 +1,20 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Urbanist } from 'next/font/google'
+import { Caveat, Urbanist } from 'next/font/google'
 import './globals.css'
 
 // Self-hosted at build time by next/font; exposed as --font-urbanist and used via the --font-sans token.
 const urbanist = Urbanist({
   subsets: ['latin', 'latin-ext'],
   variable: '--font-urbanist',
+  display: 'swap',
+})
+
+// Handwriting, only for the Explore title (--font-hand).
+const caveat = Caveat({
+  subsets: ['latin', 'latin-ext'],
+  weight: '700',
+  variable: '--font-caveat',
   display: 'swap',
 })
 
@@ -35,7 +43,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#fbfaf8',
+  themeColor: '#f5f5f7',
 }
 
 export default function RootLayout({
@@ -44,7 +52,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={urbanist.variable}>
+    <html lang="en" className={`${urbanist.variable} ${caveat.variable}`}>
       <body className="antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

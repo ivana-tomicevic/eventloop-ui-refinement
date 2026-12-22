@@ -6,19 +6,18 @@
  * and also generates utilities (bg-brand, text-text-muted, rounded-card, text-page-title, ...).
  *
  * Contrast (WCAG AA, 4.5:1 for text), checked:
- *   text        on page 16.8:1, on surface 17.5:1, on brand-soft 15.3:1
- *   text-muted  on page 5.5:1, on surface 5.7:1, on brand-soft 5.0:1
- *   on-brand    on brand (ink) 17.7:1, on brand-hover 12.8:1
- *   on-live     ink on peach 9.0:1 (peach is a BACKGROUND only, never text)
+ *   text        on page 15.5:1, on surface 16.8:1, on brand-soft 14.1:1, on live 12.5:1, on solo 11.2:1
+ *   text-muted  on page 5.2:1, on surface 5.7:1, on brand-soft 4.8:1, on solo-soft 4.9:1 (not on live or solo)
+ *   on-brand    on brand (ink) 16.8:1, on brand-hover 11.3:1
  *   free        on free-soft 5.6:1
- *   error       on surface 5.4:1
+ *   error       on surface 5.6:1, on page 5.2:1
  */
 @theme static {
   /* Surfaces */
-  --color-page: #fbfaf8; /* almost white, a touch warm: every screen */
+  --color-page: #f5f5f7; /* light neutral grey: every screen */
   --color-surface: #ffffff; /* cards, header, inputs */
-  --color-paper-sheet: #eceae7; /* the sheet askew behind a framed photo */
-  /* Every screen, the Explore hero included: one flat warm colour, no gradient. */
+  --color-paper-sheet: #e6e6ea; /* the sheet askew behind a framed photo */
+  /* Every screen, the Explore hero included: one flat colour, no gradient. */
   --page-background: var(--color-page);
 
   /* Explore hero band: no background of its own; navbar, title and illustration sit on the page colour */
@@ -55,31 +54,33 @@
   --search-seg-min-width: 128px; /* When / Area / Vibe segments, so the bar doesn't jump as values change */
 
   /* Text */
-  --color-text: #19191b;
-  --color-text-muted: #66656a; /* warm grey */
+  --color-text: #1d1d1f;
+  --color-text-muted: #66666b; /* grey */
   /* Explore section headers: the title, and the sub line + "Show all" */
-  --color-title: #19191b;
-  --color-subtitle: #66656a;
-  --color-text-secondary: #66656a; /* nav links, unselected segments, category icons */
+  --color-title: #1d1d1f;
+  --color-subtitle: #66666b;
+  --color-text-secondary: #66666b; /* nav links, unselected segments, category icons */
 
-  /* Borders: warm hairlines on paper */
-  --color-border: #e9e7e4; /* hairlines: dividers, card and section lines */
-  --color-border-strong: #d2d0cd; /* inputs, secondary buttons */
+  /* Borders: neutral hairlines */
+  --color-border: #e3e3e6; /* hairlines: dividers, card and section lines */
+  --color-border-strong: #d2d2d7; /* inputs, secondary buttons */
 
   /* Brand = ink: primary buttons, selected segments/filters, active items */
-  --color-brand: #19191b;
-  --color-brand-hover: #363639;
-  --color-brand-soft: #f1f0ee; /* selected chips/hover; pair with an ink border when selected */
-  --color-hover-warm: #f1f0ee; /* hover fill for ghost buttons */
+  --color-brand: #1d1d1f;
+  --color-brand-hover: #3a3a3d;
+  --color-brand-soft: #ebebee; /* selected chips/hover; pair with an ink border when selected */
+  --color-hover-warm: #ebebee; /* hover fill for ghost buttons */
   --color-on-brand: #ffffff;
 
-  /* No accent colour of its own: older uses resolve to ink */
+  /* Older uses of an accent resolve to ink */
   --color-accent: var(--color-brand);
   --color-on-accent: #ffffff;
   /* Logo: the wordmark and the "e" mark, in ink */
   --color-logo: var(--color-text);
 
-  /* Saved bookmark: filled ink icon. Unsaved: outline. Same quiet circle for both. */
+  /* Burgundy: ONLY picked or saved, i.e. the line under the picked day and a saved bookmark (9.5:1 on surface) */
+  --color-picked: #7a2a33;
+  /* Saved bookmark: filled in burgundy. Unsaved: outline. Same white circle for both. */
   --color-saved-bg: var(--color-surface);
 
   /* Form errors (text, 5.1:1 on surface) */
@@ -87,25 +88,25 @@
   --color-error-border: #e5484d; /* input border in the error state (non-text) */
 
   /* Input fields: filled at rest, white with a muted border on focus */
-  --color-field: #fbfaf8;
-  --color-field-hover: #f1f0ee;
+  --color-field: #f5f5f7;
+  --color-field-hover: #ebebee;
 
   /* Modal backdrop */
-  --color-scrim: rgb(25 25 27 / 0.4);
+  --color-scrim: rgb(29 29 31 / 0.4);
 
   /* Focus ring: ink, drawn with a 2px gap */
-  --color-focus: #19191b;
+  --color-focus: #1d1d1f;
 
   /* "Hot": the "Tonight · 19:00" date chip on cards (and one confetti piece). Quiet paper chip with ink text;
-     peach is kept for events that start soon. */
+     ochre is kept for events that start soon. */
   --color-chip-time: var(--color-surface);
   --color-hot: var(--color-chip-time);
-  /* Peach: ONLY live / soon states (starts or started < 2h), always a background with ink text. Never peach text. */
-  --color-live: #ffc9a3;
-  --color-on-live: #19191b;
-  /* Pink: ONLY "Host introduces you": the tag, the "Going alone?" part of Explore, the meet-up box. Ink text (11:1) */
-  --color-solo: #f9d5e2;
-  --color-solo-soft: #fdeef4; /* the same pink on large areas */
+  /* Ochre: ONLY time, i.e. "In 20 min" and the when/where icons. Always a background with ink text. */
+  --color-live: #f2dca4;
+  --color-on-live: #1d1d1f;
+  /* Pale rose: ONLY people, i.e. the "Host introduces you" tag, the host and the meet-up box. Ink text */
+  --color-solo: #eccbc9;
+  --color-solo-soft: #f8ecea; /* the same rose on large areas */
   --color-switch-off: #8b8a8e;
 
   /* Explore header tints (135deg gradient a -> b): neutral for "any vibe", then one pair per vibe.
@@ -159,6 +160,7 @@
   /* Type */
   /* One family everywhere: Urbanist */
   --font-display: var(--font-sans);
+  --font-hand: var(--font-caveat), cursive; /* the Explore title, nowhere else */
   --font-sans:
     var(--font-urbanist), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     Arial, sans-serif;
@@ -181,7 +183,7 @@
   --text-category: 13px;
   --text-chip: 12px;
   --text-pill: 13px;
-  --text-price: 18px;
+  --text-price: 17px;
   --text-feat-title: 20px; /* featured card */
   --text-feat-meta: 13px;
   --text-feat-price: 22px;
@@ -265,6 +267,7 @@
   --button-padding: 8px 16px;
   --empty-padding: 40px 24px;
   --section-gap: 26px; /* space above each page section */
+  --grid-column-gap: 20px; /* event cards, four in a row */
   --results-gap: 32px; /* between Explore result sections */
 
   /* Explore "List | Timeline" switch and the Timeline view (Tonight) */
@@ -288,18 +291,23 @@
   /* Vibe chips */
   --vibe-padding: 9px 15px;
   --vibe-icon-gap: 6px;
-  --vibe-border-selected: #d2d0cd; /* slightly darker warm border on a selected chip */
+  --vibe-border-selected: #d2d2d7; /* slightly darker border on a selected chip */
   --vibe-transition: 150ms ease;
   /* Category chips: every icon uses --color-text-secondary (no per-category colours).
      The blue below is kept only for one booking-success confetti piece (app/onboarding.css). */
   --cat-sports-accent: #2f6bff;
 
   /* Event card (docs/explore-reference.html) */
-  --card-photo-ratio: 4 / 3; /* low enough that the next row peeks in */
+  --card-photo-ratio: 7 / 5; /* lower than the big photo above, so that one stays the loudest */
+  --radius-photo: 18px;
+  --card-photo-gap: 12px; /* photo -> title */
+  /* Darkens the bottom of a photo so white text on it stays readable */
+  --photo-shade-card: linear-gradient(to bottom, transparent 40%, rgb(0 0 0 / 0.8));
+  --photo-shade-large: linear-gradient(to bottom, transparent 30%, rgb(0 0 0 / 0.62) 68%, rgb(0 0 0 / 0.82));
   --card-media-ratio: 1; /* square thumbnails: tickets, booking */
   --card-padding: 14px 16px 16px;
   --card-inset: 10px; /* date chip and heart, from the image edge */
-  --card-save-size: 28px; /* visible circle; the tap area stays --tap-min (44px) */
+  --card-save-size: 32px; /* visible circle; the tap area stays --tap-min (44px) */
   --card-save-icon: 15px;
   --card-line-gap: 3px; /* category -> title -> location */
   --card-meta-gap: 14px; /* location -> price row */
@@ -352,16 +360,29 @@
   /* Vibe in Explore's title ("for [any vibe]") and its panel ("What kind of night?") */
   /* Explore header: the title, and the tinted card it sits on once a vibe is picked */
   --text-hero: 52px;
+  --text-explore-title: 62px;
+  --tracking-explore-title: -0.038em;
   --text-hero-mobile: 32px;
-  --text-explore-title-mobile: clamp(24px, 8vw, 32px); /* "This weekend in Madrid" on one line down to 320px */
+  --text-explore-title-mobile: clamp(34px, 11.2vw, 44px); /* "This weekend in Madrid" on one line down to 320px */
   --when-gap: clamp(14px, 5vw, 24px);
   --filter-panel-width: 440px;
   --calendar-width: 340px;
-  --text-alone-title: 28px;
-  --bubble-padding: 20px; /* "Going alone tonight?"; stays under --page-gutter */
-  --radius-bubble: 32px;
-  --host-dot: 28px; /* the host's initial on a card */
-  --alone-card-mobile: 82%; /* the edge of the next card stays in view */
+  --nav-control-height: 40px; /* search and Sign up in the navbar */
+  --nav-search-width: 280px;
+  /* "No plus-one needed" */
+  --text-plus-title: 52px;
+  --text-plus-title-mobile: 32px;
+  --text-plus-lead: 19px;
+  --text-plus-event: 34px;
+  --text-plus-event-mobile: 26px;
+  --tracking-plus-title: -0.03em;
+  --plus-columns: minmax(0, 1fr) minmax(0, 1.82fr);
+  --plus-height: 440px;
+  --plus-height-mobile: 400px;
+  --radius-plus: 28px;
+  --plus-inset: 28px;
+  --plus-inset-mobile: 18px;
+  --plus-browse-space: 172px; /* the price keeps clear of the arrows */
   --switch-width: 48px;
   --switch-height: 28px;
   --text-hero-sub: 16px;

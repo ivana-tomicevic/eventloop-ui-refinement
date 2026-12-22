@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { Search, LogOut } from "lucide-react";
 import AccountMenu, { type MenuItem } from "./account-menu";
@@ -21,8 +21,11 @@ const links = [
  */
 export default function SiteNav({
   showSearch = true,
+  search: searchSlot,
 }: {
   showSearch?: boolean;
+  /** Explore's own search field, left of the account links */
+  search?: ReactNode;
 }) {
   const pathname = usePathname();
   const [user, setUser] = useState("");
@@ -129,6 +132,7 @@ export default function SiteNav({
         </form>
       )}
       <span className="el-nav__spacer" />
+      {searchSlot}
       {user ? (
         <>
           {!hasHostProfile && (

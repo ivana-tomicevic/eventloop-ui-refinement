@@ -180,18 +180,19 @@
 /* ---------- Grid ---------- */
 .el-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-4);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-6) var(--grid-column-gap);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   .el-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 @media (max-width: 720px) {
   .el-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5) var(--space-4);
   }
   .el-feat__link {
     grid-template-columns: 1fr;
@@ -303,7 +304,7 @@
   background: var(--color-text-muted);
   box-shadow: 0 0 0 var(--space-1) var(--color-page); /* a gap in the line around the dot */
 }
-/* "Now": a peach dot on the line, a peach line across, and the time on a peach label */
+/* "Now": an ochre dot on the line, an ochre line across, and the time on an ochre label */
 .el-tl__now {
   min-height: var(--space-5);
 }
@@ -404,7 +405,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-/* The peach "In 40 min" / "Started 12 min ago" chip, in the text instead of on a photo */
+/* The ochre "In 40 min" / "Started 12 min ago" chip, in the text instead of on a photo */
 .el-card__chip.el-tl-card__chip {
   position: static;
   justify-self: start;

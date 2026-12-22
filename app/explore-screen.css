@@ -8,17 +8,18 @@
   align-items: center;
   justify-content: space-between;
   gap: 0 var(--space-6);
-  margin-bottom: var(--space-3);
+  margin-bottom: var(--space-4);
 }
 
 /* ---------- Title, then the days as plain text with a line under the picked one ---------- */
 .ex-title {
   margin: 0;
   color: var(--color-text);
-  font-size: var(--text-hero);
-  font-weight: var(--font-weight-heavy);
-  letter-spacing: var(--tracking-hero);
-  line-height: var(--line-height-hero);
+  font-family: var(--font-hand);
+  font-size: var(--text-explore-title);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--tracking-explore-title);
+  line-height: 1;
 }
 .ex-when {
   display: flex;
@@ -44,7 +45,7 @@
 .ex-when__day[aria-pressed="true"] {
   color: var(--color-text);
   font-weight: var(--font-weight-semibold);
-  text-decoration-color: currentColor;
+  text-decoration-color: var(--color-picked);
 }
 
 /* "Pick a date": a small month calendar under its button */
@@ -144,27 +145,22 @@
   cursor: default;
 }
 
-/* ---------- Search and Filters in one row, the vibes in the next ---------- */
-.ex-controls {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin-bottom: var(--space-3);
-}
+/* ---------- Search, in the navbar ---------- */
 .ex-search {
+  flex: 0 1 var(--nav-search-width);
+  min-width: 0;
+}
+.ex-search label {
   display: flex;
-  flex: 1;
   align-items: center;
   gap: var(--space-2);
-  min-width: 0;
-  height: var(--field-height);
-  padding: 0 var(--space-4);
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-field);
+  height: var(--nav-control-height);
+  padding: 0 var(--space-4) 0 var(--space-3);
+  border-radius: var(--radius-pill);
   background: var(--color-surface);
+  cursor: text;
 }
-.ex-search:focus-within {
-  border-color: var(--color-text);
+.ex-search:focus-within label {
   box-shadow: var(--shadow-focus);
 }
 .ex-search svg {
@@ -189,11 +185,20 @@
   color: var(--color-text-muted);
   opacity: 1;
 }
-.ex-vibes {
+
+/* ---------- The vibes, with Filters at the end of the row ---------- */
+.ex-controls {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+.ex-vibes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-2);
-  margin-bottom: var(--space-5);
 }
 .ex-vibes__label {
   flex: none;
@@ -208,7 +213,7 @@
   gap: var(--vibe-icon-gap);
   min-height: var(--tap-min);
   padding: 0 var(--space-4);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-surface);
   border-radius: var(--radius-pill);
   background: var(--color-surface);
   color: var(--color-text);
@@ -227,6 +232,7 @@
 }
 /* Choices inside the Filters panel: boxes, so only the vibes are pills */
 .ex-chip--box {
+  border-color: var(--color-border-strong);
   border-radius: var(--radius-button);
 }
 .ex-chip__count {
@@ -238,10 +244,10 @@
   flex: none;
   align-items: center;
   gap: var(--vibe-icon-gap);
-  height: var(--field-height);
+  min-height: var(--tap-min);
   padding: 0 var(--space-4);
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-field);
+  border: 1px solid var(--color-surface);
+  border-radius: var(--radius-pill);
   background: var(--color-surface);
   color: var(--color-text);
   font: inherit;
@@ -262,27 +268,180 @@
   outline-offset: 2px;
 }
 
-/* ---------- Going alone: the evenings where the host introduces you ---------- */
-/* Its own soft bubble. It reaches past the column by its padding, so the cards line up with the grid below. */
-.ex-alone {
-  margin: 0 calc(-1 * var(--bubble-padding)) var(--space-6);
-  padding: var(--space-5) var(--bubble-padding) var(--bubble-padding);
-  border-radius: var(--radius-bubble);
-  background: var(--color-solo-soft);
+/* ---------- No plus-one needed: text on the left, one large photo at a time on the right ---------- */
+.ex-plus {
+  display: grid;
+  grid-template-columns: var(--plus-columns);
+  align-items: center;
+  gap: var(--space-6);
+  margin-bottom: var(--space-7);
 }
-.ex-alone > :is(h2, p) {
+.ex-plus__intro :is(h2, p) {
   margin: 0;
 }
-.ex-alone h2 {
-  font-size: var(--text-alone-title);
+.ex-plus__intro h2 {
+  font-size: var(--text-plus-title);
   font-weight: var(--font-weight-heavy);
-  letter-spacing: var(--tracking-title);
+  letter-spacing: var(--tracking-plus-title);
+  line-height: 1.04;
+}
+.ex-plus__intro p {
+  margin: var(--space-4) 0 var(--space-5);
+  color: var(--color-text-muted);
+  font-size: var(--text-plus-lead);
+  line-height: 1.5;
+}
+.ex-plus__all {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--field-height);
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-pill);
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+  font-size: var(--text-input);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+}
+.ex-plus__all:hover {
+  background: var(--color-brand-hover);
+}
+.ex-plus__show {
+  position: relative;
+  min-width: 0;
+}
+.ex-plus__track {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  border-radius: var(--radius-plus);
+  list-style: none;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.ex-plus__track::-webkit-scrollbar {
+  display: none;
+}
+.ex-plus__track li {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.ex-plus__slide {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: var(--plus-height);
+  padding: var(--plus-inset);
+  overflow: hidden;
+  border-radius: var(--radius-plus);
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+  text-decoration: none;
+}
+/* The photo's edge clips an outer ring, so it is drawn inside */
+.ex .ex-plus__slide:focus-visible {
+  outline: 3px solid var(--color-on-brand);
+  outline-offset: -6px;
+}
+.ex-plus__slide::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: var(--photo-shade-large);
+}
+.ex-plus__slide > span {
+  position: relative;
+  z-index: 1;
+}
+.ex-plus__tags {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+.ex-plus__tags > span {
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-pill);
+  font-weight: var(--font-weight-semibold);
+}
+.ex-plus__tags .ex-plus__soon {
+  background: var(--color-live);
+  color: var(--color-on-live);
+}
+.ex-plus__tags .ex-plus__lang {
+  margin-left: auto;
+}
+.ex-plus__facts {
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--text-plus-lead);
+}
+.ex-plus__facts strong {
+  font-weight: var(--font-weight-heavy);
   line-height: 1.15;
 }
-.ex-alone p.ex-alone__lead {
-  margin: var(--space-1) 0 var(--space-4);
-  color: var(--color-text-muted);
-  font-size: var(--text-input);
+.ex-plus__title,
+.ex-plus__price {
+  font-size: var(--text-plus-event);
+}
+.ex-plus__price {
+  padding-right: var(--plus-browse-space);
+}
+.ex-plus__browse {
+  position: absolute;
+  z-index: 1;
+  right: var(--plus-inset);
+  bottom: var(--plus-inset);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-on-brand);
+  font-size: var(--text-filter);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+.ex-plus__browse p {
+  margin: 0;
+}
+.ex-plus__browse button {
+  display: grid;
+  place-items: center;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+}
+.ex-plus__browse button:hover {
+  background: var(--color-brand-soft);
+}
+.ex .ex-plus__browse button:focus-visible {
+  outline-color: var(--color-on-brand);
+}
+.ex-plus__browse svg {
+  width: var(--icon-md);
+  height: var(--icon-md);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ex-plus__track {
+    scroll-behavior: auto;
+  }
+}
+@media (max-width: 900px) {
+  .ex-plus {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
 }
 
 /* ---------- Results ---------- */
@@ -329,9 +488,6 @@
 }
 .ex-summary .ex-text-button {
   margin-block: calc(-1 * var(--space-3));
-}
-.ex .el-grid {
-  gap: var(--space-5) var(--space-4);
 }
 /* ---------- Filters: side panel, bottom sheet on phones ---------- */
 .ex-panel {
@@ -491,35 +647,74 @@
 }
 
 @media (max-width: 720px) {
-  /* The cards scroll sideways, so the other events stay within reach */
-  .ex-alone {
-    margin: 0 calc(-1 * var(--space-2)) var(--space-5);
-    padding: var(--space-5) var(--space-2) 0;
-    overflow: hidden;
+  .ex-plus {
+    margin-bottom: var(--space-6);
   }
-  .ex-alone > :is(h2, p) {
-    padding-inline: var(--space-2);
+  .ex-plus__intro h2 {
+    font-size: var(--text-plus-title-mobile);
   }
-  .ex .ex-alone .el-grid {
+  .ex-plus__intro p {
+    margin: var(--space-2) 0 var(--space-4);
+    font-size: var(--text-price);
+  }
+  .ex-plus__slide {
+    height: var(--plus-height-mobile);
+    padding: var(--plus-inset-mobile);
+  }
+  .ex-plus__facts {
+    font-size: var(--text-price);
+  }
+  .ex-plus__title,
+  .ex-plus__price {
+    font-size: var(--text-plus-event-mobile);
+  }
+  .ex-plus__browse {
+    right: var(--plus-inset-mobile);
+    bottom: var(--plus-inset-mobile);
+  }
+  /* A round button; focus opens the field over the whole navbar */
+  .ex-search {
+    flex: none;
+  }
+  .ex-search label {
+    width: var(--tap-min);
+    height: var(--tap-min);
+    padding: 0;
+    justify-content: center;
+    gap: 0;
+    cursor: pointer;
+  }
+  .ex-search input {
+    width: 0;
+  }
+  .ex-search--on label {
+    background: var(--color-brand);
+  }
+  .ex-search--on svg {
+    color: var(--color-on-brand);
+  }
+  .ex-search:focus-within {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
     display: flex;
-    gap: var(--space-3);
-    margin-inline: calc(-1 * var(--space-2));
-    padding: var(--space-1) var(--space-4) var(--space-5);
-    overflow-x: auto;
-    scroll-padding-inline: var(--space-4);
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
+    align-items: center;
+    padding: 0 var(--page-gutter-mobile);
+    background: var(--color-page);
   }
-  .ex-alone .el-grid::-webkit-scrollbar {
-    display: none;
+  .ex-search:focus-within label {
+    width: 100%;
+    justify-content: flex-start;
+    gap: var(--space-2);
+    padding: 0 var(--space-4) 0 var(--space-3);
+    background: var(--color-surface);
+    cursor: text;
   }
-  .ex-alone .el-card {
-    flex: 0 0 var(--alone-card-mobile);
-    height: auto;
-    scroll-snap-align: start;
+  .ex-search:focus-within input {
+    width: 100%;
   }
-  .ex-alone .el-card:only-child {
-    flex-basis: 100%;
+  .ex-search:focus-within svg {
+    color: var(--color-text-muted);
   }
   .eventloop-content.explore-content.ex {
     padding-top: var(--space-4);
@@ -541,14 +736,24 @@
     right: 0;
     left: auto;
   }
-  .ex-vibes {
-    margin: 0 calc(-1 * var(--page-gutter-mobile)) var(--space-4);
+  /* One row that scrolls sideways, Filters first so it is always in view */
+  .ex-controls {
+    justify-content: flex-start;
+    gap: var(--space-3);
+    margin: 0 calc(-1 * var(--page-gutter-mobile)) var(--space-5);
     padding: var(--space-1) var(--page-gutter-mobile);
     overflow-x: auto;
     scrollbar-width: none;
   }
-  .ex-vibes::-webkit-scrollbar {
+  .ex-controls::-webkit-scrollbar {
     display: none;
+  }
+  .ex-filters {
+    order: -1;
+  }
+  .ex-vibes {
+    flex: none;
+    flex-wrap: nowrap;
   }
   .ex-panel {
     --panel-from-x: 0px;
@@ -566,7 +771,7 @@
 /* Small phones: the calendar icon gives way, so the four times stay on one line */
 @media (max-width: 380px) {
   .ex-when {
-    column-gap: var(--space-3);
+    column-gap: var(--space-2);
   }
   .ex-when__day {
     font-size: var(--text-filter);

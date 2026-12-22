@@ -101,7 +101,7 @@ export default function FilterPanel({
             </fieldset>
           )}
           <fieldset>
-            <legend>Going alone?</legend>
+            <legend>No plus-one needed</legend>
             <label className="ex-switch">
               <span>
                 Host introduces you to people

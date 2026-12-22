@@ -9,7 +9,7 @@
   gap: var(--nav-gap);
   padding: var(--nav-padding);
   border-bottom: 1px solid var(--color-border);
-  background: var(--color-surface);
+  background: var(--color-page);
   color: var(--color-text);
 }
 .el-nav a {
@@ -47,13 +47,14 @@
 }
 .el-nav__link {
   border-radius: var(--space-1);
-  color: var(--color-text-secondary);
+  color: var(--color-text);
   font-size: var(--text-body);
   font-weight: var(--font-weight-regular);
   white-space: nowrap;
 }
 .el-nav__link:hover {
-  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .el-nav__link--active {
   color: var(--color-text);
@@ -69,14 +70,14 @@
 .el-nav__join {
   flex-shrink: 0;
   padding: var(--button-padding);
-  border-radius: var(--radius-button);
-  background: var(--color-brand);
-  color: var(--color-on-brand);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
   font-size: var(--text-body);
   font-weight: var(--font-weight-medium);
 }
 .el-nav__join:hover {
-  background: var(--color-brand-hover);
+  background: var(--color-brand-soft);
 }
 
 /* Signed-in (demo) state: avatar + click-to-open menu */
