@@ -1,21 +1,18 @@
 "use client";
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { Bookmark, Languages } from "lucide-react";
+import { Bookmark } from "lucide-react";
 import {
-  eventCategory,
   eventDate,
   eventImage,
   eventImageAlt,
-  eventLocation,
   eventPrice,
-  isTonight,
-  liveChipLabel,
+  soonChip,
   type EventRecord,
 } from "./event-data";
 
 /**
- * Event card — matches docs/explore-reference.html (.card).
+ * Event card: photo, title, time and neighbourhood, price, and at most one tag.
  * The whole card is one link; the save heart is a separate button laid over the image
  * (a button can't live inside a link).
  * Organizer screens reuse it: without `onSave` there is no heart, and `href={null}` makes a
@@ -29,6 +26,7 @@ export default function EventCard({
   href,
   actions,
   note,
+  timeOnly = false,
 }: {
   event: EventRecord;
   saved?: boolean;
@@ -37,10 +35,15 @@ export default function EventCard({
   actions?: ReactNode;
   /** Small line under the price (the organizer's sales) */
   note?: ReactNode;
+  /** Leave out the day when the whole list is about one day ("19:30", not "Tonight 19:30") */
+  timeOnly?: boolean;
 }) {
   const price = eventPrice(event);
-  /** Peach chip while it starts within 2 hours or started less than 2 hours ago. */
-  const live = liveChipLabel(event);
+  /** Peach "In 20 min" in the last hour before the start; a plain chip once it has started. */
+  const chip = soonChip(event);
+  const [day, time] = eventDate(event).split(" · ");
+  const when = time ? (timeOnly ? time : `${day} ${time}`) : day;
+  const place = event.online ? "Online" : event.neighbourhood || event.venue || event.location;
   const Wrapper = href === null ? "div" : "a";
   const link = href === null ? {} : { href: href ?? `/events/${event.id}` };
   return (
@@ -57,33 +60,19 @@ export default function EventCard({
               e.currentTarget.style.visibility = "hidden";
             }}
           />
-          <span
-            className={
-              "el-card__chip" +
-              (live
-                ? " el-card__chip--live"
-                : isTonight(event)
-                  ? " el-card__chip--hot"
-                  : "")
-            }
-          >
-            {live || eventDate(event)}
-          </span>
+          {chip && (
+            <span className={"el-card__chip" + (chip.soon ? " el-card__chip--live" : "")}>
+              {chip.label}
+            </span>
+          )}
         </div>
         <div className="el-card__body">
-          <p className="el-card__category">{eventCategory(event)}</p>
           <h3 className="el-card__title">{event.title}</h3>
-          <p className="el-card__meta">{eventLocation(event)}</p>
+          <p className="el-card__meta">{[when, place].filter(Boolean).join(" · ")}</p>
           <div className="el-card__footer">
             {/* "Free" or "€18": the same bold ink price either way */}
             <span className="el-card__price">{price}</span>
-            {event.language && (
-              <span className="el-card__lang">
-                <Languages aria-hidden="true" />
-                <span className="sr-only">Language: </span>
-                {event.language}
-              </span>
-            )}
+            {event.soloFriendly && <span className="el-card__solo">Solo-friendly</span>}
           </div>
           {note && <p className="el-card__note">{note}</p>}
         </div>

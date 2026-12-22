@@ -8,7 +8,7 @@ Web app for discovering small local events (by interest, mood, AI-style search).
 
 ## Structure
 - `app/` routes and global CSS (`explore.css`, `eventloop-polish.css`, `details.css`, ...)
-- `components/eventloop-screen.tsx` Explore screen (search, category grid, event cards)
+- `components/explore-screen.tsx` Explore (time in the title, search, vibes, results), `components/filter-panel.tsx` its Filters panel, `components/explore-filters.ts` the filter logic; `components/eventloop-screen.tsx` is only the Saved page now
 - `components/event-data.ts` event type, demo events, helpers (`eventDate`, `eventPrice`, `eventLocation`, saved events)
 - Other screens: event details, checkout/payment, booking success, auth, onboarding, organizer dashboard / my events / create event
 
@@ -20,10 +20,11 @@ Web app for discovering small local events (by interest, mood, AI-style search).
 - Demo events are in Madrid: made-up venue names, real neighbourhoods (Malasaña, Lavapiés, La Latina, Chueca, Retiro, Chamberí). Prices in euros (€), "Free" for free events. Times in 24h format. Do not show distance in km.
 - Copy tone: lively, cool, assertive and inviting. Short sentences, address the user directly, no corporate phrasing. Examples: "Tonight in Madrid", "What's your vibe?", "Pick of the night", "Quiet night. Tomorrow is packed."
 - Visual direction: warm paper. Page `--color-page` (#f4f1ea), cards and inputs `--color-surface` (#fbf9f4), 1px hairline edges instead of card shadows, ink text. Brand and logo are ink; no purple. No gradients on buttons. Text contrast at least 4.5:1.
-- Font: Urbanist everywhere (--font-sans).
-- Explore header has no background or card of its own: title + "Don't stay in." in muted ink on the page colour.
-- Breskva (--color-live, #f7a66e) samo za: čip na kartici/featured/timeline kartici kad događaj počinje za manje od 2 h ("Starting now", "In 40 min", "In 1 h 15 min") ili je počeo prije manje od 2 h ("Started 12 min ago"), te Now liniju (tačka, linija i oznaka "Now · 21:05") na Timelineu. Uvijek pozadina s tamnim tekstom, nikad tekst u breskva boji.
-- Pretraga i filteri na Exploreu: vrijeme (Tonight/Tomorrow/Weekend/All), područje, kategorija i vibe; List|Timeline samo na Tonight.
+- Font: Urbanist everywhere (--font-sans). Handwriting (Caveat, --font-hand) ONLY for the word "Madrid" on Explore.
+- Explore header: the title is the time switch (Tonight / Tomorrow / Weekend, "Today" before 17:00), then "in Madrid". No card, no illustration.
+- Peach (--color-live) ONLY for "In 20 min": events starting within the hour. Pink (--color-solo) ONLY for the "Solo-friendly" tag. Both are backgrounds with ink text, never text colours.
+- Event card: photo, title, time + neighbourhood, price, Save, at most one tag. Nothing else.
+- Explore filters: time, search and five vibes are on the screen; What, Where, Solo-friendly, Price and Language are in the Filters panel, in that order. No Timeline and no category row.
 - Price is the strongest element on a card (bold, tabular numbers).
 - All styles (colors, radii, fonts) go through tokens defined in one place, never hard-coded per component.
 - Match the existing visual style (colors, radii, spacing in the CSS files). Reuse existing classes and components before adding new ones.

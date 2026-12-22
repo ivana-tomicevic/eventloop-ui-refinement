@@ -1,6 +1,5 @@
-import EventloopScreen from '@/components/eventloop-screen'
+import ExploreScreen from '@/components/explore-screen'
 
 export default function Page() {
-  return <EventloopScreen />
+  return <ExploreScreen />
 }
-

@@ -55,6 +55,8 @@ export function isStartingSoon(event:EventRecord,now=new Date()){if(eventTiming(
 /** Lime chip text for live / soon events: "Starting now", "In 40 min", "In 1 h 15 min" (5-minute steps) or "Started 12 min ago"; "" for every other event. */
 export function liveChipLabel(event:EventRecord,now=new Date()){const started=startedLabel(event,now);if(started)return started;if(!isStartingSoon(event,now))return '';const m=(new Date(event.start as string).getTime()-now.getTime())/60000;if(m<5)return 'Starting now';const r=Math.round(m/5)*5;return r<60?`In ${r} min`:`In ${Math.floor(r/60)} h${r%60?` ${r%60} min`:''}`}
 export function startedLabel(event:EventRecord,now=new Date()){const t=eventTiming(event,now);return t.state==='started'&&t.minutes<STARTED_WINDOW_MIN?`Started ${Math.max(1,t.minutes)} min ago`:''}
+/** The chip on a card photo: "In 20 min" (soon) in the last hour, "Started 12 min ago" after the start, otherwise nothing. */
+export function soonChip(event:EventRecord,now=new Date()):{label:string;soon:boolean}|null{const started=startedLabel(event,now);if(started)return{label:started,soon:false};if(!event.start)return null;const m=(new Date(event.start).getTime()-now.getTime())/60000;return m>=0&&m<=60?{label:liveChipLabel(event,now),soon:true}:null}
 /** Short English category names, shared by the category grid and event cards. */
 export const CATEGORY_LABELS:Record<string,string>={music:'Music',culture:'Arts',sports:'Sports',nature:'Outdoors',workshops:'Workshops',learning:'Learning',social:'Social',food:'Food & Drink'}
 export function eventCategory(event:EventRecord){return (event.category&&CATEGORY_LABELS[event.category])||event.category||'Event'}

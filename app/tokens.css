@@ -102,6 +102,11 @@
   /* Peach: ONLY live / soon states (starts or started < 2h), always a background with ink text. Never peach text. */
   --color-live: #f7a66e;
   --color-on-live: #1a1814;
+  /* Pink: ONLY the "Solo-friendly" tag, with ink text (11:1) */
+  --color-solo: #f4bfd6;
+  /* Days that are not picked in Explore's title: large text, 3:1 is the limit there */
+  --color-text-off: #8a8374;
+  --color-switch-off: #8f8878;
 
   /* Explore header tints (135deg gradient a -> b): neutral for "any vibe", then one pair per vibe.
      Very light: about 10% saturation or less; ink text 15.7:1+ and muted text 4.8:1+ on all. */
@@ -154,6 +159,8 @@
   /* Type */
   /* One family everywhere: Urbanist */
   --font-display: var(--font-sans);
+  /* Handwriting: ONLY the word "Madrid" on Explore */
+  --font-hand: var(--font-caveat), cursive;
   --font-sans:
     var(--font-urbanist), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     Arial, sans-serif;
@@ -171,8 +178,8 @@
   --text-section-sub: 14px;
   --section-sub-gap: 3px; /* title -> sub line */
   --section-head-gap: 14px; /* header -> cards */
-  --text-card-title: 16px;
-  --text-meta: 13px;
+  --text-card-title: 18px;
+  --text-meta: 14px;
   --text-category: 13px;
   --text-chip: 12px;
   --text-pill: 13px;
@@ -288,7 +295,8 @@
   --cat-sports-accent: #2f6bff;
 
   /* Event card (docs/explore-reference.html) */
-  --card-media-ratio: 16 / 10;
+  --card-media-ratio: 1;
+  --card-media-ratio-mobile: 4 / 3; /* so the next event peeks in on a phone */
   --card-padding: 14px 16px 16px;
   --card-inset: 10px; /* date chip and heart, from the image edge */
   --card-save-size: 28px; /* visible circle; the tap area stays --tap-min (44px) */
@@ -335,6 +343,13 @@
   /* Explore header: the title, and the tinted card it sits on once a vibe is picked */
   --text-hero: 44px;
   --text-hero-mobile: 32px;
+  --text-when-mobile: clamp(21px, 6.8vw, 32px); /* Tonight, Tomorrow, Weekend on one line down to 320px */
+  --when-gap: clamp(12px, 4.5vw, 20px);
+  --text-city: 20px;
+  --text-hand: 40px;
+  --filter-panel-width: 440px;
+  --switch-width: 48px;
+  --switch-height: 28px;
   --text-hero-sub: 16px;
   --text-hero-aside: var(--text-hero); /* second title line ("Don't stay in."), "any vibe" only */
   --text-hero-aside-mobile: var(--text-hero-mobile);
