@@ -49,7 +49,9 @@ export default function PlusOne({
   return (
     <section className="ex-plus" aria-labelledby="plus-title">
       <div className="ex-plus__intro">
-        <h2 id="plus-title">No plus-one needed</h2>
+        <h2 id="plus-title">
+          No <span className="whitespace-nowrap">plus-one</span> needed
+        </h2>
         <p>
           You don&apos;t have to bring anyone. These are nights where it&apos;s easy to meet people,
           and the host introduces you to the others. Just come, you&apos;re welcome.

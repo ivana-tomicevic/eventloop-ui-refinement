@@ -378,7 +378,7 @@
   --nav-control-height: 40px; /* search and Sign up in the navbar */
   --nav-search-width: 280px;
   /* "No plus-one needed" */
-  --text-plus-title: 52px;
+  --text-plus-title: clamp(52px, 5vw, 72px);
   --text-plus-title-mobile: 32px;
   --text-plus-lead: 19px;
   --text-plus-event: 34px;
