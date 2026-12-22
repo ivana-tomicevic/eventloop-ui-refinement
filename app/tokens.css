@@ -6,16 +6,16 @@
  * and also generates utilities (bg-brand, text-text-muted, rounded-card, text-page-title, ...).
  *
  * Contrast (WCAG AA, 4.5:1 for text), checked:
- *   text        on page 15.0:1, on surface 16.8:1, on brand-soft 13.6:1, on solo-soft 12.6:1
- *   text-muted  on page 5.8:1, on surface 6.5:1, on brand-soft 5.2:1, not on live, solo or solo-soft
+ *   text        on page 15.5:1, on surface 16.8:1, on brand-soft 14.0:1, on solo-soft 12.6:1
+ *   text-muted  on page 5.7:1, on surface 6.3:1, on brand-soft 5.2:1, not on live, solo or solo-soft
  *   on-brand    on brand (ink) 16.8:1, on brand-hover 11.3:1
  *   plum text   on live 7.6:1, on solo 5.8:1, on solo-soft 10.8:1; on-plum on plum 8.0:1
  *   free        on free-soft 5.6:1
- *   error       on surface 5.6:1, on page 5.0:1
+ *   error       on surface 5.6:1, on page 5.2:1
  */
 @theme static {
   /* Surfaces */
-  --color-page: #f4f2ee; /* Pantone Cloud Dancer (#f0eee9), a step lighter: every screen */
+  --color-page: #f6f5f4; /* the near-neutral off-white Notion uses: every screen */
   --color-surface: #ffffff; /* cards, header, inputs */
   /* Every screen, the Explore hero included: one flat colour, no gradient. */
   --page-background: var(--color-page);
@@ -55,15 +55,15 @@
 
   /* Text */
   --color-text: #1d1d1f;
-  --color-text-muted: #605e5a; /* warm grey */
+  --color-text-muted: #62605e; /* warm grey */
   /* Explore section headers: the title, and the sub line + "Show all" */
   --color-title: #1d1d1f;
   --color-subtitle: #66666b;
   --color-text-secondary: #66666b; /* nav links, unselected segments, category icons */
 
   /* Borders: neutral hairlines */
-  --color-border: #e3e0db; /* hairlines: dividers, card and section lines */
-  --color-border-strong: #d2cec8; /* inputs, secondary buttons */
+  --color-border: #e5e3e1; /* hairlines: dividers, card and section lines */
+  --color-border-strong: #d4d1ce; /* inputs, secondary buttons */
 
   /* Brand = ink: primary buttons, selected filters, active items */
   --color-brand: #1d1d1f;
@@ -71,7 +71,7 @@
   /* Plum: letters on rose and mustard, and the "Reminder" pill */
   --color-plum: #4b1922;
   --color-on-plum: #dcbab5; /* dusty rose letters on plum */
-  --color-brand-soft: #eae7e2; /* selected chips/hover; pair with an ink border when selected */
+  --color-brand-soft: #eceae8; /* selected chips/hover; pair with an ink border when selected */
   --color-hover-warm: #ebebee; /* hover fill for ghost buttons */
   --color-on-brand: #ffffff;
   --color-on-photo: #ffffff; /* text over a darkened photo */
@@ -90,7 +90,7 @@
   --color-error-border: #e5484d; /* input border in the error state (non-text) */
 
   /* Input fields: filled at rest, white with a muted border on focus */
-  --color-field: #f4f2ee;
+  --color-field: #f6f5f4;
   --color-field-hover: #ebebee;
 
   /* Modal backdrop */
