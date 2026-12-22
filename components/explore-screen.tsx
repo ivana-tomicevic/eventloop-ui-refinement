@@ -4,6 +4,7 @@ import { Search, SlidersHorizontal } from "lucide-react";
 import SiteNav from "./site-nav";
 import EventCard from "./event-card";
 import PlusOne from "./plus-one";
+import { ReminderStrip } from "./reminders";
 import DatePicker from "./date-picker";
 import FilterPanel from "./filter-panel";
 import { CATEGORIES } from "./vibes";
@@ -210,6 +211,7 @@ export default function ExploreScreen() {
         <SiteNav showSearch={false} search={search} />
       </div>
       <div className="eventloop-content explore-content ex">
+        <ReminderStrip />
         <div className="ex-top">
           <h1 className="ex-title">
             {title} in Madrid

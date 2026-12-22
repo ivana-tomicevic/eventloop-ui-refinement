@@ -5,6 +5,7 @@ import { Search, LogOut } from "lucide-react";
 import AccountMenu, { type MenuItem } from "./account-menu";
 import { authUrl, signOut, startHosting, userName } from "./auth";
 import { readHostProfile } from "./host";
+import { ReminderBell } from "./reminders";
 
 const links = [
   { href: "/", label: "Explore" },
@@ -133,6 +134,7 @@ export default function SiteNav({
       )}
       <span className="el-nav__spacer" />
       {searchSlot}
+      <ReminderBell />
       {user ? (
         <>
           {!hasHostProfile && (
