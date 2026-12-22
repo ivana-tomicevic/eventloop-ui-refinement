@@ -82,10 +82,8 @@
   /* Logo: the wordmark and the "e" mark, in ink */
   --color-logo: var(--color-text);
 
-  /* Wine: ONLY picked or saved, i.e. the line under the picked day and a saved bookmark (10.8:1 on surface, 10:1 on page) */
+  /* Wine: ONLY picked or saved, i.e. the line under the picked day and the dot on Saved (10.8:1 on surface, 10:1 on page) */
   --color-picked: #6e2232;
-  /* Saved bookmark: filled in wine. Unsaved: outline. Same white circle for both. */
-  --color-saved-bg: var(--color-surface);
 
   /* Form errors (text, 5.1:1 on surface) */
   --color-error: #c4282d;
@@ -216,7 +214,9 @@
      loudest control. Reaches 3px (offset + blur), inside the scrolling row's 4px (--space-1) padding. */
   --shadow-chip: 0 0 0 1px var(--color-border);
   /* The bookmark circle on a card photo: a soft ring so it separates from light photos too */
-  --shadow-save: 0 0 0 1px rgb(30 28 40 / 0.08), 0 1px 3px rgb(30 28 40 / 0.18);
+  /* The bookmark on a photo has no circle: a soft dark edge carries the white line */
+  --save-shade: drop-shadow(0 0 1px rgb(0 0 0 / 0.55)) drop-shadow(0 1px 5px rgb(0 0 0 / 0.5));
+  --save-hover: rgb(255 255 255 / 0.35);
 
   /* shadcn/ui names, mapped onto the tokens above */
   --color-background: var(--color-page);
@@ -320,8 +320,8 @@
   --card-media-ratio: 1; /* square thumbnails: tickets, booking */
   --card-padding: 14px 16px 16px;
   --card-inset: 10px; /* date chip and heart, from the image edge */
-  --card-save-size: 32px; /* visible circle; the tap area stays --tap-min (44px) */
-  --card-save-icon: 15px;
+  --card-save-size: 32px; /* the tap area stays --tap-min (44px) */
+  --card-save-icon: 24px;
   --card-line-gap: 3px; /* category -> title -> location */
   --card-meta-gap: 14px; /* location -> price row */
   --chip-padding: 4px 10px;
@@ -338,9 +338,10 @@
 
   /* Event details */
   --details-max-width: 760px;
-  --event-photo-ratio: 3 / 2;
+  --event-photo-ratio: 2 / 1;
   --event-photo-ratio-mobile: 4 / 3;
-  --event-card-width: 480px;
+  --event-width: 840px;
+  --event-fact-min: 130px;
   --ticket-notch: 11px;
   --ticket-hole: 7px;
   --ticket-edge: drop-shadow(0 0 0.6px rgb(30 28 40 / 0.35)) drop-shadow(0 6px 14px rgb(30 28 40 / 0.07));

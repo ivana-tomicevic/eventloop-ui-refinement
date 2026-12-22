@@ -99,13 +99,13 @@
   height: var(--card-save-size);
   padding: 0;
   border: 0;
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-save);
-  color: var(--color-text);
+  border-radius: var(--radius-button);
+  background: none;
+  color: var(--color-on-photo);
+  filter: var(--save-shade); /* keeps the white line visible on light photos */
   cursor: pointer;
 }
-/* 44x44 touch target around the smaller visible circle */
+/* 44x44 touch target around the icon */
 .el-card__save::after {
   content: "";
   position: absolute;
@@ -115,17 +115,21 @@
   height: var(--tap-min);
   transform: translate(-50%, -50%);
 }
-.el-card__save svg {
+.el-card__save svg,
+.ev .el-card__save svg {
   width: var(--card-save-icon);
   height: var(--card-save-icon);
 }
-/* Saved: the same bookmark filled with wine (fill="currentColor") on the same white circle. */
-.el-card__save--active {
-  background: var(--color-saved-bg);
-  color: var(--color-picked);
+/* Just the bookmark, no circle: outline = not saved, filled = saved. */
+.el-card__save:hover svg {
+  fill: var(--save-hover);
+}
+.el-card__save--active svg,
+.el-card__save--active:hover svg {
+  fill: currentColor;
 }
 .el-card__save:focus-visible {
-  outline: 2px solid var(--color-focus);
+  outline: 2px solid var(--color-on-photo);
   outline-offset: 2px;
 }
 

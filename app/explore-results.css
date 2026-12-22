@@ -413,6 +413,8 @@
   margin-top: var(--space-1);
 }
 .el-card__save.el-tl-card__save {
+  color: var(--color-text); /* on white, not on a photo */
+  filter: none;
   position: relative;
   z-index: 1;
   top: auto;

@@ -42,8 +42,8 @@ function backToExplore(e: React.MouseEvent) {
 }
 
 /**
- * Event page: the photo and the facts, joined like a ticket, then what makes it easy to show up alone:
- * the host meets you, what to expect, who hosts. Price, Save and "Grab a spot" stay in view in a bar
+ * Event page: the photo and the facts, joined like a ticket, and below it what makes it easy to show up alone:
+ * the host meets you, what to expect, who hosts. Price and "Grab a spot" stay in view in a bar
  * that floats at the bottom. A line without data is left out. Styles: app/event-page.css.
  */
 export default function EventDetails({ id }: { id: string }) {
@@ -119,16 +119,91 @@ export default function EventDetails({ id }: { id: string }) {
           <ArrowLeft aria-hidden="true" />
           Explore
         </a>
-        <div className="ev__main">
-          <header>
-            <h1>{event.title}</h1>
-            {host && (
-              <p className="ev__by">
-                Hosted by <strong>{host.name}</strong>
-                {event.soloFriendly && <span className="el-card__solo">Host introduces you</span>}
-              </p>
+        {/* One ticket: the photo, a tear line, then the title and the facts. */}
+        <section className="ev__ticket" aria-labelledby="event-title">
+          <div className="ev__photo">
+            <Image
+              src={eventImage(event)}
+              alt={eventImageAlt(event)}
+              fill
+              sizes="(max-width: 900px) 100vw, 500px"
+              className="object-cover"
+              // A missing photo leaves the placeholder behind it visible.
+              onError={(e) => {
+                e.currentTarget.style.visibility = "hidden";
+              }}
+              preload
+            />
+            {chip && (
+              <span className={"el-card__chip" + (chip.soon ? " el-card__chip--live" : "")}>
+                {chip.label}
+              </span>
             )}
-          </header>
+            <button
+              type="button"
+              className={"el-card__save" + (saved ? " el-card__save--active" : "")}
+              aria-label={saved ? `Remove ${event.title} from saved` : `Save ${event.title}`}
+              aria-pressed={saved}
+              onClick={() => setSaved(toggleSave(event.id).includes(String(event.id)))}
+            >
+              <Bookmark fill={saved ? "currentColor" : "none"} aria-hidden="true" />
+            </button>
+          </div>
+          <div className="ev__stub">
+            <header>
+              <h1 id="event-title">{event.title}</h1>
+              {host && (
+                <p className="ev__by">
+                  Hosted by <strong>{host.name}</strong>
+                  {event.soloFriendly && <span className="el-card__solo">Host introduces you</span>}
+                </p>
+              )}
+            </header>
+            <dl className="ev__facts">
+              <div>
+                <dt>When</dt>
+                <dd>
+                  {eventDate(event)}
+                  {event.durationMinutes && <small>{formatDuration(event.durationMinutes)}</small>}
+                </dd>
+              </div>
+              <div>
+                <dt>Where</dt>
+                <dd>
+                  {eventLocation(event)}
+                  {mapUrl && (
+                    <a href={mapUrl} target="_blank" rel="noopener noreferrer">
+                      Open map <ExternalLink aria-hidden="true" />
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  )}
+                </dd>
+              </div>
+              {Boolean(event.sold) && (
+                <div>
+                  <dt>Who</dt>
+                  <dd>
+                    <Going event={event} />
+                  </dd>
+                </div>
+              )}
+              {event.language && (
+                <div>
+                  <dt>Language</dt>
+                  <dd>{event.language}</dd>
+                </div>
+              )}
+              {entry && (
+                <div>
+                  <dt>Entry</dt>
+                  <dd>{entry}</dd>
+                </div>
+              )}
+            </dl>
+          </div>
+        </section>
+
+        <div className="ev__main">
           {about && <p className="ev__about">{about}</p>}
 
           {timing.state === "upcoming" && <ComingAlone event={event} />}
@@ -156,70 +231,6 @@ export default function EventDetails({ id }: { id: string }) {
           )}
         </div>
 
-        {/* One ticket: the photo, a tear line, then the facts. */}
-        <section className="ev__ticket" aria-label="When and where">
-          <div className="ev__photo">
-            <Image
-              src={eventImage(event)}
-              alt={eventImageAlt(event)}
-              fill
-              sizes="(max-width: 900px) 100vw, 500px"
-              className="object-cover"
-              // A missing photo leaves the placeholder behind it visible.
-              onError={(e) => {
-                e.currentTarget.style.visibility = "hidden";
-              }}
-              preload
-            />
-            {chip && (
-              <span className={"el-card__chip" + (chip.soon ? " el-card__chip--live" : "")}>
-                {chip.label}
-              </span>
-            )}
-          </div>
-          <dl className="ev__facts">
-            <div>
-              <dt>When</dt>
-              <dd>
-                {eventDate(event)}
-                {event.durationMinutes && <small>{formatDuration(event.durationMinutes)}</small>}
-              </dd>
-            </div>
-            <div>
-              <dt>Where</dt>
-              <dd>
-                {eventLocation(event)}
-                {mapUrl && (
-                  <a href={mapUrl} target="_blank" rel="noopener noreferrer">
-                    Open map <ExternalLink aria-hidden="true" />
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                )}
-              </dd>
-            </div>
-            {Boolean(event.sold) && (
-              <div>
-                <dt>Who</dt>
-                <dd>
-                  <Going event={event} />
-                </dd>
-              </div>
-            )}
-            {event.language && (
-              <div>
-                <dt>Language</dt>
-                <dd>{event.language}</dd>
-              </div>
-            )}
-            {entry && (
-              <div>
-                <dt>Entry</dt>
-                <dd>{entry}</dd>
-              </div>
-            )}
-          </dl>
-        </section>
-
         {/* Floats at the bottom of the screen, so booking is always one tap away. */}
         <div className="ev__book" role="group" aria-label="Booking">
           <p className="ev__name" aria-hidden="true">
@@ -234,15 +245,6 @@ export default function EventDetails({ id }: { id: string }) {
               </small>
             )}
           </p>
-          <button
-            type="button"
-            className="ev__save"
-            aria-label={saved ? `Remove ${event.title} from saved` : `Save ${event.title}`}
-            aria-pressed={saved}
-            onClick={() => setSaved(toggleSave(event.id).includes(String(event.id)))}
-          >
-            <Bookmark fill={saved ? "currentColor" : "none"} aria-hidden="true" />
-          </button>
           {closed ? (
             <button type="button" className="ev__cta" disabled>
               {closed}
