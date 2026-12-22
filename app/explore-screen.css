@@ -33,9 +33,9 @@
   background: none;
   color: var(--color-text-muted);
   font: inherit;
-  font-size: var(--text-input);
+  font-size: var(--text-price);
   text-align: left;
-  text-decoration: 2px underline transparent;
+  text-decoration: 3px underline transparent;
   text-underline-offset: 8px;
   cursor: pointer;
 }
@@ -202,9 +202,10 @@
 }
 .ex-vibes__label {
   flex: none;
-  margin-right: var(--space-1);
-  color: var(--color-text-muted);
+  margin-right: var(--space-3);
+  color: var(--color-text);
   font-size: var(--text-filter);
+  font-weight: var(--font-weight-bold);
 }
 .ex-chip {
   display: inline-flex;
@@ -226,9 +227,9 @@
   border-color: var(--color-text);
 }
 .ex-chip[aria-pressed="true"] {
-  border-color: var(--color-brand);
-  background: var(--color-brand);
-  color: var(--color-on-brand);
+  border-color: var(--color-picked);
+  background: var(--color-picked);
+  color: var(--color-on-picked);
 }
 /* Choices inside the Filters panel: boxes, so only the vibes are pills */
 .ex-chip--box {
@@ -395,7 +396,7 @@
 .ex-plus__facts .el-going {
   --going-ring: rgb(0 0 0 / 0.5);
   color: inherit;
-  font-size: var(--text-input);
+  font-size: var(--text-filter);
 }
 .ex-plus__title,
 .ex-plus__price {
@@ -607,7 +608,7 @@
   transition: transform var(--vibe-transition);
 }
 .ex-switch input:checked {
-  background: var(--color-brand);
+  background: var(--color-picked);
 }
 .ex-switch input:checked::before {
   transform: translateX(calc(var(--switch-width) - var(--switch-height)));
@@ -731,6 +732,9 @@
   }
   .ex-title {
     font-size: var(--text-explore-title-mobile);
+  }
+  .ex-when__day {
+    font-size: var(--text-filter); /* all four days on one line at 390px */
   }
   .ex-when {
     position: relative;

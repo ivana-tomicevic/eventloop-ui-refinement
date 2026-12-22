@@ -65,12 +65,11 @@
   --color-border: #e3e3e6; /* hairlines: dividers, card and section lines */
   --color-border-strong: #d2d2d7; /* inputs, secondary buttons */
 
-  /* Brand = ink: primary buttons, selected filters, active items */
+  /* Brand = ink: primary buttons, active items outside Explore */
   --color-brand: #1d1d1f;
   --color-brand-hover: #3a3a3d;
-  /* Plum: letters on rose and mustard, and the "Reminder" pill */
+  /* Plum: letters on rose and mustard */
   --color-plum: #4b1922;
-  --color-on-plum: #dcbab5; /* dusty rose letters on plum */
   --color-brand-soft: #ebebee; /* selected chips/hover; pair with an ink border when selected */
   --color-hover-warm: #ebebee; /* hover fill for ghost buttons */
   --color-on-brand: #ffffff;
@@ -82,8 +81,10 @@
   /* Logo: the wordmark and the "e" mark, in ink */
   --color-logo: var(--color-text);
 
-  /* Plum again: ONLY the line under the picked day and the dot on Saved */
-  --color-picked: var(--color-plum);
+  /* Bordeaux, the signature: whatever is picked (day, vibe, filters, switches), the dot on Saved,
+     the "Reminder" pill and the focus ring. Never a normal button */
+  --color-picked: #7a2038;
+  --color-on-picked: #ffffff; /* 10:1 */
 
   /* Form errors (text, 5.1:1 on surface) */
   --color-error: #c4282d;
@@ -96,8 +97,8 @@
   /* Modal backdrop */
   --color-scrim: rgb(29 29 31 / 0.4);
 
-  /* Focus ring: ink, drawn with a 2px gap */
-  --color-focus: #1d1d1f;
+  /* Focus ring: bordeaux, drawn with a 2px gap */
+  --color-focus: var(--color-picked);
 
   /* "Hot": the "Tonight · 19:00" date chip on cards (and one confetti piece). Quiet paper chip with ink text;
      mustard is kept for events that start soon. */
@@ -171,10 +172,11 @@
   --font-sans:
     var(--font-urbanist), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     Arial, sans-serif;
-  --text-page-title: 26px;
+  /* Explore uses 13 (small), 15 (text), 17 (names, prices), 24 and 40 (headings); 16 only in fields */
+  --text-page-title: 24px;
   --text-page-title-mobile: 24px;
   --text-logo: 16px;
-  --text-body: 14px; /* nav links, segments, buttons, empty-state copy */
+  --text-body: 15px; /* nav links, segments, buttons, empty-state copy */
   --text-input: 16px; /* never below 16px: mobile Safari zooms into smaller fields */
   --text-empty-title: 18px;
   --text-section-label: 15px; /* small section headings ("Preview" in Create an event) */
@@ -182,13 +184,13 @@
   /* One header for every Explore section (title + right slot, then the sub line) */
   --text-section-head: 19px;
   --line-height-section-head: 1.25;
-  --text-section-sub: 14px;
+  --text-section-sub: 15px;
   --section-sub-gap: 3px; /* title -> sub line */
   --section-head-gap: 14px; /* header -> cards */
-  --text-card-title: 18px;
-  --text-meta: 14px;
+  --text-card-title: 17px;
+  --text-meta: 15px;
   --text-category: 13px;
-  --text-chip: 12px;
+  --text-chip: 13px;
   --text-pill: 13px;
   --text-price: 17px;
   --text-feat-title: 20px; /* featured card */
@@ -198,7 +200,7 @@
   --font-weight-medium: 600;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
-  --font-weight-heavy: 800; /* page titles and section headings */
+  --font-weight-heavy: 700; /* page titles and section headings: same as bold, three weights in all */
 
   /* Shadows */
   /* Every card at rest: white on paper with a very soft shadow. */
@@ -386,9 +388,9 @@
   --nav-search-width: 280px;
   /* "No plus-one needed" */
   --text-plus-title: 40px;
-  --text-plus-title-mobile: 28px;
+  --text-plus-title-mobile: 24px;
   --text-plus-lead: 17px;
-  --text-plus-event: 28px;
+  --text-plus-event: 24px;
   --text-plus-event-mobile: 24px;
   --tracking-plus-title: -0.03em;
   --plus-columns: minmax(0, 1fr) minmax(0, 1.82fr);

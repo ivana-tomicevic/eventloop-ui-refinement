@@ -108,7 +108,7 @@ const PHOTO_ALT:Record<string,string>={
  '/photos/events/christmas-market.jpg':'Christmas market stalls with fairy lights next to a lit-up tree',
  '/photos/events/comedy.jpg':'A red neon sign reading LAUGH on a brick wall',
  '/photos/events/gallery-opening.jpg':'Visitors looking at paintings in a bright gallery',
- '/photos/events/indie.jpg':'A three-piece band playing guitars on a dark stage, in black and white',
+ '/photos/events/indie.jpg':'A guitarist and a drummer on a dark stage in blue and red light',
  '/photos/events/jazz.jpg':'People at a dimly lit bar under a wall of colourful paintings',
  '/photos/events/language-swap.jpg':'Two women chatting across a café table outdoors',
  '/photos/events/literary-circle.jpg':'People sitting close together in a room full of pictures, listening to a speaker',
