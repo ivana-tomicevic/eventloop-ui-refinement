@@ -39,7 +39,7 @@ export default function EventCard({
   note?: ReactNode;
 }) {
   const price = eventPrice(event);
-  /** Lime chip while it starts within 2 hours or started less than 2 hours ago. */
+  /** Peach chip while it starts within 2 hours or started less than 2 hours ago. */
   const live = liveChipLabel(event);
   const Wrapper = href === null ? "div" : "a";
   const link = href === null ? {} : { href: href ?? `/events/${event.id}` };

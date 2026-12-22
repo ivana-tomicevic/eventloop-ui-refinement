@@ -17,7 +17,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--page-background); color: var(--color-text); font-family: var(--font-sans); }
+body { margin: 0; background: var(--page-background); color: var(--color-text); font-family: var(--font-sans); font-weight: var(--font-weight-regular); }
 button, a { font: inherit; }
 button { cursor: pointer; }
 

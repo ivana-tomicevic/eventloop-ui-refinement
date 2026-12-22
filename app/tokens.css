@@ -6,21 +6,18 @@
  * and also generates utilities (bg-brand, text-text-muted, rounded-card, text-page-title, ...).
  *
  * Contrast (WCAG AA, 4.5:1 for text), checked:
- *   text        #15141A on page 17.5:1
- *   text-muted  #6B6760 on page 5.4:1, on surface 5.6:1, on brand-soft 4.9:1
- *   on-brand    #FFFFFF on brand (ink) 18.3:1, on brand-hover 14.3:1
- *   brand       #15141A as text on brand-soft 15.8:1 (text-muted on brand-soft 4.9:1)
- *   on-accent   #FFFFFF on accent (logo) 5.3:1
- *   saved       ink bookmark on --color-saved-bg (peach) 14.8:1; outline bookmark on white 18.3:1
- *   free        #0B6B43 on free-soft 5.6:1
- *   hot         #FFE1D2 (peach) is a BACKGROUND only, with on-hot ink text (14.8:1).
+ *   text        on page 15.7:1, on surface 16.8:1, on brand-soft 14.2:1
+ *   text-muted  on page 5.1:1, on surface 5.5:1, on brand-soft 4.6:1
+ *   on-brand    on brand (ink) 17.7:1, on brand-hover 12.8:1
+ *   on-live     ink on peach 9.0:1 (peach is a BACKGROUND only, never text)
+ *   free        on free-soft 5.6:1
+ *   error       on surface 5.4:1
  */
 @theme static {
   /* Surfaces */
-  --color-page: #fff8f5; /* warm peach-white page background */
-  --color-surface: #ffffff; /* cards, header, inputs */
-  /* Every screen, the Explore hero included: one flat warm colour, no gradient.
-     Contrast on it: text 17.4:1, logo 5.9:1, hero-any-muted 5.7:1, text-secondary 6.2:1, text-muted 5.4:1. */
+  --color-page: #f4f1ea; /* warm paper, every screen */
+  --color-surface: #fbf9f4; /* cards, header, inputs: lighter paper */
+  /* Every screen, the Explore hero included: one flat warm colour, no gradient. */
   --page-background: var(--color-page);
 
   /* Explore hero band: no background of its own; navbar, title and illustration sit on the page colour */
@@ -57,70 +54,68 @@
   --search-seg-min-width: 128px; /* When / Area / Vibe segments, so the bar doesn't jump as values change */
 
   /* Text */
-  --color-text: #15141a;
-  --color-text-muted: #6b6760; /* warm grey */
-  /* Explore section headers: a softer title, and the sub line + "Show all" (11.5:1 and 5.5:1 on page) */
-  --color-title: #3a343a;
-  --color-subtitle: #6d6366;
-  --color-text-secondary: #645a5c; /* warm: nav links, unselected segments, category icons (6.7:1 on surface, 6.3:1 on page, 5.7:1 on brand-soft) */
+  --color-text: #1a1814;
+  --color-text-muted: #6a655c; /* warm grey */
+  /* Explore section headers: the title, and the sub line + "Show all" */
+  --color-title: #1a1814;
+  --color-subtitle: #6a655c;
+  --color-text-secondary: #6a655c; /* nav links, unselected segments, category icons */
 
-  /* Borders: warm neutrals that sit with the blush page (were cold greys #ece9e4 / #d9d4cc) */
-  --color-border: #eadfd8; /* dividers, card and section lines */
-  --color-border-strong: #dccbc2; /* inputs, secondary buttons */
+  /* Borders: warm hairlines on paper */
+  --color-border: #d9d3c6; /* hairlines: dividers, card and section lines */
+  --color-border-strong: #c4bcab; /* inputs, secondary buttons */
 
   /* Brand = ink: primary buttons, selected segments/filters, active items */
-  --color-brand: #15141a;
-  --color-brand-hover: #2a2933;
-  --color-brand-soft: #f3ece8; /* warm; selected chips/hover; pair with an ink border when selected */
-  --color-hover-warm: #f3f1ec; /* hover fill for ghost buttons */
+  --color-brand: #1a1814;
+  --color-brand-hover: #35322b;
+  --color-brand-soft: #ebe6db; /* selected chips/hover; pair with an ink border when selected */
+  --color-hover-warm: #ebe6db; /* hover fill for ghost buttons */
   --color-on-brand: #ffffff;
 
-  /* Purple accent — ONLY for the logo (wordmark; the "e" mark on narrow phones). Do not use anywhere else. */
-  --color-accent: #6c47ff;
+  /* No accent colour of its own: older uses resolve to ink */
+  --color-accent: var(--color-brand);
   --color-on-accent: #ffffff;
-  /* Logo: the wordmark and the "e" mark. A deeper purple than the accent so it reads on the hero
-     (5.3:1 on the darkest sunset stop, 6.2:1 on white; white "e" on it 6.2:1). */
-  --color-logo: #5f3bf0;
+  /* Logo: the wordmark and the "e" mark, in ink */
+  --color-logo: var(--color-text);
 
-  /* Saved bookmark: filled ink icon on a soft peach circle (ink on it 14.8:1). Unsaved: outline on white. */
-  --color-saved-bg: var(--color-illus-sun);
+  /* Saved bookmark: filled ink icon. Unsaved: outline. Same quiet circle for both. */
+  --color-saved-bg: var(--color-surface);
 
   /* Form errors (text, 5.1:1 on surface) */
   --color-error: #c4282d;
   --color-error-border: #e5484d; /* input border in the error state (non-text) */
 
   /* Input fields: filled at rest, white with a muted border on focus */
-  --color-field: #f6f4f0;
-  --color-field-hover: #f1eee9;
+  --color-field: #f4f1ea;
+  --color-field-hover: #ebe6db;
 
   /* Modal backdrop */
-  --color-scrim: rgb(21 20 26 / 0.4);
+  --color-scrim: rgb(26 24 20 / 0.4);
 
   /* Focus ring: ink, drawn with a 2px gap */
-  --color-focus: #15141a;
+  --color-focus: #1a1814;
 
-  /* "Hot": the "Tonight · 19:00" date chip on cards (and the matching confetti piece).
-     A warm peach from the Madrid illustration, not yellow. Background only, always with on-hot (ink) text, 14.8:1. */
-  --color-chip-time: var(--color-illus-sun);
+  /* "Hot": the "Tonight · 19:00" date chip on cards (and one confetti piece). Quiet paper chip with ink text;
+     peach is kept for events that start soon. */
+  --color-chip-time: var(--color-surface);
   --color-hot: var(--color-chip-time);
-  /* Lime: ONLY live / soon states — card chips (starts or started < 2h).
-     Always with on-live (ink) text, 14.9:1. Never lime text. */
-  --color-live: #d6f55b;
-  --color-on-live: #15141a;
+  /* Peach: ONLY live / soon states (starts or started < 2h), always a background with ink text. Never peach text. */
+  --color-live: #f7a66e;
+  --color-on-live: #1a1814;
 
   /* Explore header tints (135deg gradient a -> b): neutral for "any vibe", then one pair per vibe.
      Very light: about 10% saturation or less; ink text 15.7:1+ and muted text 4.8:1+ on all. */
-  /* "Any vibe": a faint sunset across the card, cream -> apricot -> a hint of peach (ink 14.1:1+) */
-  --color-header-any-from: #fbf1e2;
-  --color-header-any-mid: #f8e8d6;
-  --color-header-any-to: #f6ddd2;
+  /* "Any vibe": the page colour, no tint */
+  --color-header-any-from: var(--color-page);
+  --color-header-any-mid: var(--color-page);
+  --color-header-any-to: var(--color-page);
   --tint-any-bg: linear-gradient(
     100deg,
     var(--color-header-any-from) 0%,
     var(--color-header-any-mid) 50%,
     var(--color-header-any-to) 100%
   );
-  --hero-any-muted: #68635c; /* "Don't stay in.": 4.6:1 on the darkest end, 5.3:1 on the lightest */
+  --hero-any-muted: var(--color-text-muted); /* "Don't stay in." */
   --tint-date-night-a: #fff6ee;
   --tint-date-night-b: #fcedef;
   --tint-friends-night-a: #fff8e6;
@@ -141,7 +136,7 @@
   --tint-golden-hour-b: #fff1de;
   --tint-try-new-a: #edf7fa;
   --tint-try-new-b: #ecf3fc;
-  --color-on-hot: var(--color-text); /* ink on the peach time chip, 14.8:1 */
+  --color-on-hot: var(--color-text);
 
   /* Success green: organizer "Published" status and notice icon, ticket "Confirmed" (5.6:1 on free-soft).
      Not used for prices: "Free" is shown as bold ink text like every other price. */
@@ -157,10 +152,10 @@
   --radius-chip: 14px; /* When pills (Today, Tomorrow...) */
 
   /* Type */
-  /* Display face: ONLY Explore's header title (and the vibe pill inside it). Everything else is Inter. */
-  --font-display: var(--font-bricolage), var(--font-sans);
+  /* One family everywhere: Urbanist */
+  --font-display: var(--font-sans);
   --font-sans:
-    var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    var(--font-urbanist), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     Arial, sans-serif;
   --text-page-title: 26px;
   --text-page-title-mobile: 24px;
@@ -173,38 +168,37 @@
   /* One header for every Explore section (title + right slot, then the sub line) */
   --text-section-head: 19px;
   --line-height-section-head: 1.25;
-  --text-section-sub: 13px;
+  --text-section-sub: 14px;
   --section-sub-gap: 3px; /* title -> sub line */
   --section-head-gap: 14px; /* header -> cards */
-  --text-card-title: 15px;
-  --text-meta: 12px;
-  --text-category: 12px;
-  --text-chip: 11px;
-  --text-pill: 12px;
+  --text-card-title: 16px;
+  --text-meta: 13px;
+  --text-category: 13px;
+  --text-chip: 12px;
+  --text-pill: 13px;
   --text-price: 18px;
   --text-feat-title: 20px; /* featured card */
   --text-feat-meta: 13px;
   --text-feat-price: 22px;
-  --font-weight-regular: 400;
-  --font-weight-medium: 500;
+  --font-weight-regular: 500; /* Urbanist is light: 500 reads like 400 in most fonts */
+  --font-weight-medium: 600;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
 
   /* Shadows */
-  /* Every card at rest: white on the page is only ~1.06:1, so the shadow is the edge (no outlines).
-     A tight layer draws the edge, a soft one gives depth; warm brown so it sits with the blush page. */
-  --shadow-card: 0 1px 2px rgb(90 50 40 / 0.08), 0 6px 20px rgb(90 50 40 / 0.1);
-  --shadow-raised: 0 4px 18px rgb(90 50 40 / 0.04);
-  --shadow-popover: 0 12px 30px rgb(90 50 40 / 0.11);
+  /* Every card at rest: a 1px hairline ring, no lift. Soft shadows only on things that float. */
+  --shadow-card: 0 0 0 1px var(--color-border);
+  --shadow-raised: 0 4px 18px rgb(60 50 35 / 0.04);
+  --shadow-popover: 0 12px 30px rgb(60 50 35 / 0.11);
   /* For inputs that show focus on their wrapper: 2px gap, then a 2px ink ring */
   --shadow-focus: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--color-focus);
-  --shadow-sheet: 0 8px 32px rgb(90 50 40 / 0.06); /* onboarding card */
-  --shadow-search: 0 6px 22px rgb(90 50 40 / 0.1); /* Explore search card */
+  --shadow-sheet: 0 8px 32px rgb(60 50 35 / 0.06); /* onboarding card */
+  --shadow-search: 0 0 0 1px var(--color-border); /* Explore search card */
   /* White category pills: one faint edge, quieter than --shadow-search so the search bar stays the
      loudest control. Reaches 3px (offset + blur), inside the scrolling row's 4px (--space-1) padding. */
-  --shadow-chip: 0 1px 2px rgb(90 50 40 / 0.06);
+  --shadow-chip: 0 0 0 1px var(--color-border);
   /* The bookmark circle on a card photo: a soft ring so it separates from light photos too */
-  --shadow-save: 0 0 0 1px rgb(90 50 40 / 0.08), 0 1px 3px rgb(90 50 40 / 0.18);
+  --shadow-save: 0 0 0 1px rgb(60 50 35 / 0.08), 0 1px 3px rgb(60 50 35 / 0.18);
 
   /* shadcn/ui names, mapped onto the tokens above */
   --color-background: var(--color-page);
@@ -287,7 +281,7 @@
   /* Vibe chips */
   --vibe-padding: 9px 15px;
   --vibe-icon-gap: 6px;
-  --vibe-border-selected: #bba79d; /* slightly darker warm border on a selected chip */
+  --vibe-border-selected: #c4bcab; /* slightly darker warm border on a selected chip */
   --vibe-transition: 150ms ease;
   /* Category chips: every icon uses --color-text-secondary (no per-category colours).
      The blue below is kept only for one booking-success confetti piece (app/onboarding.css). */

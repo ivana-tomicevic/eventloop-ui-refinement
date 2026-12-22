@@ -1,19 +1,12 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Bricolage_Grotesque, Inter } from 'next/font/google'
+import { Urbanist } from 'next/font/google'
 import './globals.css'
 
-// Self-hosted at build time by next/font; exposed as --font-inter and used via the --font-sans token.
-const inter = Inter({
+// Self-hosted at build time by next/font; exposed as --font-urbanist and used via the --font-sans token.
+const urbanist = Urbanist({
   subsets: ['latin', 'latin-ext'],
-  variable: '--font-inter',
-  display: 'swap',
-})
-
-// Display face, only for Explore's header title (via the --font-display token).
-const bricolage = Bricolage_Grotesque({
-  subsets: ['latin', 'latin-ext'],
-  variable: '--font-bricolage',
+  variable: '--font-urbanist',
   display: 'swap',
 })
 
@@ -42,7 +35,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#fff8f5',
+  themeColor: '#f4f1ea',
 }
 
 export default function RootLayout({
@@ -51,7 +44,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${bricolage.variable}`}>
+    <html lang="en" className={urbanist.variable}>
       <body className="antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

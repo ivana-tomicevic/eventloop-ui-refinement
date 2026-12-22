@@ -303,7 +303,7 @@
   background: var(--color-text-muted);
   box-shadow: 0 0 0 var(--space-1) var(--color-page); /* a gap in the line around the dot */
 }
-/* "Now": a lime dot on the line, a lime line across, and the time on a lime label */
+/* "Now": a peach dot on the line, a peach line across, and the time on a peach label */
 .el-tl__now {
   min-height: var(--space-5);
 }
@@ -404,7 +404,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-/* The lime "In 40 min" / "Started 12 min ago" chip, in the text instead of on a photo */
+/* The peach "In 40 min" / "Started 12 min ago" chip, in the text instead of on a photo */
 .el-card__chip.el-tl-card__chip {
   position: static;
   justify-self: start;

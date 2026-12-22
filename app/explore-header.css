@@ -25,7 +25,7 @@
   align-items: center;
   gap: var(--space-2);
   border-radius: var(--nav-mark-radius);
-  color: var(--color-logo); /* purple wordmark */
+  color: var(--color-logo);
   font-size: var(--text-logo);
   font-weight: var(--font-weight-medium);
 }
@@ -35,7 +35,7 @@
   width: var(--nav-mark-size);
   height: var(--nav-mark-size);
   border-radius: var(--nav-mark-radius);
-  background: var(--color-logo); /* same purple as the wordmark */
+  background: var(--color-logo);
   color: var(--color-on-accent);
   font-size: var(--text-mark);
   line-height: 1;
