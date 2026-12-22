@@ -21,7 +21,7 @@ Web app for discovering small local events (by interest, mood, AI-style search).
 - Copy tone: lively, cool, assertive and inviting. Short sentences, address the user directly, no corporate phrasing. Examples: "Tonight in Madrid", "What's your vibe?", "Pick of the night", "Quiet night. Tomorrow is packed."
 - Visual direction: warm paper. Page `--color-page` (#f4f1ea), cards and inputs `--color-surface` (#fbf9f4), 1px hairline edges instead of card shadows, ink text. Brand and logo are ink; no purple. No gradients on buttons. Text contrast at least 4.5:1.
 - Font: Urbanist everywhere (--font-sans). Handwriting (Caveat, --font-hand) ONLY for the word "Madrid" on Explore.
-- Explore header: one title that follows the picked time ("Tonight in Madrid", "This weekend in Madrid"). Under it the days as text with an underline (Tonight / Tomorrow / Weekend / All dates, "Today" before 17:00), then search + Filters, then the vibes. No card, no illustration.
+- Explore header: one title that follows the picked time ("Tonight in Madrid", "This weekend in Madrid"). Under it the days as text with an underline (Tonight / Tomorrow / Weekend / Pick a date, "Today" before 17:00). The calendar (`components/date-picker.tsx`) offers only days with events, plus "Any date", then search + Filters, then the vibes. No card, no illustration.
 - Shapes: pills ONLY for the vibes and small tags. Fields, buttons and the choices in the Filters panel have 12px corners.
 - Peach (--color-live) ONLY for "In 20 min": events starting within the hour. Pink (--color-solo) ONLY for the "Solo-friendly" tag. Both are backgrounds with ink text, never text colours.
 - Event card: photo, title, time + neighbourhood, price, Save, at most one tag. Nothing else.

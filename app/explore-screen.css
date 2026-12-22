@@ -24,7 +24,7 @@
   gap: var(--when-gap);
   margin: var(--space-2) 0 var(--space-4);
 }
-.ex-when button {
+.ex-when__day {
   min-width: var(--tap-min);
   min-height: var(--tap-min);
   padding: 0;
@@ -38,13 +38,110 @@
   text-underline-offset: 8px;
   cursor: pointer;
 }
-.ex-when button:hover {
+.ex-when__day:hover {
   color: var(--color-text);
 }
-.ex-when button[aria-pressed="true"] {
+.ex-when__day[aria-pressed="true"] {
   color: var(--color-text);
   font-weight: var(--font-weight-semibold);
   text-decoration-color: currentColor;
+}
+
+/* "Pick a date": a small month calendar under its button */
+.ex-date {
+  position: relative;
+}
+.ex-date__button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--vibe-icon-gap);
+}
+.ex-date__button svg,
+.ex-cal__head svg {
+  flex: none;
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+}
+.ex-cal {
+  position: absolute;
+  z-index: var(--z-popover);
+  top: 100%;
+  left: 0;
+  width: var(--calendar-width);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-popover);
+}
+.ex-cal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ex-cal__head p {
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+}
+.ex-cal__days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+}
+.ex-cal__days span {
+  padding: var(--space-1) 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-chip);
+}
+.ex-cal button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: var(--tap-min);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-button);
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-filter);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.ex-cal__head button {
+  width: var(--tap-min);
+}
+.ex-cal .ex-cal__any {
+  width: 100%;
+  margin-top: var(--space-2);
+  border: 1px solid var(--color-border);
+  font-weight: var(--font-weight-semibold);
+}
+.ex-cal__days button:enabled {
+  font-weight: var(--font-weight-bold);
+}
+/* The dot: this day has events */
+.ex-cal__days button:enabled::after {
+  content: "";
+  position: absolute;
+  bottom: var(--space-1);
+  width: var(--space-1);
+  height: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: currentColor;
+}
+.ex-cal button:enabled:hover {
+  background: var(--color-hover-warm);
+}
+.ex-cal button[aria-pressed="true"],
+.ex-cal button[aria-pressed="true"]:hover {
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+}
+.ex-cal button:disabled {
+  color: var(--color-text-muted);
+  opacity: 0.55;
+  cursor: default;
 }
 
 /* ---------- Search and Filters in one row, the vibes in the next ---------- */
@@ -373,7 +470,19 @@
     font-size: var(--text-explore-title-mobile);
   }
   .ex-when {
+    position: relative;
+    flex-wrap: wrap;
+    row-gap: 0;
     margin-block: var(--space-1) var(--space-3);
+  }
+  .ex-date {
+    position: static;
+  }
+  .ex-cal {
+    width: 100%;
+    max-width: var(--calendar-width);
+    right: 0;
+    left: auto;
   }
   .ex-vibes {
     margin: 0 calc(-1 * var(--page-gutter-mobile)) var(--space-4);
@@ -395,5 +504,17 @@
   }
   .ex-panel__box {
     max-height: var(--sheet-max-height);
+  }
+}
+/* Small phones: the calendar icon gives way, so the four times stay on one line */
+@media (max-width: 380px) {
+  .ex-when {
+    column-gap: var(--space-3);
+  }
+  .ex-when__day {
+    font-size: var(--text-filter);
+  }
+  .ex-date__button svg {
+    display: none;
   }
 }

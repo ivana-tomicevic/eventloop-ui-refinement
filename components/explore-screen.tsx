@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Search, SlidersHorizontal } from "lucide-react";
 import SiteNav from "./site-nav";
 import EventCard from "./event-card";
+import DatePicker from "./date-picker";
 import FilterPanel from "./filter-panel";
 import { CATEGORIES } from "./vibes";
 import { authUrl, isSignedIn, startHosting, toggleSave } from "./auth";
@@ -16,7 +17,11 @@ import {
 import {
   EXPLORE_VIBES,
   NO_FILTERS,
+  dayKey,
+  dayLabel,
+  eventDays,
   filterEvents,
+  isDay,
   panelCount,
   readFilters,
   whereOptions,
@@ -29,7 +34,6 @@ const WHEN: { id: When; label: string; title: string; phrase: string }[] = [
   { id: "tonight", label: "Tonight", title: "Tonight", phrase: "tonight" },
   { id: "tomorrow", label: "Tomorrow", title: "Tomorrow", phrase: "tomorrow" },
   { id: "weekend", label: "Weekend", title: "This weekend", phrase: "this weekend" },
-  { id: "all", label: "All dates", title: "Coming up", phrase: "coming up" },
 ];
 const PANEL_OFF = {
   what: [],
@@ -61,7 +65,9 @@ export default function ExploreScreen() {
     const list = getEvents().filter(
       (e) => e.status !== "Draft" && !isPastForExplore(e, today),
     );
-    const { when, ...rest } = readFilters(window.location.search);
+    const { when: asked, ...rest } = readFilters(window.location.search);
+    // An old link to a day that has passed opens like a link without a day.
+    const when = asked && isDay(asked) && asked < dayKey(today) ? undefined : asked;
     // Without a day in the link: the first one with something on, never an empty first view.
     const first = (["tonight", "tomorrow", "weekend"] as const).find(
       (w) => filterEvents(list, { when: w, ...NO_FILTERS }, today).length,
@@ -95,7 +101,19 @@ export default function ExploreScreen() {
   const tabs = WHEN.map((w) =>
     w.id === "tonight" && early ? { ...w, label: "Today", title: "Today", phrase: "today" } : w,
   );
-  const { title, phrase } = tabs.find((w) => w.id === filters.when) || tabs[0];
+  const day = isDay(filters.when) ? filters.when : "";
+  const { title, phrase } = day
+    ? { title: dayLabel(day), phrase: `on ${dayLabel(day)}` }
+    : tabs.find((w) => w.id === filters.when) || { title: "Coming up", phrase: "coming up" };
+  const days = useMemo(() => eventDays(events, clock), [events, clock]);
+  /** Today and tomorrow have a name of their own, so the calendar picks those. */
+  const pickDay = (key: string) => {
+    if (key === "all") return change({ when: "all" });
+    const tomorrow = new Date(clock.getFullYear(), clock.getMonth(), clock.getDate() + 1);
+    if (key === dayKey(clock)) change({ when: "tonight" });
+    else if (key === dayKey(tomorrow)) change({ when: "tomorrow" });
+    else if (isDay(key)) change({ when: key });
+  };
   const vibe = EXPLORE_VIBES.find((v) => v.id === filters.vibe);
   const inPanel = panelCount(filters);
   const query = filters.query.trim();
@@ -132,7 +150,7 @@ export default function ExploreScreen() {
     if (drop) return { title: drop.title, label: drop.label, go: () => change(drop.next) };
     if (otherDay)
       return {
-        title: active.length ? `Nothing like that ${phrase}.` : `Quiet ${filters.when === "weekend" ? "weekend" : "night"}.`,
+        title: active.length ? `Nothing like that ${phrase}.` : `Quiet ${filters.when === "weekend" ? "weekend" : day ? "day" : "night"}.`,
         label: otherDay.label,
         go: () => change({ when: otherDay.when }),
       };
@@ -156,12 +174,14 @@ export default function ExploreScreen() {
             <button
               key={w.id}
               type="button"
+              className="ex-when__day"
               aria-pressed={filters.when === w.id}
               onClick={() => change({ when: w.id })}
             >
               {w.label}
             </button>
           ))}
+          <DatePicker value={day || (filters.when === "all" ? "all" : "")} days={days} onPick={pickDay} />
         </div>
 
         <div className="ex-controls">
@@ -236,7 +256,7 @@ export default function ExploreScreen() {
                 <EventCard
                   key={e.id}
                   event={e}
-                  timeOnly={filters.when === "tonight"}
+                  timeOnly={filters.when === "tonight" || Boolean(day)}
                   saved={saved.includes(String(e.id))}
                   onSave={(id) => setSaved(toggleSave(id))}
                 />

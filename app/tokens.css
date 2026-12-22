@@ -351,6 +351,7 @@
   --hand-scale: 1.15em; /* handwriting runs small next to Urbanist */
   --when-gap: clamp(14px, 5vw, 24px);
   --filter-panel-width: 440px;
+  --calendar-width: 340px;
   --switch-width: 48px;
   --switch-height: 28px;
   --text-hero-sub: 16px;

@@ -2,7 +2,8 @@ import { eventPriceValue, eventTiming, type EventRecord } from "./event-data";
 import { NEIGHBOURHOODS } from "./vibes";
 
 /** Everything that narrows Explore. Pure functions, so the count in the Filters panel and the list always agree. */
-export type When = "tonight" | "tomorrow" | "weekend" | "all";
+/** A named time, or one picked day as YYYY-MM-DD. */
+export type When = "tonight" | "tomorrow" | "weekend" | "all" | `${number}-${number}-${number}`;
 export type Price = "" | "free" | "low";
 export type Language = "" | "english" | "spanish";
 export type ExploreFilters = {
@@ -61,6 +62,30 @@ export const EXPLORE_VIBES: {
 /* ---------- Time ---------- */
 const dayStart = (d: Date, offset = 0, hour = 0) =>
   new Date(d.getFullYear(), d.getMonth(), d.getDate() + offset, hour);
+/** Local day as YYYY-MM-DD, and back. */
+export const dayKey = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}` as `${number}-${number}-${number}`;
+export function keyToDate(key: string) {
+  const [y, m, d] = key.split("-").map(Number);
+  return new Date(y, m - 1, d);
+}
+export const isDay = (when: string): when is `${number}-${number}-${number}` =>
+  /^\d{4}-\d{2}-\d{2}$/.test(when) && dayKey(keyToDate(when)) === when;
+/** "Thu 24 Dec" */
+export const dayLabel = (key: string) =>
+  keyToDate(key)
+    .toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" })
+    .replace(",", "");
+/** Days that have events, from today on -> how many. */
+export function eventDays(events: EventRecord[], now: Date) {
+  const days = new Map<string, number>();
+  for (const e of events) {
+    const start = e.start ? new Date(e.start) : null;
+    if (!start || Number.isNaN(start.getTime()) || start < dayStart(now)) continue;
+    days.set(dayKey(start), (days.get(dayKey(start)) || 0) + 1);
+  }
+  return days;
+}
 /** Half-open local-time range [from, to), or null for "all". Before 17:00 "tonight" covers the whole day. */
 export function whenRange(when: When, now: Date): [Date, Date] | null {
   if (when === "tonight")
@@ -72,6 +97,7 @@ export function whenRange(when: When, now: Date): [Date, Date] | null {
     const saturday = dayStart(now, day === 0 ? -1 : 6 - day);
     return [saturday, dayStart(saturday, 2)];
   }
+  if (isDay(when)) return [keyToDate(when), dayStart(keyToDate(when), 1)];
   return null;
 }
 function matchesWhen(e: EventRecord, when: When, now: Date) {
@@ -180,8 +206,9 @@ export function readFilters(search: string): Partial<ExploreFilters> {
   const list = (key: string) => (p.get(key) || "").split(",").filter(Boolean);
   const pick = <T extends string>(value: string | null, allowed: readonly T[]) =>
     allowed.find((a) => a === value);
+  const when = p.get("when") || "";
   return {
-    when: pick(p.get("when"), ["tonight", "tomorrow", "weekend", "all"] as const),
+    when: isDay(when) ? when : pick(when, ["tonight", "tomorrow", "weekend", "all"] as const),
     query: p.get("q") || "",
     vibe: pick(p.get("vibe"), EXPLORE_VIBES.map((v) => v.id)) || "",
     what: list("what"),
