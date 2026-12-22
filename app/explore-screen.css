@@ -340,12 +340,12 @@
   overflow: hidden;
   border-radius: var(--radius-plus);
   background: var(--color-brand);
-  color: var(--color-on-brand);
+  color: var(--color-on-photo);
   text-decoration: none;
 }
 /* The photo's edge clips an outer ring, so it is drawn inside */
 .ex .ex-plus__slide:focus-visible {
-  outline: 3px solid var(--color-on-brand);
+  outline: 3px solid var(--color-on-photo);
   outline-offset: -6px;
 }
 /* A wide crop: keep heads in the picture */
@@ -412,7 +412,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  color: var(--color-on-brand);
+  color: var(--color-on-photo);
   font-size: var(--text-filter);
   font-weight: var(--font-weight-semibold);
   font-variant-numeric: tabular-nums;
@@ -428,15 +428,15 @@
   padding: 0;
   border: 0;
   border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  color: var(--color-text);
+  background: var(--color-solo);
+  color: var(--color-on-solo);
   cursor: pointer;
 }
 .ex-plus__browse button:hover {
-  background: var(--color-brand-soft);
+  background: var(--color-solo-soft);
 }
 .ex .ex-plus__browse button:focus-visible {
-  outline-color: var(--color-on-brand);
+  outline-color: var(--color-on-photo);
 }
 .ex-plus__browse svg {
   width: var(--icon-md);

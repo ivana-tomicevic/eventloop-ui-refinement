@@ -71,13 +71,13 @@
   flex-shrink: 0;
   padding: var(--button-padding);
   border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  color: var(--color-text);
+  background: var(--color-solo);
+  color: var(--color-on-solo);
   font-size: var(--text-body);
   font-weight: var(--font-weight-medium);
 }
 .el-nav__join:hover {
-  background: var(--color-brand-soft);
+  background: var(--color-solo-soft);
 }
 
 /* Signed-in (demo) state: avatar + click-to-open menu */
@@ -102,8 +102,8 @@
   width: var(--avatar-size);
   height: var(--avatar-size);
   border-radius: var(--radius-pill);
-  background: var(--color-brand);
-  color: var(--color-on-brand);
+  background: var(--color-solo);
+  color: var(--color-on-solo);
   font-size: var(--text-meta);
   font-weight: var(--font-weight-medium);
 }

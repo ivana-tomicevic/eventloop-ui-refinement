@@ -20,7 +20,7 @@
   align-items: center;
   margin-bottom: var(--space-4);
   border-radius: var(--radius-photo);
-  background: var(--color-surface);
+  background: var(--color-solo-soft);
 }
 .el-strip__label {
   display: inline-flex;
@@ -47,7 +47,7 @@
   min-width: 0;
   padding: var(--space-3) 0 var(--space-3) var(--space-4);
   border-radius: inherit;
-  color: var(--color-text);
+  color: var(--color-on-solo);
   text-decoration: none;
 }
 .el-strip__text {
@@ -55,12 +55,12 @@
   flex: 1;
   gap: 2px;
   min-width: 0;
-  color: var(--color-text-muted);
+  color: var(--color-on-solo);
   font-size: var(--text-meta);
   line-height: 1.35;
 }
 .el-strip strong {
-  color: var(--color-text);
+  color: inherit;
   font-size: var(--text-input);
   font-weight: var(--font-weight-bold);
 }
@@ -81,11 +81,11 @@
   border: 0;
   border-radius: var(--radius-pill);
   background: transparent;
-  color: var(--color-text-muted);
+  color: var(--color-on-solo);
   cursor: pointer;
 }
 .el-strip button:hover {
-  color: var(--color-text);
+  background: var(--color-solo);
 }
 .el-strip button svg {
   width: var(--icon-md);

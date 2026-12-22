@@ -215,7 +215,7 @@
   padding: var(--chip-padding);
   border-radius: var(--radius-pill);
   background: var(--color-solo);
-  color: var(--color-text);
+  color: var(--color-on-solo);
   font-size: var(--text-chip);
   font-weight: var(--font-weight-medium);
   line-height: 1.3;
@@ -229,7 +229,7 @@
   align-items: flex-end;
   padding: var(--card-photo-gap) var(--card-photo-gap);
   background: var(--photo-shade-card);
-  color: var(--color-on-brand);
+  color: var(--color-on-photo);
   font-size: var(--text-meta);
   font-weight: var(--font-weight-semibold);
   line-height: 1.3;
