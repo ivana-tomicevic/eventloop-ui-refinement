@@ -3,6 +3,7 @@
 @import 'shadcn/tailwind.css';
 @import './tokens.css';
 @import './details.css';
+@import './event-page.css';
 @import './onboarding.css';
 @import './explore.css';
 @import './eventloop-polish.css';

@@ -317,6 +317,12 @@
 
   /* Event details */
   --details-max-width: 760px;
+  --event-photo-ratio: 21 / 9;
+  --event-photo-ratio-mobile: 4 / 3;
+  --event-card-width: 380px;
+  --text-event-title: 40px;
+  --text-event-title-mobile: 28px;
+  --text-lead: 18px;
   --details-hero-ratio: 16 / 9;
   --details-hero-ratio-mobile: 4 / 3;
   --details-label-width: 110px; /* "Good to know" labels */

@@ -9,7 +9,7 @@ import {
 import { BookingPage, BookingEmpty, FreeJoin, PaidCheckout } from "./booking";
 import { requireAccount } from "./auth";
 
-/** /checkout?event=ID[&tickets=N]: "Save your spot" for free events, how many tickets for paid ones (for the signed-in account). */
+/** /checkout?event=ID[&tickets=N]: "Grab a spot" for free events, how many tickets for paid ones (for the signed-in account). */
 export default function CheckoutPage() {
   const [state, setState] = useState<{
     event: EventRecord | null;

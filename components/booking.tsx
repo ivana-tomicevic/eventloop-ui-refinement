@@ -23,7 +23,7 @@ import {
 } from "./event-data";
 
 /**
- * Booking flow (demo, no backend): free "Save your spot", paid checkout -> payment, confirmation.
+ * Booking flow (demo, no backend): free "Grab a spot", paid checkout -> payment, confirmation.
  * All steps sit in the shared centred card (OnboardingShell). Checkout and payment get a slim
  * header (logo + "Back to event"); the confirmation gets the full header back.
  * Styles: app/details.css (.el-join*), app/tickets.css (.el-pay*, .el-booking*). Tokens only.
@@ -289,7 +289,7 @@ export function FreeJoin({ event }: { event: EventRecord }) {
   return (
     <BookingPage flow labelledBy="booking-title">
       <h1 id="booking-title" className="el-shell__title">
-        Save your spot
+        Grab a spot
       </h1>
       <p className="el-join__lead">It's free. Just pick how many.</p>
       <EventSummary event={event} />

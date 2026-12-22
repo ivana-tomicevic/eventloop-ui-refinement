@@ -24,6 +24,7 @@ Web app for discovering small local events (by interest, mood, AI-style search).
 - Explore header: the title is the time switch (Tonight / Tomorrow / Weekend, "Today" before 17:00), then "in Madrid". No card, no illustration.
 - Peach (--color-live) ONLY for "In 20 min": events starting within the hour. Pink (--color-solo) ONLY for the "Solo-friendly" tag. Both are backgrounds with ink text, never text colours.
 - Event card: photo, title, time + neighbourhood, price, Save, at most one tag. Nothing else.
+- Event page: photo, title, "What you'll do", host; price, Save and "Grab a spot" always in view (card on desktop, bottom bar on phones). A line without data is left out. "spots left" only from 10 down. Hosts, plans and numbers of the demo events live in `components/demo-details.ts`.
 - Explore filters: time, search and five vibes are on the screen; What, Where, Solo-friendly, Price and Language are in the Filters panel, in that order. No Timeline and no category row.
 - Price is the strongest element on a card (bold, tabular numbers).
 - All styles (colors, radii, fonts) go through tokens defined in one place, never hard-coded per component.

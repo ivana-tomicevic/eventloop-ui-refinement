@@ -77,7 +77,7 @@ export function safeNext(next: string | null | undefined) {
   return next && next.startsWith("/") && !next.startsWith("//") ? next : "/";
 }
 
-/** After a booking button ("Get tickets" / "Save your spot") -> sign up -> onboarding, go back to the event they were looking at. */
+/** After a booking button ("Grab a spot") -> sign up -> onboarding, go back to the event they were looking at. */
 export function eventToReturnTo(next: string) {
   const checkout = next.match(/^\/checkout\?event=([^&]+)/);
   if (checkout) return `/events/${checkout[1]}`;

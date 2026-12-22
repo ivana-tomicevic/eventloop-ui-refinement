@@ -1,0 +1,314 @@
+/* Event page (components/event-details.tsx). Tokens only: see app/tokens.css. */
+.ev {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--event-card-width);
+  gap: 0 var(--space-7);
+  width: 100%;
+  max-width: var(--content-max-width-padded);
+  margin: 0 auto;
+  padding: var(--space-3) var(--page-gutter) var(--space-8);
+}
+.ev__back,
+.ev__photo {
+  grid-column: 1 / -1;
+}
+.ev__back {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--space-2);
+  min-height: var(--tap-min);
+  margin-bottom: var(--space-2);
+  color: var(--color-text);
+  font-size: var(--text-filter);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+}
+.ev__back:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ev svg {
+  flex: none;
+  width: var(--icon-md);
+  height: var(--icon-md);
+}
+.ev__photo {
+  position: relative;
+  aspect-ratio: var(--event-photo-ratio);
+  overflow: hidden;
+  border-radius: var(--radius-sheet);
+  background: var(--photo-placeholder);
+}
+.ev__photo .el-card__chip {
+  top: var(--space-4);
+  left: var(--space-4);
+  font-size: var(--text-body);
+}
+
+/* ---------- Left: title, what you'll do, host ---------- */
+.ev__main {
+  padding-top: var(--space-6);
+}
+.ev__main header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+.ev :is(h1, h2, p) {
+  margin: 0;
+}
+.ev h1 {
+  font-size: var(--text-event-title);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-hero);
+  line-height: 1.1;
+}
+.ev__main .el-card__solo {
+  font-size: var(--text-body);
+}
+.ev .ev__about {
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-lead);
+  line-height: 1.5;
+}
+.ev__main section {
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+.ev h2 {
+  margin-bottom: var(--space-4);
+  font-size: var(--text-feat-title);
+  font-weight: var(--font-weight-semibold);
+}
+.ev__plan {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  counter-reset: step;
+  list-style: none;
+}
+.ev__plan li {
+  display: flex;
+  gap: var(--space-4);
+  font-size: var(--text-input);
+  line-height: 1.5;
+  counter-increment: step;
+}
+.ev__plan li::before {
+  content: counter(step);
+  flex: none;
+  width: var(--space-3);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.ev__host {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.ev__host p {
+  color: var(--color-text-muted);
+  font-size: var(--text-input);
+  line-height: 1.4;
+}
+.ev__host strong {
+  display: block;
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+}
+.ev__avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--space-7);
+  height: var(--space-7);
+  border-radius: var(--radius-pill);
+  background: var(--color-brand-soft);
+  font-size: var(--text-feat-title);
+  font-weight: var(--font-weight-semibold);
+}
+.ev .ev__alone {
+  margin-top: var(--space-4);
+  font-size: var(--text-input);
+  line-height: 1.5;
+}
+
+/* ---------- Right: when, where, booking ---------- */
+.ev__card {
+  position: sticky;
+  top: var(--space-5);
+  align-self: start;
+  margin-top: var(--space-6);
+  padding: var(--space-5);
+  border-radius: var(--radius-sheet);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+.ev__facts {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ev__facts li {
+  display: flex;
+  gap: var(--space-3);
+  font-size: var(--text-input);
+  line-height: 1.3;
+}
+.ev__facts li > svg {
+  color: var(--color-text-muted);
+}
+.ev__facts small {
+  display: block;
+  margin-top: var(--card-line-gap);
+  color: var(--color-text-muted);
+  font-size: var(--text-meta);
+}
+.ev__facts a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  width: fit-content;
+  margin-top: var(--space-1);
+  color: inherit;
+  font-size: var(--text-meta);
+  text-underline-offset: 3px;
+}
+.ev__facts a::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: var(--tap-min);
+  transform: translateY(-50%);
+}
+.ev__facts a svg {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+}
+.ev__book {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--space-4) var(--space-3);
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+.ev__price {
+  font-size: var(--text-page-title);
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.ev__price small {
+  display: block;
+  margin-top: var(--card-line-gap);
+  color: var(--color-text-muted);
+  font-size: var(--text-meta);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+.ev__save {
+  display: grid;
+  place-items: center;
+  width: var(--field-height);
+  height: var(--field-height);
+  padding: 0;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--color-text);
+  cursor: pointer;
+}
+.ev__save:hover {
+  border-color: var(--color-text);
+}
+.ev__cta {
+  display: grid;
+  grid-column: 1 / -1;
+  place-items: center;
+  min-height: var(--field-height);
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+  font: inherit;
+  font-size: var(--text-input);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+}
+.ev__cta:hover {
+  background: var(--color-brand-hover);
+}
+.ev__cta:disabled {
+  background: var(--color-brand-soft);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+.ev :is(a, button):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Tablets and phones: one column, facts right under the title; booking is a bar at the bottom */
+@media (max-width: 900px) {
+  .ev {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: calc(var(--details-bar-space) + env(safe-area-inset-bottom, 0px));
+  }
+  .ev__main {
+    display: contents;
+  }
+  .ev__main header {
+    margin-top: var(--space-5);
+  }
+  .ev__main section {
+    order: 2;
+  }
+  .ev__card {
+    position: static;
+    align-self: stretch;
+    order: 1;
+    margin-top: var(--space-5);
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .ev__book {
+    position: fixed;
+    z-index: var(--z-popover);
+    inset: auto 0 0;
+    grid-template-columns: 1fr auto auto;
+    margin: 0;
+    padding: var(--space-3) var(--page-gutter);
+    padding-bottom: calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+    background: var(--color-surface);
+  }
+  .ev__cta {
+    grid-column: auto;
+  }
+}
+@media (max-width: 720px) {
+  .ev {
+    padding-inline: var(--page-gutter-mobile);
+  }
+  .ev__book {
+    padding-inline: var(--page-gutter-mobile);
+  }
+  .ev__photo {
+    aspect-ratio: var(--event-photo-ratio-mobile);
+  }
+  .ev h1 {
+    font-size: var(--text-event-title-mobile);
+  }
+}
