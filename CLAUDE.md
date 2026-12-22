@@ -8,7 +8,7 @@ Web app for discovering small local events (by interest, mood, AI-style search).
 
 ## Structure
 - `app/` routes and global CSS (`explore.css`, `eventloop-polish.css`, `details.css`, ...)
-- `components/explore-screen.tsx` Explore (time in the title, search, vibes, results), `components/filter-panel.tsx` its Filters panel, `components/explore-filters.ts` the filter logic; `components/eventloop-screen.tsx` is only the Saved page now
+- `components/explore-screen.tsx` Explore (title, days, search, vibes, results), `components/filter-panel.tsx` its Filters panel, `components/explore-filters.ts` the filter logic; `components/eventloop-screen.tsx` is only the Saved page now
 - `components/event-data.ts` event type, demo events, helpers (`eventDate`, `eventPrice`, `eventLocation`, saved events)
 - Other screens: event details, checkout/payment, booking success, auth, onboarding, organizer dashboard / my events / create event
 
@@ -21,11 +21,12 @@ Web app for discovering small local events (by interest, mood, AI-style search).
 - Copy tone: lively, cool, assertive and inviting. Short sentences, address the user directly, no corporate phrasing. Examples: "Tonight in Madrid", "What's your vibe?", "Pick of the night", "Quiet night. Tomorrow is packed."
 - Visual direction: warm paper. Page `--color-page` (#f4f1ea), cards and inputs `--color-surface` (#fbf9f4), 1px hairline edges instead of card shadows, ink text. Brand and logo are ink; no purple. No gradients on buttons. Text contrast at least 4.5:1.
 - Font: Urbanist everywhere (--font-sans). Handwriting (Caveat, --font-hand) ONLY for the word "Madrid" on Explore.
-- Explore header: the title is the time switch (Tonight / Tomorrow / Weekend, "Today" before 17:00), then "in Madrid". No card, no illustration.
+- Explore header: one title that follows the picked time ("Tonight in Madrid", "This weekend in Madrid"). Under it the days as text with an underline (Tonight / Tomorrow / Weekend / All dates, "Today" before 17:00), then search + Filters, then the vibes. No card, no illustration.
+- Shapes: pills ONLY for the vibes and small tags. Fields, buttons and the choices in the Filters panel have 12px corners.
 - Peach (--color-live) ONLY for "In 20 min": events starting within the hour. Pink (--color-solo) ONLY for the "Solo-friendly" tag. Both are backgrounds with ink text, never text colours.
 - Event card: photo, title, time + neighbourhood, price, Save, at most one tag. Nothing else.
 - Event page: photo, title, "What you'll do", host; price, Save and "Grab a spot" always in view (card on desktop, bottom bar on phones). A line without data is left out. "spots left" only from 10 down. Hosts, plans and numbers of the demo events live in `components/demo-details.ts`.
-- Explore filters: time, search and five vibes are on the screen; What, Where, Solo-friendly, Price and Language are in the Filters panel, in that order. No Timeline and no category row.
+- Explore filters: time, search and five vibes are on the screen; "What are you into?", "Which barrio?", "Going alone?", Price and Language are in the Filters panel, in that order. No Timeline and no category row.
 - Price is the strongest element on a card (bold, tabular numbers).
 - All styles (colors, radii, fonts) go through tokens defined in one place, never hard-coded per component.
 - Match the existing visual style (colors, radii, spacing in the CSS files). Reuse existing classes and components before adding new ones.

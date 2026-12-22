@@ -3,49 +3,56 @@
   padding-top: var(--hero-band-padding-top);
 }
 
-/* ---------- The title is the time switch ---------- */
-.ex-when {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 var(--when-gap);
-}
-.ex-when button {
-  min-height: var(--tap-min);
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--color-text-off);
-  font: inherit;
+/* ---------- Title, then the days as plain text with a line under the picked one ---------- */
+.ex-title {
+  margin: 0;
+  color: var(--color-text);
   font-size: var(--text-hero);
   font-weight: var(--font-weight-semibold);
   letter-spacing: var(--tracking-hero);
   line-height: var(--line-height-hero);
+}
+.ex-title span {
+  font-family: var(--font-hand);
+  font-size: var(--hand-scale);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0;
+  line-height: 0; /* the taller handwriting doesn't push the line apart */
+}
+.ex-when {
+  display: flex;
+  gap: var(--when-gap);
+  margin: var(--space-2) 0 var(--space-4);
+}
+.ex-when button {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--text-input);
+  text-align: left;
+  text-decoration: 2px underline transparent;
+  text-underline-offset: 8px;
   cursor: pointer;
 }
-.ex-when button:hover,
+.ex-when button:hover {
+  color: var(--color-text);
+}
 .ex-when button[aria-pressed="true"] {
   color: var(--color-text);
-}
-.ex-city {
-  margin: 0 0 var(--space-6);
-  color: var(--color-text-muted);
-  font-size: var(--text-city);
-  line-height: 1;
-}
-.ex-city span {
-  color: var(--color-text);
-  font-family: var(--font-hand);
-  font-size: var(--text-hand);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-semibold);
+  text-decoration-color: currentColor;
 }
 
-/* ---------- Search, vibes, Filters: one row on desktop ---------- */
+/* ---------- Search and Filters in one row, the vibes in the next ---------- */
 .ex-controls {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  margin-bottom: var(--space-7);
+  margin-bottom: var(--space-3);
 }
 .ex-search {
   display: flex;
@@ -56,7 +63,7 @@
   height: var(--field-height);
   padding: 0 var(--space-4);
   border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-field);
   background: var(--color-surface);
 }
 .ex-search:focus-within {
@@ -87,7 +94,15 @@
 }
 .ex-vibes {
   display: flex;
+  align-items: center;
   gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+.ex-vibes__label {
+  flex: none;
+  margin-right: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-filter);
 }
 .ex-chip {
   display: inline-flex;
@@ -113,17 +128,36 @@
   background: var(--color-brand);
   color: var(--color-on-brand);
 }
-.ex-chip svg {
-  width: var(--icon-sm);
-  height: var(--icon-sm);
+/* Choices inside the Filters panel: boxes, so only the vibes are pills */
+.ex-chip--box {
+  border-radius: var(--radius-button);
 }
 .ex-chip__count {
   opacity: 0.75;
   font-variant-numeric: tabular-nums;
 }
 .ex-filters {
-  border-color: var(--color-border-strong);
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--vibe-icon-gap);
+  height: var(--field-height);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-field);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-filter);
   font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+.ex-filters:hover {
+  border-color: var(--color-text);
+}
+.ex-filters svg {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
 }
 .ex :is(button, a):focus-visible,
 .ex-panel button:focus-visible {
@@ -175,24 +209,6 @@
 .ex .el-grid {
   gap: var(--space-5) var(--space-4);
 }
-.ex-more {
-  display: block;
-  min-height: var(--field-height);
-  margin: var(--space-6) auto 0;
-  padding: 0 var(--space-5);
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-pill);
-  background: none;
-  color: var(--color-text);
-  font: inherit;
-  font-size: var(--text-filter);
-  font-weight: var(--font-weight-semibold);
-  cursor: pointer;
-}
-.ex-more:hover {
-  border-color: var(--color-text);
-}
-
 /* ---------- Filters: side panel, bottom sheet on phones ---------- */
 .ex-panel {
   width: min(var(--filter-panel-width), 100vw);
@@ -321,7 +337,7 @@
   min-height: var(--field-height);
   padding: 0 var(--space-4);
   border: 0;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-button);
   background: var(--color-brand);
   color: var(--color-on-brand);
   font: inherit;
@@ -349,44 +365,24 @@
   }
 }
 
-/* Up to laptop width: search and Filters share the first row, the vibes scroll in the second */
-@media (max-width: 1160px) {
-  .ex-controls {
-    flex-wrap: wrap;
+@media (max-width: 720px) {
+  .eventloop-content.explore-content.ex {
+    padding-top: var(--space-4);
   }
-  .ex-filters {
-    order: 1;
-    min-height: var(--field-height);
+  .ex-title {
+    font-size: var(--text-explore-title-mobile);
+  }
+  .ex-when {
+    margin-block: var(--space-1) var(--space-3);
   }
   .ex-vibes {
-    order: 2;
-    flex: 0 0 calc(100% + 2 * var(--page-gutter));
-    margin-inline: calc(-1 * var(--page-gutter));
-    padding: var(--space-1) var(--page-gutter);
+    margin: 0 calc(-1 * var(--page-gutter-mobile)) var(--space-4);
+    padding: var(--space-1) var(--page-gutter-mobile);
     overflow-x: auto;
     scrollbar-width: none;
   }
   .ex-vibes::-webkit-scrollbar {
     display: none;
-  }
-}
-@media (max-width: 720px) {
-  .eventloop-content.explore-content.ex {
-    padding-top: var(--space-4);
-  }
-  .ex-when button {
-    font-size: var(--text-when-mobile);
-  }
-  .ex-city {
-    margin-bottom: var(--space-5);
-  }
-  .ex-controls {
-    margin-bottom: var(--space-5);
-  }
-  .ex-vibes {
-    flex-basis: calc(100% + 2 * var(--page-gutter-mobile));
-    margin-inline: calc(-1 * var(--page-gutter-mobile));
-    padding-inline: var(--page-gutter-mobile);
   }
   .ex-panel {
     --panel-from-x: 0px;

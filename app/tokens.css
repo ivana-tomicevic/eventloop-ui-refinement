@@ -104,8 +104,6 @@
   --color-on-live: #1a1814;
   /* Pink: ONLY the "Solo-friendly" tag, with ink text (11:1) */
   --color-solo: #f4bfd6;
-  /* Days that are not picked in Explore's title: large text, 3:1 is the limit there */
-  --color-text-off: #8a8374;
   --color-switch-off: #8f8878;
 
   /* Explore header tints (135deg gradient a -> b): neutral for "any vibe", then one pair per vibe.
@@ -295,8 +293,8 @@
   --cat-sports-accent: #2f6bff;
 
   /* Event card (docs/explore-reference.html) */
-  --card-media-ratio: 1;
-  --card-media-ratio-mobile: 4 / 3; /* so the next event peeks in on a phone */
+  --card-photo-ratio: 4 / 3; /* low enough that the next row peeks in */
+  --card-media-ratio: 1; /* square thumbnails: tickets, booking */
   --card-padding: 14px 16px 16px;
   --card-inset: 10px; /* date chip and heart, from the image edge */
   --card-save-size: 28px; /* visible circle; the tap area stays --tap-min (44px) */
@@ -349,10 +347,9 @@
   /* Explore header: the title, and the tinted card it sits on once a vibe is picked */
   --text-hero: 44px;
   --text-hero-mobile: 32px;
-  --text-when-mobile: clamp(21px, 6.8vw, 32px); /* Tonight, Tomorrow, Weekend on one line down to 320px */
-  --when-gap: clamp(12px, 4.5vw, 20px);
-  --text-city: 20px;
-  --text-hand: 40px;
+  --text-explore-title-mobile: clamp(24px, 8vw, 32px); /* "This weekend in Madrid" on one line down to 320px */
+  --hand-scale: 1.15em; /* handwriting runs small next to Urbanist */
+  --when-gap: clamp(14px, 5vw, 24px);
   --filter-panel-width: 440px;
   --switch-width: 48px;
   --switch-height: 28px;

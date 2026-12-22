@@ -18,7 +18,7 @@ function Choice({
   children: React.ReactNode;
 }) {
   return (
-    <button type="button" className="ex-chip" aria-pressed={pressed} onClick={onClick}>
+    <button type="button" className="ex-chip ex-chip--box" aria-pressed={pressed} onClick={onClick}>
       {children}
     </button>
   );
@@ -75,7 +75,7 @@ export default function FilterPanel({
         </div>
         <div className="ex-panel__body">
           <fieldset>
-            <legend>What</legend>
+            <legend>What are you into?</legend>
             {CATEGORIES.map((c) => (
               <Choice
                 key={c.id}
@@ -88,7 +88,7 @@ export default function FilterPanel({
           </fieldset>
           {places.length > 0 && (
             <fieldset>
-              <legend>Where</legend>
+              <legend>Which barrio?</legend>
               {places.map((p) => (
                 <Choice
                   key={p.name}
@@ -102,8 +102,8 @@ export default function FilterPanel({
           )}
           <label className="ex-switch">
             <span>
-              Solo-friendly only
-              <small>The host is happy to see you come alone</small>
+              Going alone?
+              <small>Only events where the host welcomes you solo</small>
             </span>
             <input
               type="checkbox"

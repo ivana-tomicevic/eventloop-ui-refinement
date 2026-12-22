@@ -25,10 +25,11 @@ import {
   type When,
 } from "./explore-filters";
 
-const WHEN: { id: When; label: string; phrase: string }[] = [
-  { id: "tonight", label: "Tonight", phrase: "tonight" },
-  { id: "tomorrow", label: "Tomorrow", phrase: "tomorrow" },
-  { id: "weekend", label: "Weekend", phrase: "this weekend" },
+const WHEN: { id: When; label: string; title: string; phrase: string }[] = [
+  { id: "tonight", label: "Tonight", title: "Tonight", phrase: "tonight" },
+  { id: "tomorrow", label: "Tomorrow", title: "Tomorrow", phrase: "tomorrow" },
+  { id: "weekend", label: "Weekend", title: "This weekend", phrase: "this weekend" },
+  { id: "all", label: "All dates", title: "Coming up", phrase: "coming up" },
 ];
 const PANEL_OFF = {
   what: [],
@@ -41,8 +42,8 @@ const names = (list: string[]) =>
   list.length < 2 ? list.join("") : `${list.slice(0, -1).join(", ")} or ${list.at(-1)}`;
 
 /**
- * Explore. The title is the time switch; under it one row with the search, five vibes and Filters;
- * then the events, soonest first. Everything else lives in the Filters panel.
+ * Explore. The title names the picked time ("Tonight in Madrid"); under it the days, the search
+ * with Filters, and five vibes; then the events, soonest first. Everything else lives in the Filters panel.
  */
 export default function ExploreScreen() {
   const [events, setEvents] = useState<EventRecord[]>([]);
@@ -92,9 +93,9 @@ export default function ExploreScreen() {
   // Before 17:00 the first tab covers the whole day, so it reads "Today".
   const early = now ? now.getHours() < 17 : false;
   const tabs = WHEN.map((w) =>
-    w.id === "tonight" && early ? { ...w, label: "Today", phrase: "today" } : w,
+    w.id === "tonight" && early ? { ...w, label: "Today", title: "Today", phrase: "today" } : w,
   );
-  const phrase = tabs.find((w) => w.id === filters.when)?.phrase || "coming up";
+  const { title, phrase } = tabs.find((w) => w.id === filters.when) || tabs[0];
   const vibe = EXPLORE_VIBES.find((v) => v.id === filters.vibe);
   const inPanel = panelCount(filters);
   const query = filters.query.trim();
@@ -147,7 +148,9 @@ export default function ExploreScreen() {
         <SiteNav showSearch={false} />
       </div>
       <div className="eventloop-content explore-content ex">
-        <h1 className="sr-only">Events in Madrid</h1>
+        <h1 className="ex-title">
+          {title} in <span>Madrid</span>
+        </h1>
         <div className="ex-when" role="group" aria-label="When">
           {tabs.map((w) => (
             <button
@@ -160,9 +163,6 @@ export default function ExploreScreen() {
             </button>
           ))}
         </div>
-        <p className="ex-city" aria-hidden="true">
-          in <span>Madrid</span>
-        </p>
 
         <div className="ex-controls">
           <form className="ex-search" role="search" onSubmit={(e) => e.preventDefault()}>
@@ -177,28 +177,31 @@ export default function ExploreScreen() {
               onChange={(e) => change({ query: e.target.value })}
             />
           </form>
-          <div className="ex-vibes" role="group" aria-label="Vibe">
-            {EXPLORE_VIBES.map((v) => (
-              <button
-                key={v.id}
-                type="button"
-                className="ex-chip"
-                aria-pressed={filters.vibe === v.id}
-                onClick={() => change({ vibe: filters.vibe === v.id ? "" : v.id })}
-              >
-                {v.label}
-              </button>
-            ))}
-          </div>
           <button
             type="button"
-            className="ex-chip ex-filters"
+            className="ex-filters"
             aria-haspopup="dialog"
             onClick={() => setPanelOpen(true)}
           >
             <SlidersHorizontal aria-hidden="true" />
             Filters{inPanel > 0 && ` · ${inPanel}`}
           </button>
+        </div>
+        <div className="ex-vibes" role="group" aria-labelledby="vibe-label">
+          <span id="vibe-label" className="ex-vibes__label">
+            Vibe
+          </span>
+          {EXPLORE_VIBES.map((v) => (
+            <button
+              key={v.id}
+              type="button"
+              className="ex-chip"
+              aria-pressed={filters.vibe === v.id}
+              onClick={() => change({ vibe: filters.vibe === v.id ? "" : v.id })}
+            >
+              {v.label}
+            </button>
+          ))}
         </div>
 
         {loaded && (
@@ -239,19 +242,6 @@ export default function ExploreScreen() {
                 />
               ))}
             </div>
-            {/* Events on other weekdays have no tab of their own; this is the way to them. */}
-            {results.length > 0 && filters.when !== "all" && (
-              <button
-                type="button"
-                className="ex-more"
-                onClick={() => {
-                  change({ when: "all" });
-                  window.scrollTo({ top: 0, behavior: "instant" });
-                }}
-              >
-                See everything coming up
-              </button>
-            )}
           </section>
         )}
       </div>

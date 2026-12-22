@@ -43,16 +43,11 @@
 
 .el-card__media {
   position: relative;
-  aspect-ratio: var(--card-media-ratio);
+  aspect-ratio: var(--card-photo-ratio);
   overflow: hidden;
   border-radius: calc(var(--radius-card) - 1px) calc(var(--radius-card) - 1px) 0
     0;
   background: var(--photo-placeholder);
-}
-@media (max-width: 720px) {
-  .el-card__media {
-    aspect-ratio: var(--card-media-ratio-mobile);
-  }
 }
 .el-card__media img {
   display: block;
