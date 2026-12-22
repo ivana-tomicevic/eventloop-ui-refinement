@@ -22,8 +22,11 @@
   border-radius: var(--radius-photo);
   background: var(--color-surface);
 }
-.el-strip__when {
+.el-strip__label {
+  display: inline-flex;
   flex: none;
+  align-items: center;
+  gap: var(--space-1);
   padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-pill);
   background: var(--color-live); /* ochre = time */
@@ -32,29 +35,41 @@
   font-weight: var(--font-weight-semibold);
   white-space: nowrap;
 }
+.el-strip__label svg {
+  width: 14px;
+  height: 14px;
+}
 .el-strip a {
   display: flex;
   flex: 1;
-  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-1) var(--space-3);
+  gap: var(--space-4);
   min-width: 0;
-  min-height: var(--tap-min);
-  padding: var(--space-2) 0 var(--space-2) var(--space-3);
+  padding: var(--space-3) 0 var(--space-3) var(--space-4);
   border-radius: inherit;
   color: var(--color-text);
-  font-size: var(--text-section-label);
   text-decoration: none;
 }
-.el-strip strong {
-  font-weight: var(--font-weight-semibold);
+.el-strip__text {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-meta);
+  line-height: 1.35;
 }
-.el-strip a:hover strong {
+.el-strip strong {
+  color: var(--color-text);
+  font-size: var(--text-input);
+  font-weight: var(--font-weight-bold);
+}
+.el-strip__view {
+  flex: none;
+  font-size: var(--text-section-label);
+  font-weight: var(--font-weight-semibold);
   text-decoration: underline;
   text-underline-offset: 4px;
-}
-.el-strip__place {
-  color: var(--color-text-muted);
 }
 .el-strip button {
   display: grid;
@@ -77,14 +92,18 @@
   height: var(--icon-md);
 }
 
+/* Phones: the label on its own line, and the whole strip is the link */
 @media (max-width: 720px) {
-  /* The reason goes on a second line under the title */
-  .el-strip a {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
+  .el-strip {
+    align-items: flex-start;
   }
-  .el-strip__when {
-    grid-row: span 2;
+  .el-strip a {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+  .el-strip__view {
+    display: none;
   }
 }
 /* Signed out on phones the links are hidden (onboarding.css), so Saved is an icon */

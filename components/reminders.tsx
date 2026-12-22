@@ -1,8 +1,9 @@
 "use client";
 import { useEffect, useState } from "react";
-import { X } from "lucide-react";
+import { Bell, X } from "lucide-react";
 import { readBookings } from "./booking";
 import {
+  eventDate,
   eventTiming,
   formatDuration,
   getEvents,
@@ -63,8 +64,6 @@ function useReminders() {
   return list;
 }
 
-const startsIn = (r: Reminder) => `In ${formatDuration(r.minutes)}`;
-
 /** True while a saved event starts within three hours: the dot on "Saved" in the navbar. */
 export const useSavedSoon = () => useReminders().some((r) => r.saved && r.minutes <= SOON_MIN);
 
@@ -84,6 +83,17 @@ export function ReminderStrip() {
   useEffect(() => setHidden(readHidden()), []);
   const next = list.find((r) => r.minutes <= SOON_MIN && !hidden.includes(String(r.event.id)));
   if (!next) return null;
+  const { event } = next;
+  /** Booked as "I'm coming alone": where the host waits. Otherwise when and where. */
+  const details =
+    next.meet ||
+    [
+      eventDate(event).split(" · ").pop(),
+      event.online ? "Online" : event.venue || event.location || event.neighbourhood,
+      next.booked ? "You're going" : "You saved this",
+    ]
+      .filter(Boolean)
+      .join(" · ");
   const hide = () => {
     // Closing means "not now": the others that start soon don't take its place, Saved and Tickets still have them.
     const ids = [...readHidden(), ...list.filter((r) => r.minutes <= SOON_MIN).map((r) => String(r.event.id))];
@@ -95,11 +105,17 @@ export function ReminderStrip() {
   return (
     <aside className="el-strip" aria-label="Reminder">
       <a href={`/events/${next.event.id}`}>
-        <span className="el-strip__when">{startsIn(next)}</span>
-        <strong>{next.event.title}</strong>
-        <span className="el-strip__place">
-          {next.meet || (next.booked ? "You're going" : "You saved this")}
+        <span className="el-strip__label">
+          <Bell aria-hidden="true" />
+          Reminder
         </span>
+        <span className="el-strip__text">
+          <strong>
+            {next.event.title} starts in {formatDuration(next.minutes)}
+          </strong>
+          <span>{details}</span>
+        </span>
+        <span className="el-strip__view">View event</span>
       </a>
       <button type="button" aria-label={`Hide the reminder for ${next.event.title}`} onClick={hide}>
         <X aria-hidden="true" />
