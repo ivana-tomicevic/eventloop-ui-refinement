@@ -25,6 +25,7 @@ import {
   eventDays,
   filterEvents,
   isDay,
+  onOtherDays,
   panelCount,
   readFilters,
   whereOptions,
@@ -102,6 +103,8 @@ export default function ExploreScreen() {
   const clock = useMemo(() => now || new Date(0), [now]);
   const events = useMemo(() => all.filter((e) => !isPastForExplore(e, clock)), [all, clock]);
   const results = useMemo(() => filterEvents(events, filters, clock), [events, filters, clock]);
+  /** Only while searching: what fits on the days that aren't picked, in a list of its own. */
+  const others = useMemo(() => onOtherDays(events, filters, clock), [events, filters, clock]);
   const places = useMemo(() => whereOptions(events, filters, clock), [events, filters, clock]);
   const resultsWith = (next: Partial<ExploreFilters>) =>
     filterEvents(events, { ...filters, ...next }, clock).length;
@@ -176,11 +179,11 @@ export default function ExploreScreen() {
       ? { title: "Nothing matches all of that.", label: "Clear all", go: clearAll }
       : { title: "Nothing on right now. New events drop every week." };
   };
-  const card = (e: EventRecord) => (
+  const card = (e: EventRecord, timeOnly: boolean) => (
     <EventCard
       key={e.id}
       event={e}
-      timeOnly={oneDay}
+      timeOnly={timeOnly}
       saved={saved.includes(String(e.id))}
       onSave={(id) => setSaved(toggleSave(id))}
     />
@@ -209,7 +212,7 @@ export default function ExploreScreen() {
       </label>
     </form>
   );
-  const empty = loaded && !results.length ? wayOut() : null;
+  const empty = loaded && !results.length && !others.length ? wayOut() : null;
 
   return (
     <main className="eventloop-shell">
@@ -270,12 +273,14 @@ export default function ExploreScreen() {
 
         {loaded && (
           <section aria-labelledby="results-title">
-            {rest.length > 0 && (
+            {(rest.length > 0 || others.length > 0) && (
               <div className="ex-summary">
                 <h2 id="results-title" aria-live="polite">
                   {alone.length > 0
                     ? `Also ${phrase} in Madrid`
-                    : `${rest.length} ${rest.length === 1 ? "event" : "events"} ${phrase}`}
+                    : rest.length > 0
+                      ? `${rest.length} ${rest.length === 1 ? "event" : "events"} ${phrase}`
+                      : `Nothing ${phrase}`}
                   {active.length > 0 && <span> · {active.join(" · ")}</span>}
                 </h2>
                 {active.length > 0 ? (
@@ -298,8 +303,19 @@ export default function ExploreScreen() {
               </div>
             )}
             <div className="el-grid">
-              {rest.map(card)}
+              {rest.map((e) => card(e, oneDay))}
             </div>
+          </section>
+        )}
+        {others.length > 0 && (
+          <section className="ex-others" aria-labelledby="others-title">
+            <div className="ex-summary">
+              <h2 id="others-title">On other days</h2>
+              <p>
+                {others.length} {others.length === 1 ? "event" : "events"}
+              </p>
+            </div>
+            <div className="el-grid">{others.map((e) => card(e, false))}</div>
           </section>
         )}
       </div>
@@ -310,7 +326,7 @@ export default function ExploreScreen() {
         onChange={change}
         onClear={() => change(PANEL_OFF)}
         places={places}
-        count={results.length}
+        count={results.length + others.length}
       />
       <SiteFooter />
     </main>
