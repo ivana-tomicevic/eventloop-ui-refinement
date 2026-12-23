@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
-import { findEvent, eventPriceValue, type EventRecord } from "./event-data";
-import { BookingPage, BookingEmpty, MAX_TICKETS, Payment } from "./booking";
+import { canBook, findEvent, eventPriceValue, type EventRecord } from "./event-data";
+import { BookingPage, BookingEmpty, maxTickets, Payment } from "./booking";
 import { requireAccount } from "./auth";
 
 /** /checkout/payment?event=ID&tickets=N: simulated card payment for a paid event. */
@@ -30,7 +30,7 @@ export default function PaymentPage() {
     );
   const { event, tickets, alone } = state;
   const price = event ? eventPriceValue(event) : null;
-  if (!event || !price || tickets < 1 || tickets > MAX_TICKETS)
+  if (!event || !price || !canBook(event) || tickets < 1 || tickets > maxTickets(event))
     return (
       <BookingEmpty
         title="Nothing to pay for yet."

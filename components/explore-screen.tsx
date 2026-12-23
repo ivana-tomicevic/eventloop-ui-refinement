@@ -56,7 +56,7 @@ const names = (list: string[]) =>
  * events, soonest first. Everything else lives in the Filters panel.
  */
 export default function ExploreScreen() {
-  const [events, setEvents] = useState<EventRecord[]>([]);
+  const [all, setEvents] = useState<EventRecord[]>([]);
   /** False until localStorage and the URL are read, so the server render shows no results and no empty state. */
   const [loaded, setLoaded] = useState(false);
   const [now, setNow] = useState<Date | null>(null);
@@ -83,6 +83,11 @@ export default function ExploreScreen() {
     setSaved(getSavedIds());
     setLoaded(true);
   }, []);
+  // An open page keeps up with the evening: "In 20 min" counts down and what is over leaves.
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 60_000);
+    return () => clearInterval(timer);
+  }, []);
   // The filters live in the address, so Back from an event returns to the same list.
   useEffect(() => {
     if (loaded)
@@ -94,7 +99,8 @@ export default function ExploreScreen() {
     [],
   );
   const closePanel = useCallback(() => setPanelOpen(false), []);
-  const clock = now || new Date(0);
+  const clock = useMemo(() => now || new Date(0), [now]);
+  const events = useMemo(() => all.filter((e) => !isPastForExplore(e, clock)), [all, clock]);
   const results = useMemo(() => filterEvents(events, filters, clock), [events, filters, clock]);
   const places = useMemo(() => whereOptions(events, filters, clock), [events, filters, clock]);
   const resultsWith = (next: Partial<ExploreFilters>) =>

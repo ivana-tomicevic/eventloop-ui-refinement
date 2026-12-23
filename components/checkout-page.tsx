@@ -4,6 +4,7 @@ import {
   findEvent,
   eventPriceValue,
   isFree,
+  canBook,
   type EventRecord,
 } from "./event-data";
 import { BookingPage, BookingEmpty, FreeJoin, PaidCheckout } from "./booking";
@@ -42,6 +43,15 @@ export default function CheckoutPage() {
         text="It may have ended or moved. Plenty more is on."
         href="/"
         label="Back to Explore"
+      />
+    );
+  if (!canBook(event))
+    return (
+      <BookingEmpty
+        title="Booking is closed."
+        text="It has started, it's full, or the host took it down."
+        href="/"
+        label="Find another event"
       />
     );
   if (isFree(event)) return <FreeJoin event={event} />;

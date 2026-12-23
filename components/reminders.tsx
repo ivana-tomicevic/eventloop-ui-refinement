@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { Bell, X } from "lucide-react";
-import { readBookings } from "./booking";
+import { readMyBookings } from "./booking";
 import {
   eventDate,
   eventTiming,
@@ -26,7 +26,7 @@ const SOON_MIN = 180;
 const HIDDEN_KEY = "eventloop-reminder-hidden"; // ids of the strips that were closed
 
 function readReminders(now = new Date()): Reminder[] {
-  const booked = new Map(readBookings().map((b) => [b.eventId, b]));
+  const booked = new Map(readMyBookings().map((b) => [b.eventId, b]));
   const saved = getSavedIds();
   const ids = new Set([...booked.keys(), ...saved]);
   return getEvents()
