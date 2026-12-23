@@ -3,10 +3,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { MoreHorizontal, Pencil, X } from "lucide-react";
 import OrganizerNav from "./organizer-nav";
 import EventCard from "./event-card";
-import { readBookings } from "./booking";
+import { cancelEventBookings, readBookings } from "./booking";
 import { isMine } from "./host";
 import { useDismiss } from "./use-dismiss";
 import {
+  eventTiming,
   formatPrice,
   getEvents,
   saveEvent,
@@ -87,8 +88,8 @@ export default function MyEventsPage() {
     for (const b of readBookings()) {
       if (!ids.has(b.eventId)) continue;
       const s = (next[b.eventId] ||= { tickets: 0, revenue: 0 });
-      s.tickets += b.tickets;
-      s.revenue += b.total;
+      if (!b.cancelled) s.tickets += b.tickets;
+      s.revenue += b.total - (b.cancelled?.refund ?? 0);
     }
     setSales(next);
   };
@@ -128,7 +129,14 @@ export default function MyEventsPage() {
       setNotice(STORAGE_FULL);
       return;
     }
-    setNotice(`${event.title} was deleted.`);
+    // Deleting an event that hasn't started cancels it for everyone who booked.
+    const sold = sales[String(event.id)];
+    if (sold?.tickets && eventTiming(event).state === "upcoming") {
+      cancelEventBookings(String(event.id));
+      setNotice(
+        `${event.title} was deleted. ${sold.revenue ? "Everyone who booked gets a full refund." : "Everyone's tickets are cancelled."}`,
+      );
+    } else setNotice(`${event.title} was deleted.`);
     load();
   };
 
@@ -217,27 +225,34 @@ export default function MyEventsPage() {
                     <EventCard
                       event={event}
                       note={
-                        s
+                        s && (s.tickets || s.revenue)
                           ? `${s.tickets} ${s.tickets === 1 ? "ticket" : "tickets"}${s.revenue ? ` · ${formatPrice(s.revenue)}` : ""}`
                           : "No tickets sold yet"
                       }
                       actions={
                         <>
-                          <span
-                            className={
-                              "el-org__status" +
-                              (draft ? " el-org__status--draft" : "")
-                            }
-                          >
-                            {draft ? "Draft" : "Published"}
-                          </span>
+                          {/* The question needs the whole row */}
+                          {confirmDelete !== id && (
+                            <span
+                              className={
+                                "el-org__status" +
+                                (draft ? " el-org__status--draft" : "")
+                              }
+                            >
+                              {draft ? "Draft" : "Published"}
+                            </span>
+                          )}
                           {confirmDelete === id ? (
                             <div
                               className="el-org__actions"
                               role="group"
                               aria-label={`Delete ${event.title}?`}
                             >
-                              <span className="el-org__ask">Delete?</span>
+                              <span className="el-org__ask">
+                                {s?.tickets && eventTiming(event).state === "upcoming"
+                                  ? `Delete and cancel ${s.tickets} ${s.tickets === 1 ? "ticket" : "tickets"}?`
+                                  : "Delete?"}
+                              </span>
                               <button
                                 type="button"
                                 className="el-org__btn el-org__btn--danger"

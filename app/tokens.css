@@ -386,6 +386,7 @@
   --text-hero-mobile: 32px;
   --when-inset: clamp(6px, 2.6vw, 16px); /* phones: around each day, so four fit from 320px */
   --filter-panel-width: 440px;
+  --cancel-width: 420px; /* "Cancel your ticket?" */
   --calendar-width: 340px;
   --nav-control-height: 40px; /* search and Sign up in the navbar */
   --nav-search-width: 280px;

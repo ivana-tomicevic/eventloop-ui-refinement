@@ -1,4 +1,4 @@
-import type { EventRecord } from "./event-data";
+import { goingCount, type EventRecord } from "./event-data";
 
 /** Made-up initials for the demo: there are no pictures of the people who go. */
 const INITIALS = ["M", "L", "A", "J", "S", "C", "P", "I", "D", "N", "E", "R"];
@@ -17,7 +17,7 @@ export default function Going({ event }: { event: EventRecord }) {
           <span key={i}>{INITIALS[(first + i * 4 + i) % INITIALS.length]}</span>
         ))}
       </span>
-      {event.sold} going
+      {goingCount(event)} going
     </span>
   );
 }

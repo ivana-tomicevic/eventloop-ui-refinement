@@ -82,8 +82,14 @@ export function meetUp(event:EventRecord):{at:Date;time:string;spot:string}|null
   const spot=said?said.charAt(0).toLowerCase()+said.slice(1):'at the entrance'
   return{at,time:at.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),spot:/^(at|by|in|on|next to|under|near|outside|inside|behind|in front of|opposite) /.test(spot)?spot:`at ${spot}`}
 }
+/** Every booking made in this browser (components/booking.tsx). */
+export const TICKETS_KEY='eventloop-demo-tickets'
+/** Tickets booked in this browser that weren't cancelled. They come on top of the demo's `sold`, so a cancelled spot is free again. */
+function bookedHere(event:EventRecord){try{const list=JSON.parse(localStorage.getItem(TICKETS_KEY)||'[]');return Array.isArray(list)?list.filter(b=>String(b?.eventId)===String(event.id)&&!b.cancelled).reduce((n,b)=>n+(Number(b.tickets)||1),0):0}catch{return 0}}
+/** How many people go, or 0 when nobody is counted. */
+export const goingCount=(event:EventRecord)=>event.sold?event.sold+bookedHere(event):0;
 /** Spots left, only when the event has a limit and we know how many are gone. */
-export const spotsLeft=(event:EventRecord)=>event.capacity&&event.sold!==undefined?Math.max(0,event.capacity-event.sold):null;
+export const spotsLeft=(event:EventRecord)=>event.capacity&&event.sold!==undefined?Math.max(0,event.capacity-event.sold-bookedHere(event)):null;
 /** Published, not started and not full: the only events that can be booked. A shared or old link gets the same answer as the event page. */
 export const canBook=(event:EventRecord)=>event.status!=='Draft'&&eventTiming(event).state==='upcoming'&&spotsLeft(event)!==0;
 export const bookingLabel=(event:EventRecord)=>spotsLeft(event)===0?'Sold out':'Grab a spot';
@@ -97,6 +103,8 @@ export function readSavedEvents():EventRecord[]{try{const data=JSON.parse(localS
 /** Adds or replaces an event (by id) in localStorage. Works for demo events too: the saved copy wins.
  *  Returns false when the browser refuses the write (storage full, private mode). */
 export function saveEvent(event:EventRecord):boolean{const rest=readSavedEvents().filter(e=>String(e.id)!==String(event.id));try{localStorage.setItem('eventloop-events',JSON.stringify([event,...rest]));return true}catch{return false}}
+/** Like findEvent, but also finds one its host deleted: a ticket for it still has to say what happened. */
+export function findTicketEvent(id:string|number){return findEvent(id)??readSavedEvents().find(e=>String(e.id)===String(id))}
 /** The event with this id, or undefined (no fallback). */
 export function findEvent(id:string|number){return getEvents().find(e=>String(e.id)===String(id))}
 export function getEvent(id:string|number){return getEvents().find(e=>String(e.id)===String(id))||demoEvents[0]}
