@@ -15,7 +15,7 @@
  */
 @theme static {
   /* Surfaces */
-  --color-page: #f5f5f7; /* light neutral grey: every screen */
+  --color-page: #f7f7f5; /* TRY: a grain warmer than #f5f5f7 */
   --color-surface: #ffffff; /* cards, header, inputs */
   /* Every screen, the Explore hero included: one flat colour, no gradient. */
   --page-background: var(--color-page);
