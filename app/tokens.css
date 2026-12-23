@@ -15,9 +15,9 @@
  */
 @theme static {
   /* Surfaces */
-  --color-page: #f9f9f7; /* a barely warm off-white: every screen */
+  --color-page: #f5f5f7; /* a barely warm off-white: every screen */
   --color-surface: #ffffff; /* cards, header, inputs */
-  --color-chip-fill: #f3e9e6; /* days, vibes, Filters, search and Sign up: the palest dusty rose, not grey */
+  --color-chip-fill: #e4ecf5; /* days, vibes, Filters, search and Sign up: the palest dusty rose, not grey */
   /* Every screen, the Explore hero included: one flat colour, no gradient. */
   --page-background: var(--color-page);
 
@@ -56,23 +56,23 @@
 
   /* Text */
   --color-text: #1d1d1f;
-  --color-text-muted: #646360; /* grey */
+  --color-text-muted: #5f6066; /* grey */
   /* Explore section headers: the title, and the sub line + "Show all" */
   --color-title: #1d1d1f;
-  --color-subtitle: #646360;
-  --color-text-secondary: #646360; /* nav links, unselected segments, category icons */
+  --color-subtitle: #5f6066;
+  --color-text-secondary: #5f6066; /* nav links, unselected segments, category icons */
 
   /* Borders: neutral hairlines */
-  --color-border: #e4e3df; /* hairlines: dividers, card and section lines */
-  --color-border-strong: #d3d2cd; /* inputs, secondary buttons */
+  --color-border: #e3e3e8; /* hairlines: dividers, card and section lines */
+  --color-border-strong: #d2d2d7; /* inputs, secondary buttons */
 
   /* Brand = ink: primary buttons, active items outside Explore */
   --color-brand: #1d1d1f;
   --color-brand-hover: #3a3a3d;
   /* Plum: letters on rose and mustard */
-  --color-plum: #4b1922;
-  --color-brand-soft: #e4e3de; /* selected chips/hover; pair with an ink border when selected */
-  --color-hover-warm: #e4e3de; /* hover fill for ghost buttons */
+  --color-plum: #23404f;
+  --color-brand-soft: #dbe5f0; /* selected chips/hover; pair with an ink border when selected */
+  --color-hover-warm: #dbe5f0; /* hover fill for ghost buttons */
   --color-on-brand: #ffffff;
   --color-on-photo: #ffffff; /* text over a darkened photo */
 
@@ -84,7 +84,7 @@
 
   /* Bordeaux, the signature: the line under the picked day, switches, the dot on Saved,
      the "Reminder" pill and the focus ring. Never a normal button */
-  --color-picked: #7a2038;
+  --color-picked: #35566f;
   --color-on-picked: #ffffff; /* 10:1 */
 
   /* Form errors (text, 5.1:1 on surface) */
@@ -92,9 +92,9 @@
   --color-error-border: #e5484d; /* input border in the error state (non-text) */
 
   /* Input fields: filled at rest, white with a muted border on focus */
-  --color-field: #f3f3f0;
-  --color-field-sheet: #f3f3f0; /* the same, where a screen changes --color-field */
-  --color-field-hover: #ecebe7;
+  --color-field: #eeeff3;
+  --color-field-sheet: #eeeff3; /* the same, where a screen changes --color-field */
+  --color-field-hover: #e6e8ee;
 
   /* Modal backdrop */
   --color-scrim: rgb(29 29 31 / 0.4);
@@ -107,16 +107,16 @@
   --color-chip-time: var(--color-surface);
   --color-hot: var(--color-chip-time);
   /* Mustard: ONLY time, i.e. "In 20 min". Always a background with plum text. */
-  --color-live: #e2b566;
+  --color-live: #f1e3a6;
   --color-on-live: var(--color-plum); /* white would be 1.9:1 */
   /* Dusty rose: a pressed vibe or filter, and people, i.e. the "Host introduces you" tag, the host and the meet-up box. Ink text */
-  --color-solo: #c39c97;
+  --color-solo: #f4c2a7;
   --color-on-solo: var(--color-plum);
   /* The three "17 going" circles */
-  --going-face-1: #d6b8b3;
-  --going-face-2: #b98f8a;
-  --going-face-3: #875257;
-  --color-solo-soft: #ebdcd8; /* the same rose on large areas */
+  --going-face-1: #f4c2a7;
+  --going-face-2: #b4c6dc;
+  --going-face-3: #54738b;
+  --color-solo-soft: #fae3d6; /* the same rose on large areas */
   --color-switch-off: #8b8a8e;
 
   /* Explore header tints (135deg gradient a -> b): neutral for "any vibe", then one pair per vibe.
