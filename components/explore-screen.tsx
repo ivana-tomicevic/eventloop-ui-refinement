@@ -51,10 +51,9 @@ const names = (list: string[]) =>
   list.length < 2 ? list.join("") : `${list.slice(0, -1).join(", ")} or ${list.at(-1)}`;
 
 /**
- * Explore. The days are the headline: the picked one is black, the others grey, and "Pick a date"
- * sits on the right. The search is in the navbar. Then five vibes and Filters, the evenings where the
- * host introduces the people who come alone, and the other events, soonest first. Everything else
- * lives in the Filters panel.
+ * Explore. The search is in the navbar. One row holds the days with "Pick a date", five vibes and
+ * Filters. Then the evenings where the host introduces the people who come alone, and the other
+ * events, soonest first. Everything else lives in the Filters panel.
  */
 export default function ExploreScreen() {
   const [events, setEvents] = useState<EventRecord[]>([]);
@@ -211,8 +210,9 @@ export default function ExploreScreen() {
       </div>
       <div className="eventloop-content explore-content ex">
         <ReminderStrip />
-        <div className="ex-top">
-          <h1 className="sr-only">{title} in Madrid</h1>
+        <h1 className="sr-only">{title} in Madrid</h1>
+        {/* One row: when, vibes, Filters. Phones: when on its own line, the rest scrolls sideways. */}
+        <div className="ex-bar">
           <div className="ex-when" role="group" aria-label="When">
             {tabs.map((w) => (
               <button
@@ -225,36 +225,32 @@ export default function ExploreScreen() {
                 {w.label}
               </button>
             ))}
+            <DatePicker value={day || (filters.when === "all" ? "all" : "")} days={days} onPick={pickDay} />
           </div>
-          <DatePicker value={day || (filters.when === "all" ? "all" : "")} days={days} onPick={pickDay} />
-        </div>
-
-        <div className="ex-controls">
-          <div className="ex-vibes" role="group" aria-labelledby="vibe-label">
-            <span id="vibe-label" className="ex-vibes__label">
-              Vibe
-            </span>
-            {EXPLORE_VIBES.map((v) => (
-              <button
-                key={v.id}
-                type="button"
-                className="ex-chip"
-                aria-pressed={filters.vibe === v.id}
-                onClick={() => change({ vibe: filters.vibe === v.id ? "" : v.id })}
-              >
-                {v.label}
-              </button>
-            ))}
+          <div className="ex-controls">
+            <div className="ex-vibes" role="group" aria-label="Vibe">
+              {EXPLORE_VIBES.map((v) => (
+                <button
+                  key={v.id}
+                  type="button"
+                  className="ex-chip"
+                  aria-pressed={filters.vibe === v.id}
+                  onClick={() => change({ vibe: filters.vibe === v.id ? "" : v.id })}
+                >
+                  {v.label}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              className="ex-filters"
+              aria-haspopup="dialog"
+              onClick={() => setPanelOpen(true)}
+            >
+              <SlidersHorizontal aria-hidden="true" />
+              Filters{inPanel > 0 && ` · ${inPanel}`}
+            </button>
           </div>
-          <button
-            type="button"
-            className="ex-filters"
-            aria-haspopup="dialog"
-            onClick={() => setPanelOpen(true)}
-          >
-            <SlidersHorizontal aria-hidden="true" />
-            Filters{inPanel > 0 && ` · ${inPanel}`}
-          </button>
         </div>
 
         {alone.length > 0 && (

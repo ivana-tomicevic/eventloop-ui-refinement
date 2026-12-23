@@ -61,7 +61,6 @@
   --color-title: #1d1d1f;
   --color-subtitle: #646360;
   --color-text-secondary: #646360; /* nav links, unselected segments, category icons */
-  --color-text-quiet: #85847f; /* the days that are not picked: large text only (3.5:1) */
 
   /* Borders: neutral hairlines */
   --color-border: #e4e3df; /* hairlines: dividers, card and section lines */
@@ -269,6 +268,8 @@
   /* Explore and Saved use almost the whole screen; the cap keeps four cards a row from growing huge */
   --wide-max-width: 1440px;
   --page-gutter: 24px;
+  --foot-text-width: 280px;
+  --foot-link-height: 36px;
   --page-padding: 32px var(--page-gutter) 56px;
   --page-gutter-mobile: 16px;
   --page-padding-mobile: 20px var(--page-gutter-mobile) 40px;
@@ -378,15 +379,15 @@
   /* Vibe in Explore's title ("for [any vibe]") and its panel ("What kind of night?") */
   /* Explore header: the title, and the tinted card it sits on once a vibe is picked */
   --text-hero: 52px;
-  --text-when: 40px; /* the days on Explore, its headline */
   --text-hero-mobile: 32px;
-  --text-when-mobile: clamp(16px, 5.6vw + 0.5px, 24px); /* three days and the calendar button on one line down to 320px */
-  --when-gap: clamp(8px, 3.4vw, 28px);
+  --when-inset: clamp(6px, 3vw, 16px); /* phones: around each day, so four fit from 320px */
   --filter-panel-width: 440px;
   --calendar-width: 340px;
   --nav-control-height: 40px; /* search and Sign up in the navbar */
   --nav-search-width: 280px;
   /* "No plus-one needed" */
+  --text-plus-title: 40px;
+  --text-plus-title-mobile: 24px;
   --text-plus-lead: 17px;
   --text-plus-event: 24px;
   --text-plus-event-mobile: 24px;

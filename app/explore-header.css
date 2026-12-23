@@ -1301,34 +1301,45 @@
   font-size: var(--text-body);
 }
 .el-foot__in {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-4) var(--space-7);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-7);
   max-width: var(--wide-max-width);
   margin: 0 auto;
-  padding: var(--space-6) var(--page-gutter);
+  padding: var(--space-7) var(--page-gutter) var(--space-5);
 }
-.el-foot p {
+.el-foot :is(h2, p) {
   margin: 0;
 }
-.el-foot__about strong {
-  display: block;
-  margin-bottom: var(--space-1);
-  color: var(--color-text);
-  font-weight: var(--font-weight-semibold);
+.el-foot__about > a {
+  font-size: var(--text-event-section);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--tracking-title);
+}
+.el-foot__about p {
+  max-width: var(--foot-text-width);
+  line-height: 1.5;
 }
 .el-foot nav {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--space-5);
+  gap: var(--space-8);
+}
+.el-foot nav > div {
+  display: grid;
+  align-content: start;
+}
+.el-foot h2 {
+  margin-bottom: var(--space-1);
+  font-size: var(--text-pill);
+  font-weight: var(--font-weight-regular);
 }
 .el-foot a {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  min-height: var(--tap-min);
+  width: fit-content;
+  min-height: var(--foot-link-height);
   color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
   text-decoration: none;
 }
 .el-foot a:hover {
@@ -1340,7 +1351,9 @@
   outline-offset: 2px;
 }
 .el-foot__demo {
-  width: 100%;
+  grid-column: 1 / -1;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
   font-size: var(--text-pill);
 }
 @media (max-width: 720px) {
@@ -1348,7 +1361,17 @@
     display: none; /* no room next to the links */
   }
   .el-foot__in {
-    padding: var(--space-5) var(--page-gutter-mobile);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    padding: var(--space-6) var(--page-gutter-mobile) var(--space-5);
+  }
+  .el-foot nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5) var(--space-4);
+  }
+  .el-foot a {
+    min-height: var(--tap-min);
   }
   /* Event page: the price pill floats over the end of the page */
   .event-details-page .el-foot__in {

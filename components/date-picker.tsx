@@ -65,7 +65,7 @@ export default function DatePicker({
       <button
         ref={button}
         type="button"
-        className="ex-chip ex-date__button"
+        className="ex-when__day ex-date__button"
         aria-label={value ? `${label}, pick another date` : label}
         aria-pressed={Boolean(value)}
         aria-expanded={open}

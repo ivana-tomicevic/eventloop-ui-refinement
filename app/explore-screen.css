@@ -2,42 +2,47 @@
 .eventloop-content.explore-content.ex {
   padding-top: var(--space-5);
 }
-.ex-top {
+/* ---------- One row: when, vibes, Filters ---------- */
+.ex-bar {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0 var(--space-3);
-  margin-bottom: var(--space-4);
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
 }
-
-/* ---------- The days are the headline: the picked one is black with a line, the others grey ---------- */
+/* The days are one soft pill with four choices; the picked one is white */
 .ex-when {
   display: flex;
-  gap: var(--when-gap);
+  flex: none;
+  padding: var(--segment-inset);
+  border-radius: var(--radius-pill);
+  background: var(--color-chip-fill);
 }
 .ex-when__day {
-  min-height: var(--tap-min);
-  padding: 0;
+  position: relative;
+  min-height: calc(var(--tap-min) - 2 * var(--segment-inset));
+  padding: 0 var(--space-4);
   border: 0;
+  border-radius: var(--radius-pill);
   background: none;
-  color: var(--color-text-quiet);
+  color: var(--color-text-muted);
   font: inherit;
-  font-size: var(--text-when);
-  font-weight: var(--font-weight-bold);
-  letter-spacing: var(--tracking-plus-title);
-  line-height: 1.2;
-  text-decoration: 3px underline transparent;
-  text-underline-offset: 8px;
+  font-size: var(--text-filter);
   white-space: nowrap;
   cursor: pointer;
+}
+/* The tap area is the full height of the pill */
+.ex-when__day::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--segment-inset)) 0;
 }
 .ex-when__day:hover {
   color: var(--color-text);
 }
 .ex-when__day[aria-pressed="true"] {
+  background: var(--color-surface);
   color: var(--color-text);
-  text-decoration-color: var(--color-picked);
+  font-weight: var(--font-weight-semibold);
 }
 
 /* "Pick a date": a small month calendar under its button */
@@ -181,23 +186,17 @@
 /* ---------- The vibes, with Filters at the end of the row ---------- */
 .ex-controls {
   display: flex;
+  flex: 1;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  margin-bottom: var(--space-6);
+  min-width: 0;
 }
 .ex-vibes {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
-}
-.ex-vibes__label {
-  flex: none;
-  margin-right: var(--space-3);
-  color: var(--color-text);
-  font-size: var(--text-filter);
-  font-weight: var(--font-weight-bold);
 }
 .ex-chip {
   display: inline-flex;
@@ -279,15 +278,15 @@
   margin: 0;
 }
 .ex-plus__intro h2 {
-  font-size: var(--text-event-section);
+  font-size: var(--text-plus-title);
   font-weight: var(--font-weight-heavy);
-  letter-spacing: var(--tracking-title);
-  line-height: 1.2;
+  letter-spacing: var(--tracking-plus-title);
+  line-height: 1.1;
 }
 .ex-plus__intro p {
-  margin-top: var(--space-1);
+  margin-top: var(--space-2);
   color: var(--color-text-muted);
-  font-size: var(--text-filter);
+  font-size: var(--text-plus-lead);
   line-height: 1.4;
   text-wrap: balance;
 }
@@ -650,7 +649,22 @@
   }
 }
 
+/* Not enough room for one row: the days get their own */
+@media (max-width: 1240px) {
+  .ex-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+  }
+  .ex-when {
+    align-self: flex-start;
+  }
+}
 @media (max-width: 720px) {
+  .ex-when {
+    align-self: stretch;
+  }
   .ex-plus {
     margin-bottom: var(--space-6);
   }
@@ -716,26 +730,24 @@
   .eventloop-content.explore-content.ex {
     padding-top: var(--space-4);
   }
-  .ex-top {
+  .ex-when {
     position: relative;
-    flex-wrap: nowrap;
-    margin-bottom: var(--space-3);
+    justify-content: space-between;
   }
   .ex-when__day {
-    font-size: var(--text-when-mobile);
-    text-underline-offset: 6px;
+    padding: 0 var(--when-inset);
   }
-  /* Only the icon, so days and date stay on one line; the results heading names the picked date */
   .ex-date {
     position: static;
   }
-  .ex-date__button {
-    justify-content: center;
-    width: var(--tap-min);
-    padding: 0;
+  .ex-plus__intro {
+    align-items: flex-end;
   }
-  .ex-date__button span {
-    display: none;
+  .ex-plus__intro h2 {
+    font-size: var(--text-plus-title-mobile);
+  }
+  .ex-plus__intro p {
+    font-size: var(--text-filter);
   }
   .ex-cal {
     width: 100%;
@@ -747,7 +759,7 @@
   .ex-controls {
     justify-content: flex-start;
     gap: var(--space-3);
-    margin: 0 calc(-1 * var(--page-gutter-mobile)) var(--space-5);
+    margin: 0 calc(-1 * var(--page-gutter-mobile));
     padding: var(--space-1) var(--page-gutter-mobile);
     overflow-x: auto;
     scrollbar-width: none;
@@ -773,5 +785,16 @@
   }
   .ex-panel__box {
     max-height: var(--sheet-max-height);
+  }
+}
+@media (max-width: 480px) {
+  .ex-date__button svg {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  .ex-when__day {
+    padding: 0 var(--space-1);
+    font-size: var(--text-pill);
   }
 }
