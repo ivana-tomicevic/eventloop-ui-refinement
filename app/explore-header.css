@@ -106,8 +106,8 @@
   width: var(--avatar-size);
   height: var(--avatar-size);
   border-radius: var(--radius-pill);
-  background: var(--color-solo);
-  color: var(--color-on-solo);
+  background: var(--going-face-2);
+  color: var(--color-text);
   font-size: var(--text-meta);
   font-weight: var(--font-weight-medium);
 }
