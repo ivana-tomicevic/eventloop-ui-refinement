@@ -12,7 +12,8 @@ import {
   formatPrice,
   type EventRecord,
 } from "./event-data";
-import { readBookings, ticketLabel, type Booking } from "./booking";
+import { authUrl, isSignedIn } from "./auth";
+import { readMyBookings, ticketLabel, type Booking } from "./booking";
 import { meetLine } from "./meet-up";
 import AddToCalendar from "./add-to-calendar";
 
@@ -23,7 +24,7 @@ export default function MyTickets() {
   >(null);
   useEffect(() => {
     setItems(
-      readBookings().flatMap((booking) => {
+      readMyBookings().flatMap((booking) => {
         const event = findEvent(booking.eventId);
         return event ? [{ booking, event }] : [];
       }),
@@ -39,11 +40,23 @@ export default function MyTickets() {
           <p className="el-details__loading">Loading…</p>
         ) : items.length === 0 ? (
           <div className="el-empty">
-            <h2>No tickets yet.</h2>
-            <p>Find something good and grab a spot.</p>
-            <a className="el-empty__cta" href="/">
-              Explore events
-            </a>
+            {isSignedIn() ? (
+              <>
+                <h2>No tickets yet.</h2>
+                <p>Find something good and grab a spot.</p>
+                <a className="el-empty__cta" href="/">
+                  Explore events
+                </a>
+              </>
+            ) : (
+              <>
+                <h2>Log in to see your tickets.</h2>
+                <p>They wait in the account you booked with.</p>
+                <a className="el-empty__cta" href={authUrl("/my-tickets", { mode: "login" })}>
+                  Log in
+                </a>
+              </>
+            )}
           </div>
         ) : (
           <ul className="el-tickets">

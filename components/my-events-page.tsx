@@ -196,6 +196,7 @@ export default function MyEventsPage() {
                 <dd>{revenue ? formatPrice(revenue) : "€0"}</dd>
               </div>
             </dl>
+            <h2 className="sr-only">All events</h2>
             <ul className="el-grid el-org__list">
               {events.map((event) => {
                 const id = String(event.id);

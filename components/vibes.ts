@@ -34,4 +34,5 @@ export const NEIGHBOURHOODS = [
   "Chueca",
   "Retiro",
   "Chamberí",
+  "Centro",
 ];

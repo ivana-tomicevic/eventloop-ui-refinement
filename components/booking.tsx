@@ -13,13 +13,14 @@ import OnboardingShell from "./onboarding-shell";
 import FieldError from "./field-error";
 import AddToCalendar from "./add-to-calendar";
 import { AloneChoice, MeetReminder } from "./meet-up";
-import { accountName, currentUserId } from "./auth";
+import { accountName, currentUserId, isSignedIn } from "./auth";
 import {
   eventDate,
   eventImage,
   eventImageAlt,
   eventLocation,
   formatPrice,
+  spotsLeft,
   type EventRecord,
 } from "./event-data";
 
@@ -31,6 +32,9 @@ import {
  */
 
 export const MAX_TICKETS = 4;
+/** Four per booking, or fewer when fewer spots are left. */
+export const maxTickets = (event: EventRecord) =>
+  Math.min(MAX_TICKETS, spotsLeft(event) ?? MAX_TICKETS);
 const ORDER_KEY = "eventloop-demo-order"; // last confirmed booking (confirmation page)
 const TICKETS_KEY = "eventloop-demo-tickets"; // all bookings in this browser (My Tickets)
 
@@ -42,6 +46,8 @@ export type Booking = {
   free: boolean;
   /** Came alone and wants the host to introduce them. Only the host would see it. */
   alone?: boolean;
+  /** Account that booked it. Bookings from before this field have none. */
+  ownerId?: string;
   confirmed: true;
 };
 
@@ -83,6 +89,7 @@ export function confirmBooking(
     total,
     free: total === 0,
     alone: alone && tickets === 1,
+    ownerId: currentUserId(),
     confirmed: true,
   };
   try {
@@ -101,12 +108,19 @@ export function readLastBooking(eventId: string): Booking | null {
   try {
     const b = JSON.parse(localStorage.getItem(ORDER_KEY) || "null");
     if (!b?.confirmed || String(b.eventId) !== eventId) return null;
-    return normalise(b);
+    const booking = normalise(b);
+    return isMyBooking(booking) ? booking : null;
   } catch {
     return null;
   }
 }
 
+/** Tickets belong to the signed-in account; signed out there are none to show. */
+const isMyBooking = (b: Booking) =>
+  isSignedIn() && (!b.ownerId || b.ownerId === currentUserId());
+export const readMyBookings = () => readBookings().filter(isMyBooking);
+
+/** Every booking in this browser, whoever made it (the organizer's sales). */
 export function readBookings(): Booking[] {
   try {
     const list = JSON.parse(localStorage.getItem(TICKETS_KEY) || "[]");
@@ -131,6 +145,7 @@ function normalise(raw: Record<string, unknown>): Booking {
     total,
     free: Boolean(raw.free) || total === 0,
     alone: raw.alone === true,
+    ownerId: raw.ownerId ? String(raw.ownerId) : undefined,
     confirmed: true,
   };
 }
@@ -217,9 +232,11 @@ function Stepper({
   value,
   onChange,
   hint,
+  max,
 }: {
   label: string;
   value: number;
+  max: number;
   onChange: (n: number) => void;
   hint?: string;
 }) {
@@ -246,8 +263,8 @@ function Stepper({
         <button
           type="button"
           aria-label={`One ${label.toLowerCase().replace(/s$/, "")} more`}
-          disabled={value >= MAX_TICKETS}
-          onClick={() => onChange(Math.min(MAX_TICKETS, value + 1))}
+          disabled={value >= max}
+          onClick={() => onChange(Math.min(max, value + 1))}
         >
           <Plus aria-hidden="true" />
         </button>
@@ -301,7 +318,7 @@ export function FreeJoin({ event }: { event: EventRecord }) {
       <p className="el-join__lead">It's free. Just pick how many.</p>
       <EventSummary event={event} />
       <form className="el-join__form" onSubmit={submit}>
-        <Stepper label="Spots" value={spots} onChange={setSpots} />
+        <Stepper label="Spots" value={spots} max={maxTickets(event)} onChange={setSpots} />
         <AloneChoice event={event} count={spots} checked={alone} onChange={setAlone} />
         <TicketHolder free />
         <Total total={0} />
@@ -332,7 +349,7 @@ export function PaidCheckout({
 }) {
   const [alone, setAlone] = useState(initialAlone);
   const [tickets, setTickets] = useState(
-    Math.min(MAX_TICKETS, Math.max(1, initialTickets)),
+    Math.min(maxTickets(event), Math.max(1, initialTickets)),
   );
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -351,6 +368,7 @@ export function PaidCheckout({
         <Stepper
           label="Tickets"
           value={tickets}
+          max={maxTickets(event)}
           onChange={setTickets}
           hint={`${formatPrice(unitPrice)} each`}
         />
@@ -385,6 +403,9 @@ function validateCard(card: string, expiry: string, cvc: string) {
   const month = Number(expiry.slice(0, 2));
   if (!/^\d{2}\/\d{2}$/.test(expiry) || month < 1 || month > 12)
     errors.expiry = "Use MM/YY.";
+  // A card is good until the end of its month.
+  else if (new Date(2000 + Number(expiry.slice(3)), month, 1) <= new Date())
+    errors.expiry = "This card has expired.";
   if (digits(cvc).length !== 3) errors.cvc = "3 digits, on the back.";
   return errors;
 }

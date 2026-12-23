@@ -41,7 +41,19 @@ export const LANGUAGES: { id: Language; label: string }[] = [
   { id: "spanish", label: "Spanish" },
 ];
 
-const hasMood = (e: EventRecord, id: string) => (e.moods || []).includes(id);
+/** Hosts don't pick a vibe in the form, so without mood tags the category gives the event one. */
+const CATEGORY_VIBE: Record<string, string> = {
+  music: "loud",
+  culture: "solo",
+  sports: "sweat",
+  nature: "fresh-air",
+  workshops: "solo",
+  learning: "solo",
+  social: "easy-to-talk",
+  food: "date-night",
+};
+const hasMood = (e: EventRecord, id: string) =>
+  e.moods ? e.moods.includes(id) : CATEGORY_VIBE[e.category || ""] === id;
 /** The vibes on Explore, picked with one tap. Every demo event has at least one.
     They read the mood tags of the events ("solo" is the old id for calm). */
 export const EXPLORE_VIBES: {
@@ -114,7 +126,7 @@ function matchesWhen(e: EventRecord, when: When, now: Date) {
 /* ---------- Search ---------- */
 /** Words that say nothing about the event, so "what to do in Madrid tonight" doesn't come back empty. */
 const FILLER = new Set(
-  "and the for with near some any event events activity activities what things thing something madrid tonight today getting going good new nice find want".split(" "),
+  "and the for with near some any event events activity activities what things thing something madrid tonight today getting going good new nice find want to do in at on is it my me we go of or be so up no de la el en".split(" "),
 );
 /** Everyday words -> what they mean here. "Eating" has to find food, "sport" has to find a run club. */
 const MEANS: { words: string[]; match: (e: EventRecord) => boolean }[] = [
@@ -131,11 +143,27 @@ const MEANS: { words: string[]; match: (e: EventRecord) => boolean }[] = [
   { words: ["club", "party", "dance", "dancing"], match: (e) => hasMood(e, "dance") },
   { words: ["art", "arts", "culture", "museum"], match: (e) => e.category === "culture" },
   { words: ["chill", "relax", "relaxed", "relaxing", "calm"], match: EXPLORE_VIBES[3].match },
+  { words: ["movie", "movies", "film", "films"], match: (e) => e.subcategory === "Cinema" },
+  { words: ["date", "romantic"], match: (e) => hasMood(e, "date-night") },
+  { words: ["outside", "outdoor", "outdoors"], match: (e) => hasMood(e, "fresh-air") },
+  { words: ["walk", "walking", "hike", "hiking"], match: (e) => e.category === "nature" },
+  { words: ["espanol", "castellano"], match: (e) => /spanish/i.test(e.language || "") },
   { words: ["free"], match: (e) => eventPriceValue(e) === 0 },
 ];
+/** Lower case and without accents: "malasana" finds Malasaña. */
+const plain = (text: string) =>
+  text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 /** Every meaningful word of the query has to fit the event ("chill jazz" = chill AND jazz). */
 export function matchesQuery(e: EventRecord, query: string) {
-  const text = [
+  // The name of a vibe means that vibe, not its separate words.
+  let asked = plain(query);
+  for (const v of EXPLORE_VIBES) {
+    const name = plain(v.label);
+    if (!asked.includes(name)) continue;
+    if (!v.match(e)) return false;
+    asked = asked.replaceAll(name, " ");
+  }
+  const text = plain([
     e.title,
     e.category,
     e.subcategory,
@@ -148,12 +176,10 @@ export function matchesQuery(e: EventRecord, query: string) {
     ...(e.tags || []),
   ]
     .filter(Boolean)
-    .join(" ")
-    .toLowerCase();
-  return query
-    .toLowerCase()
+    .join(" "));
+  return asked
     .split(/[^\p{L}\p{N}]+/u)
-    .filter((word) => word.length > 2 && !FILLER.has(word))
+    .filter((word) => word.length > 1 && !FILLER.has(word))
     .every(
       (word) =>
         text.includes(word) ||

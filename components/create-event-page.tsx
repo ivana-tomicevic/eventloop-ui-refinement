@@ -78,6 +78,8 @@ function validate(f: Form, publishing: boolean): Errors {
   else if (f.date < today()) e.date = "Pick today or a later date.";
   if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(f.time))
     e.time = "Use 24h time, like 20:30.";
+  else if (!e.date && new Date(`${f.date}T${f.time}`) <= new Date())
+    e.time = "That time has passed. Pick a later one.";
   if (!f.venue.trim()) e.venue = "Where is it happening?";
   if (!f.neighbourhood) e.neighbourhood = "Pick a neighbourhood.";
   if (!/^\d+([.,]\d{1,2})?$/.test(f.price.trim()))
@@ -256,7 +258,10 @@ export default function CreateEventPage() {
         </h1>
         <form className="el-create" onSubmit={submit("Published")} noValidate>
           {/* The card people see on Explore. The photo is added right on it, the rest fills in while you type. */}
-          <section className="el-create__card" aria-label="Your card on Explore">
+          <section className="el-create__card" aria-labelledby="create-card">
+            <h2 id="create-card" className="sr-only">
+              Your card on Explore
+            </h2>
             <div
               className={
                 "el-join__field el-create__photo" +

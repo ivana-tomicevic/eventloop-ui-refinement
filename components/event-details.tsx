@@ -20,7 +20,7 @@ import {
   type EventRecord,
 } from "./event-data";
 import { authUrl, isSignedIn, toggleSave } from "./auth";
-import { eventHost } from "./host";
+import { eventHost, isMine } from "./host";
 import { ComingAlone } from "./meet-up";
 import Going from "./going";
 
@@ -48,7 +48,9 @@ export default function EventDetails({ id }: { id: string }) {
   const [event, setEvent] = useState<EventRecord | null | undefined>();
   const [saved, setSaved] = useState(false);
   useEffect(() => {
-    const found = findEvent(id) ?? null;
+    const event = findEvent(id);
+    // Only its host can open a draft.
+    const found = event && (event.status !== "Draft" || isMine(event)) ? event : null;
     setEvent(found);
     if (found) setSaved(getSavedIds().includes(String(found.id)));
   }, [id]);
@@ -96,9 +98,11 @@ export default function EventDetails({ id }: { id: string }) {
   const entry = /^(free entry|ticket required)$/i.test(event.entry || "") ? "" : event.entry;
   const about = event.description || event.summary;
   const host = eventHost(event);
-  /** Started, over or full: the button stays in place but says why it can't be used. */
+  /** A draft, started, over or full: the button stays in place but says why it can't be used. */
   const closed =
-    timing.state === "ended"
+    event.status === "Draft"
+      ? "Not published yet"
+      : timing.state === "ended"
       ? "This event has ended"
       : timing.state === "started"
         ? "This event has started"
