@@ -6,8 +6,8 @@
  * and also generates utilities (bg-brand, text-text-muted, rounded-card, text-page-title, ...).
  *
  * Contrast (WCAG AA, 4.5:1 for text), checked:
- *   text        on page 15.5:1, on surface 16.8:1, on brand-soft 14.1:1, on solo-soft 12.6:1
- *   text-muted  on page 5.2:1, on surface 5.7:1, on brand-soft 4.8:1, not on live, solo or solo-soft
+ *   text        on page 16.8:1, on surface 16.8:1, on brand-soft 14.1:1, on solo-soft 12.6:1
+ *   text-muted  on page 6.6:1, on surface 5.7:1, on brand-soft 4.8:1, not on live, solo or solo-soft
  *   on-brand    on brand (ink) 16.8:1, on brand-hover 11.3:1
  *   cup-ink     on selected and reminder (salmon) 6.7:1, on solo (pale salmon) 9.3:1, on live 9:1
  *   free        on free-soft 5.6:1
@@ -15,9 +15,9 @@
  */
 @theme static {
   /* Surfaces */
-  --color-page: #f5f5f7; /* Apple white: every screen */
+  --color-page: #ffffff; /* pure white, like samsung.com: every screen */
   --color-surface: #ffffff; /* cards, header, inputs */
-  --color-chip-fill: #ffffff; /* days, vibes, Filters, search and Sign up */
+  --color-chip-fill: #f4f4f4; /* what lies on the page: search, Sign up, the reminder and the event bar */
   --color-selected: #f0bea8; /* the picked day, a pressed vibe or filter: salmon */
   --color-on-selected: var(--color-cup-ink);
   /* Every screen, the Explore hero included: one flat colour, no gradient. */
@@ -58,15 +58,15 @@
 
   /* Text */
   --color-text: #1d1d1f;
-  --color-text-muted: #5f6066; /* grey */
+  --color-text-muted: #5c5c5f; /* grey */
   /* Explore section headers: the title, and the sub line + "Show all" */
   --color-title: #1d1d1f;
   --color-subtitle: #5f6066;
   --color-text-secondary: #5f6066; /* nav links, unselected segments, category icons */
 
   /* Borders: neutral hairlines */
-  --color-border: #e3e3e8; /* hairlines: dividers, card and section lines */
-  --color-border-strong: #d2d2d7; /* inputs, secondary buttons */
+  --color-border: #e6e6e6; /* hairlines: dividers, card and section lines */
+  --color-border-strong: #d4d4d4; /* inputs, secondary buttons */
 
   /* Brand = ink: primary buttons, active items outside Explore */
   --color-brand: #1d1d1f;
@@ -91,9 +91,9 @@
   --color-error-border: #e5484d; /* input border in the error state (non-text) */
 
   /* Input fields: filled at rest, white with a muted border on focus */
-  --color-field: #eeeff3;
-  --color-field-sheet: #eeeff3; /* the same, where a screen changes --color-field */
-  --color-field-hover: #e6e8ee;
+  --color-field: #f4f4f4;
+  --color-field-sheet: #f4f4f4; /* the same, where a screen changes --color-field */
+  --color-field-hover: #ececec;
 
   /* Modal backdrop */
   --color-scrim: rgb(29 29 31 / 0.4);

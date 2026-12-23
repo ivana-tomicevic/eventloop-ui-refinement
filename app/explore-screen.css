@@ -9,13 +9,15 @@
   gap: var(--space-4);
   margin-bottom: var(--space-6);
 }
-/* The days are one soft pill with four choices; the picked one is salmon */
+/* The days are one outlined pill with four choices; the picked one is salmon */
 .ex-when {
   display: flex;
   flex: none;
-  padding: var(--segment-inset);
+  /* The outline is part of the inset, so the pill stays as tall as the vibes */
+  padding: calc(var(--segment-inset) - 1px);
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-pill);
-  background: var(--color-chip-fill);
+  background: var(--color-surface);
 }
 .ex-when__day {
   position: relative;
@@ -210,9 +212,9 @@
   gap: var(--vibe-icon-gap);
   min-height: var(--tap-min);
   padding: 0 var(--space-4);
-  border: 1px solid var(--color-chip-fill);
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-pill);
-  background: var(--color-chip-fill);
+  background: var(--color-surface);
   color: var(--color-text);
   font: inherit;
   font-size: var(--text-filter);
@@ -248,7 +250,7 @@
   padding: 0 var(--space-4);
   border: 1.5px solid var(--color-text);
   border-radius: var(--radius-pill);
-  background: var(--color-chip-fill);
+  background: var(--color-surface);
   color: var(--color-text);
   font: inherit;
   font-size: var(--text-filter);
