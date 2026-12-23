@@ -1,11 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import {
-  ArrowLeft,
-  Bookmark,
-  ExternalLink,
-} from "lucide-react";
+import { ArrowLeft, Bookmark } from "lucide-react";
 import SiteNav from "./site-nav";
 import {
   bookingLabel,
@@ -42,9 +38,9 @@ function backToExplore(e: React.MouseEvent) {
 }
 
 /**
- * Event page: the photo and the facts, joined like a ticket, then what makes it easy to show up alone:
- * the host meets you, what to expect, who hosts. Price and "Grab a spot" stay in view in a bar
- * that floats at the bottom. A line without data is left out. Styles: app/event-page.css.
+ * Event page: one large photo with the title on it, one bar with when, where, price and the button,
+ * then a short text and, next to it, what happens if you come alone. A line without data is left out.
+ * Styles: app/event-page.css.
  */
 export default function EventDetails({ id }: { id: string }) {
   // undefined = still reading localStorage, null = no event with this id
@@ -61,9 +57,7 @@ export default function EventDetails({ id }: { id: string }) {
       <main className="event-details-page">
         <SiteNav showSearch={false} />
         <div className="ev" aria-busy="true">
-          <div className="ev__ticket">
-            <div className="ev__photo" />
-          </div>
+          <div className="ev__hero" />
           <p className="el-details__loading">Loading…</p>
         </div>
       </main>
@@ -115,67 +109,24 @@ export default function EventDetails({ id }: { id: string }) {
     <main className="event-details-page">
       <SiteNav showSearch={false} />
       <article className="ev">
-        <a className="ev__back" href="/" onClick={backToExplore}>
-          <ArrowLeft aria-hidden="true" />
-          Explore
-        </a>
-        <div className="ev__main">
-          <header>
-            <h1>{event.title}</h1>
-            {host && (
-              <p className="ev__by">
-                Hosted by <strong>{host.name}</strong>
-                {event.soloFriendly && <span className="el-card__solo">Host introduces you</span>}
-              </p>
-            )}
-          </header>
-          {about && <p className="ev__about">{about}</p>}
-
-          {timing.state === "upcoming" && <ComingAlone event={event} />}
-
-          {event.plan && event.plan.length > 0 && (
-            <section aria-labelledby="plan-title">
-              <h2 id="plan-title">What to expect</h2>
-              <p className="ev__plan">{event.plan.map((line) => `${line}.`).join(" ")}</p>
-            </section>
-          )}
-
-          {host && (
-            <section aria-labelledby="host-title">
-              <h2 id="host-title">Your host</h2>
-              <div className="ev__host">
-                <span className="ev__avatar" aria-hidden="true">
-                  {host.name.charAt(0)}
-                </span>
-                <p>
-                  <strong>{host.name}</strong>
-                  {host.line}
-                </p>
-              </div>
-            </section>
-          )}
-        </div>
-
-        {/* One ticket: the photo, a tear line, then the facts. */}
-        <section className="ev__ticket" aria-label="When and where">
-          <div className="ev__photo">
-            <Image
-              src={eventImage(event)}
-              alt={eventImageAlt(event)}
-              fill
-              sizes="(max-width: 900px) 100vw, 500px"
-              className="object-cover"
-              // A missing photo leaves the placeholder behind it visible.
-              onError={(e) => {
-                e.currentTarget.style.visibility = "hidden";
-              }}
-              preload
-            />
-            {chip && (
-              <span className={"el-card__chip" + (chip.soon ? " el-card__chip--live" : "")}>
-                {chip.label}
-              </span>
-            )}
+        <header className="ev__hero">
+          <Image
+            src={eventImage(event)}
+            alt={eventImageAlt(event)}
+            fill
+            sizes="(max-width: 1440px) 100vw, 1392px"
+            className="object-cover"
+            // A missing photo leaves the dark placeholder behind it, so the title stays readable.
+            onError={(e) => {
+              e.currentTarget.style.visibility = "hidden";
+            }}
+            preload
+          />
+          <div className="ev__top">
+            <a className="ev__back" href="/" onClick={backToExplore}>
+              <ArrowLeft aria-hidden="true" />
+              Explore
+            </a>
             <button
               type="button"
               className={"el-card__save" + (saved ? " el-card__save--active" : "")}
@@ -186,82 +137,83 @@ export default function EventDetails({ id }: { id: string }) {
               <Bookmark fill={saved ? "currentColor" : "none"} aria-hidden="true" />
             </button>
           </div>
+          <div className="ev__title">
+            {chip && (
+              <span className={"ev__chip" + (chip.soon ? " ev__chip--live" : "")}>{chip.label}</span>
+            )}
+            <h1>{event.title}</h1>
+            <div className="ev__meta">
+              {host && <span>Hosted by {host.name}</span>}
+              {event.language && <span>{event.language}</span>}
+              <Going event={event} />
+            </div>
+          </div>
+        </header>
+
+        {/* When, where and the button in one bar. It stays in view while the text scrolls;
+            on phones only the price and the button do, at the bottom. */}
+        <div className="ev__bar">
           <dl className="ev__facts">
             <div>
-              <dt>When</dt>
+              <dt className="sr-only">When</dt>
               <dd>
                 {eventDate(event)}
                 {event.durationMinutes && <small>{formatDuration(event.durationMinutes)}</small>}
               </dd>
             </div>
             <div>
-              <dt>Where</dt>
+              <dt className="sr-only">Where</dt>
               <dd>
                 {eventLocation(event)}
                 {mapUrl && (
                   <a href={mapUrl} target="_blank" rel="noopener noreferrer">
-                    Open map <ExternalLink aria-hidden="true" />
+                    Open map
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 )}
               </dd>
             </div>
-            {Boolean(event.sold) && (
-              <div>
-                <dt>Who</dt>
-                <dd>
-                  <Going event={event} />
-                </dd>
-              </div>
-            )}
-            {event.language && (
-              <div>
-                <dt>Language</dt>
-                <dd>{event.language}</dd>
-              </div>
-            )}
-            {entry && (
-              <div>
-                <dt>Entry</dt>
-                <dd>{entry}</dd>
-              </div>
-            )}
           </dl>
-        </section>
-
-        {/* Floats at the bottom of the screen, so booking is always one tap away. */}
-        <div className="ev__book" role="group" aria-label="Booking">
-          <p className="ev__name" aria-hidden="true">
-            <strong>{event.title}</strong>
-            {eventDate(event)}
-          </p>
-          <p className="ev__price">
-            {eventPrice(event)}
-            {!closed && left !== null && left <= FEW_SPOTS && (
-              <small>
-                {left} {left === 1 ? "spot" : "spots"} left
-              </small>
+          <div className="ev__book" role="group" aria-label="Booking">
+            <p className="ev__price">
+              {eventPrice(event)}
+              {!closed && left !== null && left <= FEW_SPOTS && (
+                <small>
+                  {left} {left === 1 ? "spot" : "spots"} left
+                </small>
+              )}
+            </p>
+            {closed ? (
+              <button type="button" className="ev__cta" disabled>
+                {closed}
+              </button>
+            ) : (
+              <a
+                className="ev__cta"
+                href={checkoutHref}
+                onClick={(e) => {
+                  // Booking needs an account; after signing in they land on checkout.
+                  if (!isSignedIn()) {
+                    e.preventDefault();
+                    window.location.assign(authUrl(checkoutHref));
+                  }
+                }}
+              >
+                {bookingLabel(event)}
+              </a>
             )}
-          </p>
-          {closed ? (
-            <button type="button" className="ev__cta" disabled>
-              {closed}
-            </button>
-          ) : (
-            <a
-              className="ev__cta"
-              href={checkoutHref}
-              onClick={(e) => {
-                // Booking needs an account; after signing in they land on checkout.
-                if (!isSignedIn()) {
-                  e.preventDefault();
-                  window.location.assign(authUrl(checkoutHref));
-                }
-              }}
-            >
-              {bookingLabel(event)}
-            </a>
-          )}
+          </div>
+        </div>
+
+        <div className="ev__text">
+          <div className="ev__about">
+            {about && <p>{about}</p>}
+            {event.plan && event.plan.length > 0 && (
+              <p>{event.plan.map((line) => `${line}.`).join(" ")}</p>
+            )}
+            {entry && <p>{entry}</p>}
+          </div>
+          {timing.state === "upcoming" && <ComingAlone event={event} />}
         </div>
       </article>
     </main>
