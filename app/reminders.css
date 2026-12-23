@@ -1,6 +1,6 @@
 /* Reminders (components/reminders.tsx): the strip on Explore and the dot on "Saved". Tokens only. */
 
-/* ---------- The dot on "Saved": one of them starts soon. Bordeaux ---------- */
+/* ---------- The dot on "Saved": one of them starts soon. Deep blue ---------- */
 .el-nav__dot {
   display: inline-block;
   width: 8px;
@@ -29,8 +29,8 @@
   gap: var(--space-1);
   padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-pill);
-  background: var(--color-picked);
-  color: var(--color-on-picked);
+  background: var(--color-solo);
+  color: var(--color-on-solo);
   font-size: var(--text-pill);
   font-weight: var(--font-weight-semibold);
   white-space: nowrap;

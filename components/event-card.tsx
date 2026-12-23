@@ -42,7 +42,7 @@ export default function EventCard({
   timeOnly?: boolean;
 }) {
   const price = eventPrice(event);
-  /** Mustard "In 20 min" in the last hour before the start; a plain chip once it has started. */
+  /** Butter yellow "In 20 min" in the last hour before the start; a plain chip once it has started. */
   const chip = soonChip(event);
   const [day, time] = eventDate(event).split(" · ");
   const when = time ? (timeOnly ? time : `${day} ${time}`) : day;

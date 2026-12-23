@@ -165,7 +165,7 @@
   margin-top: auto;
   padding-top: var(--space-2);
 }
-/* Three circles instead of faces, in the dusty rose that stands for people */
+/* Three circles instead of faces, in peach and blues */
 .el-going {
   display: flex;
   align-items: center;
@@ -186,7 +186,7 @@
   place-items: center;
   border-radius: var(--radius-pill);
   background: var(--going-face-1);
-  color: var(--color-plum);
+  color: var(--color-navy);
   font-size: var(--text-initial);
   font-weight: var(--font-weight-bold);
   line-height: 1;
