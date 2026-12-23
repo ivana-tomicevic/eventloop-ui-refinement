@@ -9,7 +9,7 @@
   gap: var(--space-4);
   margin-bottom: var(--space-6);
 }
-/* The days are one soft pill with four choices; the picked one is peach */
+/* The days are one soft pill with four choices; the picked one is salmon */
 .ex-when {
   display: flex;
   flex: none;
