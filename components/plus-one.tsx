@@ -85,6 +85,7 @@ export default function PlusOne({
                   />
                   <span className="ex-plus__tags">
                     {chip && <span className={chip.soon ? "ex-plus__soon" : undefined}>{chip.label}</span>}
+                    <span className="ex-plus__why">Host introduces you</span>
                     {event.language && <LanguageCode className="ex-plus__lang" language={event.language} />}
                   </span>
                   <span className="ex-plus__facts">
