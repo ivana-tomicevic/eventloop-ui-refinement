@@ -51,7 +51,7 @@ const names = (list: string[]) =>
   list.length < 2 ? list.join("") : `${list.slice(0, -1).join(", ")} or ${list.at(-1)}`;
 
 /**
- * Explore. The search is in the navbar. One row holds the days with "Pick a date", five vibes and
+ * Explore. The search is in the navbar. The title names the picked time. One row holds the days with "Pick a date", five vibes and
  * Filters. Then the evenings where the host introduces the people who come alone, and the other
  * events, soonest first. Everything else lives in the Filters panel.
  */
@@ -210,7 +210,9 @@ export default function ExploreScreen() {
       </div>
       <div className="eventloop-content explore-content ex">
         <ReminderStrip />
-        <h1 className="sr-only">{title} in Madrid</h1>
+        <h1 className="ex-title">
+          {title} in Madrid. <span>Don&apos;t stay in.</span>
+        </h1>
         {/* One row: when, vibes, Filters. Phones: when on its own line, the rest scrolls sideways. */}
         <div className="ex-bar">
           <div className="ex-when" role="group" aria-label="When">
@@ -263,7 +265,7 @@ export default function ExploreScreen() {
               <div className="ex-summary">
                 <h2 id="results-title" aria-live="polite">
                   {alone.length > 0
-                    ? `Also ${phrase} in Madrid`
+                    ? `Also ${phrase}`
                     : `${rest.length} ${rest.length === 1 ? "event" : "events"} ${phrase}`}
                   {active.length > 0 && <span> · {active.join(" · ")}</span>}
                 </h2>

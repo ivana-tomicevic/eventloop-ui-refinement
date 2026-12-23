@@ -2,6 +2,18 @@
 .eventloop-content.explore-content.ex {
   padding-top: var(--space-5);
 }
+.ex-title {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-explore-title);
+  font-weight: var(--font-weight-heavy);
+  letter-spacing: var(--tracking-plus-title);
+  line-height: 1.1;
+}
+/* The one line in the signature colour */
+.ex-title span {
+  color: var(--color-picked);
+}
+
 /* ---------- One row: when, vibes, Filters ---------- */
 .ex-bar {
   display: flex;
@@ -278,15 +290,15 @@
   margin: 0;
 }
 .ex-plus__intro h2 {
-  font-size: var(--text-plus-title);
+  font-size: var(--text-event-section);
   font-weight: var(--font-weight-heavy);
-  letter-spacing: var(--tracking-plus-title);
-  line-height: 1.1;
+  letter-spacing: var(--tracking-title);
+  line-height: 1.2;
 }
 .ex-plus__intro p {
-  margin-top: var(--space-2);
+  margin-top: var(--space-1);
   color: var(--color-text-muted);
-  font-size: var(--text-plus-lead);
+  font-size: var(--text-filter);
   line-height: 1.4;
   text-wrap: balance;
 }
@@ -438,6 +450,13 @@
 }
 .ex-plus__browse button:hover {
   background: var(--color-brand-soft);
+}
+.ex-plus__browse .ex-plus__play {
+  background: none;
+  color: inherit;
+}
+.ex-plus__browse .ex-plus__play:hover {
+  background: var(--photo-button-hover);
 }
 .ex .ex-plus__browse button:focus-visible {
   outline-color: var(--color-on-photo);
@@ -748,11 +767,12 @@
   .ex-plus__intro {
     align-items: flex-end;
   }
-  .ex-plus__intro h2 {
-    font-size: var(--text-plus-title-mobile);
+  .ex-title {
+    margin-bottom: var(--space-3);
+    font-size: var(--text-explore-title-mobile);
   }
-  .ex-plus__intro p {
-    font-size: var(--text-filter);
+  .ex-title span {
+    display: block;
   }
   .ex-cal {
     width: 100%;

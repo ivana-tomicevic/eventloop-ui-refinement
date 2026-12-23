@@ -1,7 +1,7 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import Going from "./going";
 import LanguageCode from "./language-code";
 import {
@@ -13,11 +13,16 @@ import {
   type EventRecord,
 } from "./event-data";
 
+/** How long each photo stays before the next one comes. */
+const STAY = 6000;
+
 /**
  * "No plus-one needed" on Explore: the evenings where the host introduces the people who come
  * alone. Heading, one sentence and "See all" in a row, then one large photo at a time over the full width,
  * with the event's facts on it. The photos are one sideways scrolling row, so phones can swipe; the arrows do the
- * same and go round. Styles: .ex-plus in app/explore-screen.css.
+ * same and go round. They also move on by themselves every few seconds: not while the mouse or the
+ * keyboard is on them, not for people who ask for less motion, and never again after a pause, an
+ * arrow or a swipe. Styles: .ex-plus in app/explore-screen.css.
  */
 export default function PlusOne({
   events,
@@ -28,15 +33,35 @@ export default function PlusOne({
   timeOnly: boolean;
 }) {
   const [index, setIndex] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  /** The mouse or the keyboard is on the photos */
+  const [held, setHeld] = useState(false);
   const track = useRef<HTMLUListElement>(null);
   const settle = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
-  const go = (step: number) => {
-    const next = (index + step + events.length) % events.length;
+  const show = (next: number) => {
     setIndex(next);
     const row = track.current;
     row?.scrollTo({ left: next * row.clientWidth });
   };
+  const step = (by: number) => {
+    setPlaying(false);
+    show((index + by + events.length) % events.length);
+  };
+  useEffect(() => {
+    setPlaying(events.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, [events.length]);
+  useEffect(() => {
+    if (!playing || held) return;
+    const timer = setInterval(() => {
+      if (document.hidden) return;
+      const row = track.current;
+      const next = (index + 1) % events.length;
+      setIndex(next);
+      row?.scrollTo({ left: next * row.clientWidth });
+    }, STAY);
+    return () => clearInterval(timer);
+  }, [playing, held, index, events.length]);
   /** After a swipe (or when an arrow's scroll has come to rest) the number follows the photo. */
   const onScroll = () => {
     clearTimeout(settle.current);
@@ -62,8 +87,14 @@ export default function PlusOne({
           See all
         </a>
       </div>
-      <div className="ex-plus__show">
-        <ul className="ex-plus__track" ref={track} onScroll={onScroll}>
+      <div
+        className="ex-plus__show"
+        onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}
+        onPointerLeave={() => setHeld(false)}
+        onFocus={(e) => e.target.matches(":focus-visible") && setHeld(true)}
+        onBlur={() => setHeld(false)}
+      >
+        <ul className="ex-plus__track" ref={track} onScroll={onScroll} onTouchStart={() => setPlaying(false)}>
           {events.map((event, i) => {
             const chip = soonChip(event);
             const [day, time] = eventDate(event).split(" · ");
@@ -101,14 +132,22 @@ export default function PlusOne({
         </ul>
         {events.length > 1 && (
           <div className="ex-plus__browse" role="group" aria-label="Browse these events">
-            <button type="button" aria-label="Previous event" onClick={() => go(-1)}>
+            <button
+              type="button"
+              className="ex-plus__play"
+              aria-label={playing ? "Pause the photos" : "Play the photos"}
+              onClick={() => setPlaying(!playing)}
+            >
+              {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
+            </button>
+            <button type="button" aria-label="Previous event" onClick={() => step(-1)}>
               <ChevronLeft aria-hidden="true" />
             </button>
-            <p aria-live="polite">
+            <p aria-live={playing ? "off" : "polite"}>
               <span className="sr-only">{events[index]?.title}, </span>
               {index + 1} / {events.length}
             </p>
-            <button type="button" aria-label="Next event" onClick={() => go(1)}>
+            <button type="button" aria-label="Next event" onClick={() => step(1)}>
               <ChevronRight aria-hidden="true" />
             </button>
           </div>

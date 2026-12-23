@@ -242,7 +242,7 @@
 
 .el-create__fields {
   /* Fields are grey on the white sheet */
-  --color-field: var(--color-chip-fill);
+  --color-field: var(--color-field-sheet);
   display: grid;
   padding: var(--space-6);
   border-radius: var(--radius-sheet);

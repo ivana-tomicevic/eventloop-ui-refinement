@@ -17,7 +17,7 @@
   /* Surfaces */
   --color-page: #f9f9f7; /* a barely warm off-white: every screen */
   --color-surface: #ffffff; /* cards, header, inputs */
-  --color-chip-fill: #efeeea; /* vibes, Filters, search and Sign up: a soft tone of the page instead of bright white */
+  --color-chip-fill: #f3e9e6; /* days, vibes, Filters, search and Sign up: the palest dusty rose, not grey */
   /* Every screen, the Explore hero included: one flat colour, no gradient. */
   --page-background: var(--color-page);
 
@@ -93,6 +93,7 @@
 
   /* Input fields: filled at rest, white with a muted border on focus */
   --color-field: #f3f3f0;
+  --color-field-sheet: #f3f3f0; /* the same, where a screen changes --color-field */
   --color-field-hover: #ecebe7;
 
   /* Modal backdrop */
@@ -321,6 +322,7 @@
   --card-photo-gap: 12px; /* photo -> title */
   /* Darkens the bottom of a photo so white text on it stays readable */
   --photo-shade-card: linear-gradient(to bottom, transparent 40%, rgb(0 0 0 / 0.8));
+  --photo-button-hover: rgb(255 255 255 / 0.16); /* a bare button on a photo */
   --photo-shade-large: linear-gradient(to bottom, transparent 30%, rgb(0 0 0 / 0.62) 68%, rgb(0 0 0 / 0.82));
   --card-media-ratio: 1; /* square thumbnails: tickets, booking */
   --card-padding: 14px 16px 16px;
@@ -386,8 +388,8 @@
   --nav-control-height: 40px; /* search and Sign up in the navbar */
   --nav-search-width: 280px;
   /* "No plus-one needed" */
-  --text-plus-title: 40px;
-  --text-plus-title-mobile: 24px;
+  --text-explore-title: 40px;
+  --text-explore-title-mobile: clamp(26px, 8.4vw, 32px); /* "This weekend in Madrid." on one line from 320px */
   --text-plus-lead: 17px;
   --text-plus-event: 24px;
   --text-plus-event-mobile: 24px;
@@ -397,7 +399,7 @@
   --radius-plus: 28px;
   --plus-inset: 28px;
   --plus-inset-mobile: 18px;
-  --plus-browse-space: 172px; /* the price keeps clear of the arrows */
+  --plus-browse-space: 212px; /* the price keeps clear of the arrows */
   --switch-width: 48px;
   --switch-height: 28px;
   --text-hero-sub: 16px;
