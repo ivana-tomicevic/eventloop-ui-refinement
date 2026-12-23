@@ -18,7 +18,7 @@
   --color-page: #f6f1e7; /* Apple white: every screen */
   --color-surface: #ffffff; /* cards, header, inputs */
   --color-chip-fill: #ffffff; /* days, vibes, Filters, search and Sign up */
-  --color-selected: #1d1d1f; /* the picked day, a pressed vibe or filter: peach */
+  --color-selected: #b0553a; /* the picked day, a pressed vibe or filter: peach */
   --color-on-selected: #ffffff;
   /* Every screen, the Explore hero included: one flat colour, no gradient. */
   --page-background: var(--color-page);
@@ -69,11 +69,11 @@
   --color-border-strong: #d6cab5; /* inputs, secondary buttons */
 
   /* Brand = ink: primary buttons, active items outside Explore */
-  --color-brand: #5a5e32;
-  --color-brand-hover: #484b27;
+  --color-brand: #1d1d1f;
+  --color-brand-hover: #3a3a3d;
   --color-brand-soft: #efe3cf; /* selected chips/hover; pair with an ink border when selected */
   --color-hover-warm: #efe3cf; /* hover fill for ghost buttons */
-  --color-on-brand: #dbfd95;
+  --color-on-brand: #ffffff;
   --color-on-photo: #ffffff; /* text over a darkened photo */
 
   /* Older uses of an accent resolve to ink */
@@ -83,7 +83,7 @@
   --color-logo: var(--color-text);
 
   /* Clay: switches, the dot on Saved. Never a normal button */
-  --color-picked: #c9602b;
+  --color-picked: #b0553a;
   --color-on-picked: #ffffff; /* 4.8:1 */
 
   /* Form errors (text, 5.1:1 on surface) */
@@ -106,18 +106,18 @@
   --color-chip-time: var(--color-surface);
   --color-hot: var(--color-chip-time);
   /* Butter yellow: ONLY time, i.e. "In 20 min". Always a background with black text. */
-  --color-reminder: #e68a9b; /* the "Reminder" pill, black letters */
-  --color-live: #dbfd95;
-  --color-on-live: var(--color-text); /* white would be 1.3:1 */
+  --color-reminder: #cfa59e; /* the "Reminder" pill, black letters */
+  --color-live: #b0553a;
+  --color-on-live: #ffffff; /* white would be 1.3:1 */
   /* Peach: people and what is waiting for you, i.e. the "Host introduces you" tag, the host, the meet-up box and the "Reminder" pill. Black text */
-  --color-solo: #d8cdeb;
+  --color-solo: #cfa59e;
   --color-on-solo: var(--color-text);
   /* The three "17 going" circles */
-  --going-face-1: #d8cdeb;
-  --going-face-2: #efb08d;
-  --going-face-3: #dbfd95;
-  --solo-gradient: #d8cdeb; /* the "Coming alone?" box */
-  --color-solo-soft: #d8cdeb; /* the same peach on large areas */
+  --going-face-1: #cfa59e;
+  --going-face-2: #e3b7a2;
+  --going-face-3: #ecd9d4;
+  --solo-gradient: #ecd9d4; /* the "Coming alone?" box */
+  --color-solo-soft: #ecd9d4; /* the same peach on large areas */
   --color-switch-off: #8b8a8e;
 
   /* Explore header tints (135deg gradient a -> b): neutral for "any vibe", then one pair per vibe.

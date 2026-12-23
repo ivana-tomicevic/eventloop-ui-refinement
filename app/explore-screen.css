@@ -228,6 +228,12 @@
   color: var(--color-on-selected);
   font-weight: var(--font-weight-semibold);
 }
+/* Inside the Filters panel a picked choice is dusty rose, on the page it is terracotta */
+.ex-panel .ex-chip[aria-pressed="true"] {
+  border-color: var(--color-solo);
+  background: var(--color-solo);
+  color: var(--color-on-solo);
+}
 /* Choices inside the Filters panel: boxes, so only the vibes are pills */
 .ex-chip--box {
   background: var(--color-surface);
