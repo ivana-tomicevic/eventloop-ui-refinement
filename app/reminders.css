@@ -20,7 +20,7 @@
   align-items: center;
   margin-bottom: var(--space-4);
   border-radius: var(--radius-photo);
-  background: var(--color-surface);
+  background: var(--color-fill);
 }
 .el-strip__label {
   display: inline-flex;

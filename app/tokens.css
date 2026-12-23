@@ -15,7 +15,8 @@
  */
 @theme static {
   /* Surfaces */
-  --color-page: #f0ede5; /* TRY: Pantone 11-0608 Coconut Milk */
+  --color-page: #fefcff; /* TRY: almost white, every screen */
+  --color-fill: #f2f2f4; /* pills, search and strips that sit right on the page: white would vanish */
   --color-surface: #ffffff; /* cards, header, inputs */
   /* Every screen, the Explore hero included: one flat colour, no gradient. */
   --page-background: var(--color-page);
@@ -55,23 +56,23 @@
 
   /* Text */
   --color-text: #1d1d1f;
-  --color-text-muted: #625f58; /* grey */
+  --color-text-muted: #66666b; /* grey */
   /* Explore section headers: the title, and the sub line + "Show all" */
   --color-title: #1d1d1f;
-  --color-subtitle: #625f58;
-  --color-text-secondary: #625f58; /* nav links, unselected segments, category icons */
+  --color-subtitle: #66666b;
+  --color-text-secondary: #66666b; /* nav links, unselected segments, category icons */
 
   /* Borders: neutral hairlines */
-  --color-border: #e0dcd1; /* hairlines: dividers, card and section lines */
-  --color-border-strong: #d0cbbe; /* inputs, secondary buttons */
+  --color-border: #e3e3e6; /* hairlines: dividers, card and section lines */
+  --color-border-strong: #d2d2d7; /* inputs, secondary buttons */
 
   /* Brand = ink: primary buttons, active items outside Explore */
   --color-brand: #1d1d1f;
   --color-brand-hover: #3a3a3d;
   /* Plum: letters on rose and mustard */
   --color-plum: #4b1922;
-  --color-brand-soft: #e6e2d7; /* selected chips/hover; pair with an ink border when selected */
-  --color-hover-warm: #e6e2d7; /* hover fill for ghost buttons */
+  --color-brand-soft: #ebebee; /* selected chips/hover; pair with an ink border when selected */
+  --color-hover-warm: #ebebee; /* hover fill for ghost buttons */
   --color-on-brand: #ffffff;
   --color-on-photo: #ffffff; /* text over a darkened photo */
 
@@ -91,8 +92,8 @@
   --color-error-border: #e5484d; /* input border in the error state (non-text) */
 
   /* Input fields: filled at rest, white with a muted border on focus */
-  --color-field: #f6f4ee;
-  --color-field-hover: #ebe7dd;
+  --color-field: #f2f2f4;
+  --color-field-hover: #e9e9ec;
 
   /* Modal backdrop */
   --color-scrim: rgb(29 29 31 / 0.4);
@@ -304,7 +305,7 @@
   /* Vibe chips */
   --vibe-padding: 9px 15px;
   --vibe-icon-gap: 6px;
-  --vibe-border-selected: #d0cbbe; /* slightly darker border on a selected chip */
+  --vibe-border-selected: #d2d2d7; /* slightly darker border on a selected chip */
   --vibe-transition: 150ms ease;
   /* Category chips: every icon uses --color-text-secondary (no per-category colours).
      The blue below is kept only for one booking-success confetti piece (app/onboarding.css). */

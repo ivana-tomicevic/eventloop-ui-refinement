@@ -5,8 +5,8 @@
   max-width: var(--page-max-width);
   margin: 0 auto;
   padding: var(--page-padding);
-  /* The form sits right on the grey page, so its fields are white */
-  --color-field: var(--color-surface);
+  /* Fields sit on white, so they are light grey */
+  --color-field: var(--color-fill);
 }
 
 /* ---------- My events ---------- */
@@ -241,10 +241,9 @@
 }
 
 .el-create__fields {
-  /* Fields are grey on the white sheet */
-  --color-field: var(--color-page);
   display: grid;
   padding: var(--space-6);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-sheet);
   background: var(--color-surface);
 }
