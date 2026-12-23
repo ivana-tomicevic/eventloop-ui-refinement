@@ -2,18 +2,6 @@
 .eventloop-content.explore-content.ex {
   padding-top: var(--space-5);
 }
-.ex-title {
-  margin: 0 0 var(--space-4);
-  font-size: var(--text-explore-title);
-  font-weight: var(--font-weight-heavy);
-  letter-spacing: var(--tracking-plus-title);
-  line-height: 1.1;
-}
-/* The one line in the signature colour */
-.ex-title span {
-  color: var(--color-picked);
-}
-
 /* ---------- One row: when, vibes, Filters ---------- */
 .ex-bar {
   display: flex;
@@ -21,7 +9,7 @@
   gap: var(--space-4);
   margin-bottom: var(--space-6);
 }
-/* The days are one soft pill with four choices; the picked one is white */
+/* The days are one soft pill with four choices; the picked one is powder blue */
 .ex-when {
   display: flex;
   flex: none;
@@ -272,6 +260,14 @@
 .ex-panel button:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
+}
+
+/* Wide screens: the days on the left, vibes and Filters together on the right, so that the vibes
+   do not read as more days */
+@media (min-width: 1321px) {
+  .ex-controls {
+    justify-content: flex-end;
+  }
 }
 
 /* ---------- No plus-one needed: heading and "See all" in a row, then one large photo at a time ---------- */
@@ -674,7 +670,7 @@
 }
 
 /* Not enough room for one row: the days get their own */
-@media (max-width: 1240px) {
+@media (max-width: 1320px) {
   .ex-bar {
     flex-direction: column;
     align-items: stretch;
@@ -766,13 +762,6 @@
   }
   .ex-plus__intro {
     align-items: flex-end;
-  }
-  .ex-title {
-    margin-bottom: var(--space-3);
-    font-size: var(--text-explore-title-mobile);
-  }
-  .ex-title span {
-    display: block;
   }
   .ex-cal {
     width: 100%;

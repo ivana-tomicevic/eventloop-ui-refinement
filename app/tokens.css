@@ -84,7 +84,7 @@
   /* Logo: the wordmark and the "e" mark, in ink */
   --color-logo: var(--color-text);
 
-  /* Deep blue, the signature: "Don't stay in.", switches, the dot on Saved and the focus ring. Never a normal button */
+  /* Deep blue, the signature: switches, the dot on Saved and the focus ring. Never a normal button */
   --color-picked: #35566f;
   --color-on-picked: #ffffff; /* 7.7:1 */
 
@@ -389,8 +389,6 @@
   --nav-control-height: 40px; /* search and Sign up in the navbar */
   --nav-search-width: 280px;
   /* "No plus-one needed" */
-  --text-explore-title: 40px;
-  --text-explore-title-mobile: clamp(26px, 8.4vw, 32px); /* "This weekend in Madrid." on one line from 320px */
   --text-plus-lead: 17px;
   --text-plus-event: 24px;
   --text-plus-event-mobile: 24px;
