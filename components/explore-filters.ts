@@ -42,22 +42,24 @@ export const LANGUAGES: { id: Language; label: string }[] = [
 ];
 
 const hasMood = (e: EventRecord, id: string) => (e.moods || []).includes(id);
-/** The four vibes on Explore, picked with one tap: what kind of evening, never who you go with. Every demo
-    event has at least one. They read the mood tags of the events ("solo" is the old id for calm). */
+/** The vibes on Explore, picked with one tap. Every demo event has at least one.
+    They read the mood tags of the events ("solo" is the old id for calm). */
 export const EXPLORE_VIBES: {
   id: string;
   label: string;
   match: (e: EventRecord) => boolean;
 }[] = [
   {
-    id: "meet-people",
-    label: "Meet people",
+    id: "mingle",
+    label: "Mingle",
     match: (e) => Boolean(e.soloFriendly) || hasMood(e, "easy-to-talk"),
   },
-  // Runs and basketball are easy to join alone, but they are not chill.
-  { id: "chill", label: "Chill", match: (e) => hasMood(e, "solo") && !hasMood(e, "get-moving") },
-  { id: "get-moving", label: "Get moving", match: (e) => hasMood(e, "get-moving") },
-  { id: "big-night", label: "Big night out", match: (e) => hasMood(e, "big-night") },
+  { id: "date-night", label: "Date night", match: (e) => hasMood(e, "date-night") },
+  { id: "loud", label: "Loud & late", match: (e) => hasMood(e, "loud") },
+  // Runs and basketball are easy to join alone, but they are not low-key.
+  { id: "low-key", label: "Low-key", match: (e) => hasMood(e, "solo") && !hasMood(e, "get-moving") },
+  { id: "fresh-air", label: "Fresh air", match: (e) => hasMood(e, "fresh-air") },
+  { id: "sweat", label: "Break a sweat", match: (e) => hasMood(e, "sweat") },
 ];
 
 /* ---------- Time ---------- */
@@ -128,7 +130,7 @@ const MEANS: { words: string[]; match: (e: EventRecord) => boolean }[] = [
   { words: ["concert", "concerts", "gig", "gigs", "music"], match: (e) => e.category === "music" },
   { words: ["club", "party", "dance", "dancing"], match: (e) => hasMood(e, "dance") },
   { words: ["art", "arts", "culture", "museum"], match: (e) => e.category === "culture" },
-  { words: ["chill", "relax", "relaxed", "relaxing", "calm"], match: EXPLORE_VIBES[1].match },
+  { words: ["chill", "relax", "relaxed", "relaxing", "calm"], match: EXPLORE_VIBES[3].match },
   { words: ["free"], match: (e) => eventPriceValue(e) === 0 },
 ];
 /** Every meaningful word of the query has to fit the event ("chill jazz" = chill AND jazz). */
