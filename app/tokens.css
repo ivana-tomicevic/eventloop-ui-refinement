@@ -367,6 +367,7 @@
   /* Organizer */
   --create-preview-width: 340px; /* live card preview next to the form */
   --create-button-min: 160px;
+  --create-card-max: 420px; /* the card above the form on tablets */
 
   /* Auth + onboarding (OnboardingShell) */
   --shell-card-width: 480px;
