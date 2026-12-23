@@ -238,6 +238,7 @@
   opacity: 0.75;
   font-variant-numeric: tabular-nums;
 }
+/* The outline sets it apart from the vibes next to it */
 .ex-filters {
   display: inline-flex;
   flex: none;
@@ -245,7 +246,7 @@
   gap: var(--vibe-icon-gap);
   min-height: var(--tap-min);
   padding: 0 var(--space-4);
-  border: 1px solid var(--color-chip-fill);
+  border: 1.5px solid var(--color-text);
   border-radius: var(--radius-pill);
   background: var(--color-chip-fill);
   color: var(--color-text);
@@ -255,7 +256,7 @@
   cursor: pointer;
 }
 .ex-filters:hover {
-  border-color: var(--color-text);
+  background: var(--color-brand-soft);
 }
 .ex-filters svg {
   width: var(--icon-sm);
@@ -290,9 +291,9 @@
 }
 .ex-plus__intro {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-3);
 }
 .ex-plus__intro :is(h2, p) {
   margin: 0;
@@ -304,27 +305,29 @@
   line-height: 1.2;
 }
 .ex-plus__intro p {
+  flex-basis: 100%;
   margin-top: var(--space-1);
   color: var(--color-text-muted);
   font-size: var(--text-filter);
   line-height: 1.4;
   text-wrap: balance;
 }
+/* A quiet link, so that Filters is the only button on the right. The tap area is taller than the text */
 .ex-plus__all {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  min-height: var(--tap-min);
-  padding: 0 var(--space-5);
-  border-radius: var(--radius-pill);
-  background: var(--color-brand);
-  color: var(--color-on-brand);
-  font-size: var(--text-section-label);
-  font-weight: var(--font-weight-semibold);
-  text-decoration: none;
+  position: relative;
+  color: var(--color-text);
+  font-size: var(--text-filter);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.ex-plus__all::after {
+  content: "";
+  position: absolute;
+  inset: calc((1lh - var(--tap-min)) / 2) calc(-1 * var(--space-2));
 }
 .ex-plus__all:hover {
-  background: var(--color-brand-hover);
+  text-decoration-thickness: 2px;
 }
 .ex-plus__show {
   position: relative;
@@ -771,9 +774,6 @@
   }
   .ex-date {
     position: static;
-  }
-  .ex-plus__intro {
-    align-items: flex-end;
   }
   .ex-cal {
     width: 100%;

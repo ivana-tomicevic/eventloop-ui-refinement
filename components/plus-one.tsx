@@ -18,7 +18,7 @@ const STAY = 6000;
 
 /**
  * "No plus-one needed" on Explore: the evenings where the host introduces the people who come
- * alone. Heading, one sentence and "See all" in a row, then one large photo at a time over the full width,
+ * alone. Heading with a quiet "See all" next to it and one sentence, then one large photo at a time over the full width,
  * with the event's facts on it. The photos are one sideways scrolling row, so phones can swipe; the arrows do the
  * same and go round. They also move on by themselves every few seconds: not while the mouse or the
  * keyboard is on them, not for people who ask for less motion, and never again after a pause, an
@@ -26,9 +26,12 @@ const STAY = 6000;
  */
 export default function PlusOne({
   events,
+  total,
   timeOnly,
 }: {
   events: EventRecord[];
+  /** How many there are on any date, for "See all" */
+  total: number;
   /** The whole page is about one day: "19:30", not "Sat 26 Dec 19:30" */
   timeOnly: boolean;
 }) {
@@ -74,18 +77,20 @@ export default function PlusOne({
   return (
     <section className="ex-plus" aria-labelledby="plus-title">
       <div className="ex-plus__intro">
-        <div>
-          <h2 id="plus-title">
-            No <span className="whitespace-nowrap">plus-one</span> needed
-          </h2>
-          <p>
-            No one to go with? Come on your own and we&apos;ll find you the perfect spot and good
-            company.
-          </p>
-        </div>
-        <a className="ex-plus__all" href="/?when=all&solo=1" aria-label="See all events with a host introduction">
-          See all
+        <h2 id="plus-title">
+          No <span className="whitespace-nowrap">plus-one</span> needed
+        </h2>
+        <a
+          className="ex-plus__all"
+          href="/?when=all&solo=1"
+          aria-label={`See all ${total} events with a host introduction`}
+        >
+          See all {total}
         </a>
+        <p>
+          No one to go with? Come on your own and we&apos;ll find you the perfect spot and good
+          company.
+        </p>
       </div>
       <div
         className="ex-plus__show"

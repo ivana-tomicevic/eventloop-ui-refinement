@@ -136,6 +136,8 @@ export default function ExploreScreen() {
     ? []
     : results.filter((e) => (meetUp(e)?.at ?? 0) > clock).slice(0, MAX_MEET);
   const rest = results.filter((e) => !alone.includes(e));
+  /** What "See all" opens: every such event on any date */
+  const aloneTotal = filterEvents(events, { ...NO_FILTERS, when: "all", solo: true }, clock).length;
   const clearAll = () => change(NO_FILTERS);
 
   /** The empty state names one thing to drop that brings events back; then it tries another day. */
@@ -257,7 +259,7 @@ export default function ExploreScreen() {
         </div>
 
         {alone.length > 0 && (
-          <PlusOne key={alone.map((e) => e.id).join()} events={alone} timeOnly={oneDay} />
+          <PlusOne key={alone.map((e) => e.id).join()} events={alone} total={aloneTotal} timeOnly={oneDay} />
         )}
 
         {loaded && (
