@@ -53,7 +53,8 @@ export const EXPLORE_VIBES: {
     label: "Meet people",
     match: (e) => Boolean(e.soloFriendly) || hasMood(e, "easy-to-talk"),
   },
-  { id: "chill", label: "Chill", match: (e) => hasMood(e, "solo") },
+  // Runs and basketball are easy to join alone, but they are not chill.
+  { id: "chill", label: "Chill", match: (e) => hasMood(e, "solo") && !hasMood(e, "get-moving") },
   { id: "get-moving", label: "Get moving", match: (e) => hasMood(e, "get-moving") },
   { id: "dance", label: "Dance it out", match: (e) => hasMood(e, "dance") },
   { id: "try-new", label: "Try something new", match: (e) => hasMood(e, "try-new") },
