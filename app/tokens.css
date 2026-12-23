@@ -17,6 +17,7 @@
   /* Surfaces */
   --color-page: #f7f7f5; /* TRY: a grain warmer than #f5f5f7 */
   --color-surface: #ffffff; /* cards, header, inputs */
+  --color-chip-fill: #ecebe7; /* vibes, Filters, search and Sign up: a soft tone of the page instead of bright white */
   /* Every screen, the Explore hero included: one flat colour, no gradient. */
   --page-background: var(--color-page);
 
@@ -55,23 +56,23 @@
 
   /* Text */
   --color-text: #1d1d1f;
-  --color-text-muted: #66666b; /* grey */
+  --color-text-muted: #646360; /* grey */
   /* Explore section headers: the title, and the sub line + "Show all" */
   --color-title: #1d1d1f;
-  --color-subtitle: #66666b;
-  --color-text-secondary: #66666b; /* nav links, unselected segments, category icons */
+  --color-subtitle: #646360;
+  --color-text-secondary: #646360; /* nav links, unselected segments, category icons */
 
   /* Borders: neutral hairlines */
-  --color-border: #e3e3e6; /* hairlines: dividers, card and section lines */
-  --color-border-strong: #d2d2d7; /* inputs, secondary buttons */
+  --color-border: #e4e3df; /* hairlines: dividers, card and section lines */
+  --color-border-strong: #d3d2cd; /* inputs, secondary buttons */
 
   /* Brand = ink: primary buttons, active items outside Explore */
   --color-brand: #1d1d1f;
   --color-brand-hover: #3a3a3d;
   /* Plum: letters on rose and mustard */
   --color-plum: #4b1922;
-  --color-brand-soft: #ebebee; /* selected chips/hover; pair with an ink border when selected */
-  --color-hover-warm: #ebebee; /* hover fill for ghost buttons */
+  --color-brand-soft: #e4e3de; /* selected chips/hover; pair with an ink border when selected */
+  --color-hover-warm: #e4e3de; /* hover fill for ghost buttons */
   --color-on-brand: #ffffff;
   --color-on-photo: #ffffff; /* text over a darkened photo */
 
@@ -91,8 +92,8 @@
   --color-error-border: #e5484d; /* input border in the error state (non-text) */
 
   /* Input fields: filled at rest, white with a muted border on focus */
-  --color-field: #f5f5f7;
-  --color-field-hover: #ebebee;
+  --color-field: #f5f5f2;
+  --color-field-hover: #ecebe7;
 
   /* Modal backdrop */
   --color-scrim: rgb(29 29 31 / 0.4);

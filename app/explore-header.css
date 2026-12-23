@@ -71,7 +71,7 @@
   flex-shrink: 0;
   padding: var(--button-padding);
   border-radius: var(--radius-pill);
-  background: var(--color-surface);
+  background: var(--color-chip-fill);
   color: var(--color-text);
   font-size: var(--text-body);
   font-weight: var(--font-weight-medium);
