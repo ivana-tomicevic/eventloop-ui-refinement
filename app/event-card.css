@@ -165,7 +165,7 @@
   margin-top: auto;
   padding-top: var(--space-2);
 }
-/* Three circles instead of faces, in peach and blues */
+/* Three circles instead of faces, in peach, butter and clay */
 .el-going {
   display: flex;
   align-items: center;
@@ -186,7 +186,7 @@
   place-items: center;
   border-radius: var(--radius-pill);
   background: var(--going-face-1);
-  color: var(--color-navy);
+  color: var(--color-text);
   font-size: var(--text-initial);
   font-weight: var(--font-weight-bold);
   line-height: 1;
@@ -199,7 +199,6 @@
 }
 .el-going__faces span:nth-child(3) {
   background: var(--going-face-3);
-  color: var(--color-on-photo);
 }
 /* The narrowest phones: one circle, so the price keeps its place */
 @media (max-width: 360px) {

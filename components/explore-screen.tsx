@@ -228,7 +228,10 @@ export default function ExploreScreen() {
             <DatePicker value={day || (filters.when === "all" ? "all" : "")} days={days} onPick={pickDay} />
           </div>
           <div className="ex-controls">
-            <div className="ex-vibes" role="group" aria-label="Vibe">
+            <div className="ex-vibes" role="group" aria-label="Pick a vibe">
+              <span className="ex-vibes__label" aria-hidden="true">
+                Pick a vibe
+              </span>
               {EXPLORE_VIBES.map((v) => (
                 <button
                   key={v.id}

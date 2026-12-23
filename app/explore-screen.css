@@ -9,7 +9,7 @@
   gap: var(--space-4);
   margin-bottom: var(--space-6);
 }
-/* The days are one soft pill with four choices; the picked one is powder blue */
+/* The days are one soft pill with four choices; the picked one is peach */
 .ex-when {
   display: flex;
   flex: none;
@@ -198,6 +198,11 @@
   align-items: center;
   gap: var(--space-2);
 }
+.ex-vibes__label {
+  margin-right: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-filter);
+}
 .ex-chip {
   display: inline-flex;
   flex: none;
@@ -260,6 +265,13 @@
 .ex-panel button:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
+}
+
+/* No room for the label next to the pills */
+@media (max-width: 900px) {
+  .ex-vibes__label {
+    display: none;
+  }
 }
 
 /* Wide screens: the days on the left, vibes and Filters together on the right, so that the vibes

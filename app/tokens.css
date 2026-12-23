@@ -9,7 +9,7 @@
  *   text        on page 15.5:1, on surface 16.8:1, on brand-soft 14.1:1, on solo-soft 12.6:1
  *   text-muted  on page 5.2:1, on surface 5.7:1, on brand-soft 4.8:1, not on live, solo or solo-soft
  *   on-brand    on brand (ink) 16.8:1, on brand-hover 11.3:1
- *   navy text  on solo 6.8:1, on live 8.5:1, on selected 7.8:1; muted text on page 5.8:1
+ *   text        on solo and selected 10.5:1, on live 13:1; muted text on page 5.8:1
  *   free        on free-soft 5.6:1
  *   error       on surface 5.6:1, on page 5.2:1
  */
@@ -18,8 +18,8 @@
   --color-page: #f5f5f7; /* Apple white: every screen */
   --color-surface: #ffffff; /* cards, header, inputs */
   --color-chip-fill: #ffffff; /* days, vibes, Filters, search and Sign up */
-  --color-selected: #cfddee; /* the picked day, a pressed vibe or filter: powder blue */
-  --color-on-selected: var(--color-navy);
+  --color-selected: #f4c2a7; /* the picked day, a pressed vibe or filter: peach */
+  --color-on-selected: var(--color-text);
   /* Every screen, the Explore hero included: one flat colour, no gradient. */
   --page-background: var(--color-page);
 
@@ -71,10 +71,8 @@
   /* Brand = ink: primary buttons, active items outside Explore */
   --color-brand: #1d1d1f;
   --color-brand-hover: #3a3a3d;
-  /* Navy: letters on peach, powder blue and butter */
-  --color-navy: #23404f;
-  --color-brand-soft: #dbe5f0; /* selected chips/hover; pair with an ink border when selected */
-  --color-hover-warm: #dbe5f0; /* hover fill for ghost buttons */
+  --color-brand-soft: #e6e6ea; /* selected chips/hover; pair with an ink border when selected */
+  --color-hover-warm: #e6e6ea; /* hover fill for ghost buttons */
   --color-on-brand: #ffffff;
   --color-on-photo: #ffffff; /* text over a darkened photo */
 
@@ -84,9 +82,9 @@
   /* Logo: the wordmark and the "e" mark, in ink */
   --color-logo: var(--color-text);
 
-  /* Deep blue, the signature: switches, the dot on Saved and the focus ring. Never a normal button */
-  --color-picked: #35566f;
-  --color-on-picked: #ffffff; /* 7.7:1 */
+  /* Clay: switches, the dot on Saved. Never a normal button */
+  --color-picked: #b05c46;
+  --color-on-picked: #ffffff; /* 4.8:1 */
 
   /* Form errors (text, 5.1:1 on surface) */
   --color-error: #c4282d;
@@ -100,23 +98,23 @@
   /* Modal backdrop */
   --color-scrim: rgb(29 29 31 / 0.4);
 
-  /* Focus ring: deep blue, drawn with a 2px gap */
-  --color-focus: var(--color-picked);
+  /* Focus ring: black, drawn with a 2px gap */
+  --color-focus: var(--color-text);
 
   /* "Hot": the "Tonight · 19:00" date chip on cards (and one confetti piece). Quiet paper chip with ink text;
      butter yellow is kept for events that start soon. */
   --color-chip-time: var(--color-surface);
   --color-hot: var(--color-chip-time);
-  /* Butter yellow: ONLY time, i.e. "In 20 min". Always a background with navy text. */
+  /* Butter yellow: ONLY time, i.e. "In 20 min". Always a background with black text. */
   --color-live: #f1e3a6;
-  --color-on-live: var(--color-navy); /* white would be 1.3:1 */
-  /* Peach: people and what is waiting for you, i.e. the "Host introduces you" tag, the host, the meet-up box and the "Reminder" pill. Navy text */
+  --color-on-live: var(--color-text); /* white would be 1.3:1 */
+  /* Peach: people and what is waiting for you, i.e. the "Host introduces you" tag, the host, the meet-up box and the "Reminder" pill. Black text */
   --color-solo: #f4c2a7;
-  --color-on-solo: var(--color-navy);
+  --color-on-solo: var(--color-text);
   /* The three "17 going" circles */
   --going-face-1: #f4c2a7;
-  --going-face-2: #b4c6dc;
-  --going-face-3: #54738b;
+  --going-face-2: #f1e3a6;
+  --going-face-3: #e3a695;
   --color-solo-soft: #fae3d6; /* the same peach on large areas */
   --color-switch-off: #8b8a8e;
 
