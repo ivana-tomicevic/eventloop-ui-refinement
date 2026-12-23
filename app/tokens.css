@@ -15,7 +15,7 @@
  */
 @theme static {
   /* Surfaces */
-  --color-page: #fdf6ec; /* Apple white: every screen */
+  --color-page: #f5f5f7; /* Apple white: every screen */
   --color-surface: #ffffff; /* cards, header, inputs */
   --color-chip-fill: #ffffff; /* days, vibes, Filters, search and Sign up */
   --color-selected: #f0a882; /* the picked day, a pressed vibe or filter: peach */
@@ -58,21 +58,21 @@
 
   /* Text */
   --color-text: #1d1d1f;
-  --color-text-muted: #5f5b4f; /* grey */
+  --color-text-muted: #5f6066; /* grey */
   /* Explore section headers: the title, and the sub line + "Show all" */
   --color-title: #1d1d1f;
-  --color-subtitle: #5f5b4f;
-  --color-text-secondary: #5f5b4f; /* nav links, unselected segments, category icons */
+  --color-subtitle: #5f6066;
+  --color-text-secondary: #5f6066; /* nav links, unselected segments, category icons */
 
   /* Borders: neutral hairlines */
-  --color-border: #f0e3cb; /* hairlines: dividers, card and section lines */
-  --color-border-strong: #e2d2b5; /* inputs, secondary buttons */
+  --color-border: #e3e3e8; /* hairlines: dividers, card and section lines */
+  --color-border-strong: #d2d2d7; /* inputs, secondary buttons */
 
   /* Brand = ink: primary buttons, active items outside Explore */
   --color-brand: #1d1d1f;
   --color-brand-hover: #3a3a3d;
-  --color-brand-soft: #f8edd8; /* selected chips/hover; pair with an ink border when selected */
-  --color-hover-warm: #f8edd8; /* hover fill for ghost buttons */
+  --color-brand-soft: #e6e6ea; /* selected chips/hover; pair with an ink border when selected */
+  --color-hover-warm: #e6e6ea; /* hover fill for ghost buttons */
   --color-on-brand: #ffffff;
   --color-on-photo: #ffffff; /* text over a darkened photo */
 
@@ -91,9 +91,9 @@
   --color-error-border: #e5484d; /* input border in the error state (non-text) */
 
   /* Input fields: filled at rest, white with a muted border on focus */
-  --color-field: #fdf6ec;
-  --color-field-sheet: #fdf6ec; /* the same, where a screen changes --color-field */
-  --color-field-hover: #f8edd8;
+  --color-field: #eeeff3;
+  --color-field-sheet: #eeeff3; /* the same, where a screen changes --color-field */
+  --color-field-hover: #e6e8ee;
 
   /* Modal backdrop */
   --color-scrim: rgb(29 29 31 / 0.4);
