@@ -380,7 +380,7 @@
   /* Explore header: the title, and the tinted card it sits on once a vibe is picked */
   --text-hero: 52px;
   --text-hero-mobile: 32px;
-  --when-inset: clamp(6px, 3vw, 16px); /* phones: around each day, so four fit from 320px */
+  --when-inset: clamp(6px, 2.6vw, 16px); /* phones: around each day, so four fit from 320px */
   --filter-panel-width: 440px;
   --calendar-width: 340px;
   --nav-control-height: 40px; /* search and Sign up in the navbar */
