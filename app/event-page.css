@@ -114,7 +114,7 @@
   margin-top: var(--space-4);
   padding: var(--space-3) var(--space-3) var(--space-3) var(--plus-inset);
   border-radius: var(--radius-pill);
-  background: var(--color-surface);
+  background: var(--color-chip-fill);
 }
 .ev__facts {
   display: flex;
