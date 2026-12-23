@@ -7,7 +7,7 @@ const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const monthOf = (key: string) => key.slice(0, 7);
 
 /**
- * "Pick a date" after Weekend on Explore: a small month calendar (app/explore-screen.css).
+ * "Pick a date" next to the days on Explore: a small month calendar (app/explore-screen.css).
  * Only days with events can be picked; they carry a dot. "Any date" shows
  * everything coming up. Escape or a click outside closes it.
  */
@@ -65,7 +65,7 @@ export default function DatePicker({
       <button
         ref={button}
         type="button"
-        className="ex-when__day ex-date__button"
+        className="ex-chip ex-date__button"
         aria-label={value ? `${label}, pick another date` : label}
         aria-pressed={Boolean(value)}
         aria-expanded={open}

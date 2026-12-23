@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { ArrowLeft, Bookmark } from "lucide-react";
 import SiteNav from "./site-nav";
+import SiteFooter from "./site-footer";
 import {
   bookingLabel,
   eventDate,
@@ -216,6 +217,7 @@ export default function EventDetails({ id }: { id: string }) {
           {timing.state === "upcoming" && <ComingAlone event={event} />}
         </div>
       </article>
+      <SiteFooter />
     </main>
   );
 }

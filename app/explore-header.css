@@ -40,6 +40,10 @@
   font-size: var(--text-mark);
   line-height: 1;
 }
+.el-nav__city {
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-regular);
+}
 .el-nav__links {
   display: flex;
   align-items: center;
@@ -1286,5 +1290,68 @@
   .el-search-card__seg-button > .el-search-card__seg-chevron {
     width: var(--icon-xs);
     height: var(--icon-xs);
+  }
+}
+
+/* ---------- Footer (components/site-footer.tsx) ---------- */
+.el-foot {
+  margin-top: var(--space-8);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--text-body);
+}
+.el-foot__in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-7);
+  max-width: var(--wide-max-width);
+  margin: 0 auto;
+  padding: var(--space-6) var(--page-gutter);
+}
+.el-foot p {
+  margin: 0;
+}
+.el-foot__about strong {
+  display: block;
+  margin-bottom: var(--space-1);
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+}
+.el-foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
+}
+.el-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  color: var(--color-text);
+  text-decoration: none;
+}
+.el-foot a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.el-foot a:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.el-foot__demo {
+  width: 100%;
+  font-size: var(--text-pill);
+}
+@media (max-width: 720px) {
+  .el-nav__city {
+    display: none; /* no room next to the links */
+  }
+  .el-foot__in {
+    padding: var(--space-5) var(--page-gutter-mobile);
+  }
+  /* Event page: the price pill floats over the end of the page */
+  .event-details-page .el-foot__in {
+    padding-bottom: calc(var(--details-bar-space) + var(--space-5));
   }
 }

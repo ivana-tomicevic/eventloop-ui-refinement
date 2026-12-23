@@ -61,6 +61,7 @@
   --color-title: #1d1d1f;
   --color-subtitle: #646360;
   --color-text-secondary: #646360; /* nav links, unselected segments, category icons */
+  --color-text-quiet: #85847f; /* the days that are not picked: large text only (3.5:1) */
 
   /* Borders: neutral hairlines */
   --color-border: #e4e3df; /* hairlines: dividers, card and section lines */
@@ -169,7 +170,6 @@
   /* Type */
   /* One family everywhere: Urbanist */
   --font-display: var(--font-sans);
-  --font-hand: var(--font-caveat), cursive; /* the Explore title, nowhere else */
   --font-sans:
     var(--font-urbanist), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     Arial, sans-serif;
@@ -314,7 +314,8 @@
   /* Event card (docs/explore-reference.html) */
   --card-photo-ratio: 7 / 5; /* lower than the big photo above, so that one stays the loudest */
   --radius-photo: 18px;
-  --going-face-size: 20px;
+  --going-face-size: 24px;
+  --text-initial: 10px; /* initials on the going circles, decoration only */
   --going-face-overlap: -8px;
   --card-photo-gap: 12px; /* photo -> title */
   /* Darkens the bottom of a photo so white text on it stays readable */
@@ -377,24 +378,20 @@
   /* Vibe in Explore's title ("for [any vibe]") and its panel ("What kind of night?") */
   /* Explore header: the title, and the tinted card it sits on once a vibe is picked */
   --text-hero: 52px;
-  --text-explore-title: 62px;
-  --tracking-explore-title: -0.038em;
+  --text-when: 40px; /* the days on Explore, its headline */
   --text-hero-mobile: 32px;
-  --text-explore-title-mobile: clamp(34px, 11.2vw, 44px); /* "This weekend in Madrid" on one line down to 320px */
-  --when-gap: clamp(14px, 5vw, 24px);
+  --text-when-mobile: clamp(16px, 5.6vw + 0.5px, 24px); /* three days and the calendar button on one line down to 320px */
+  --when-gap: clamp(8px, 3.4vw, 28px);
   --filter-panel-width: 440px;
   --calendar-width: 340px;
   --nav-control-height: 40px; /* search and Sign up in the navbar */
   --nav-search-width: 280px;
   /* "No plus-one needed" */
-  --text-plus-title: 40px;
-  --text-plus-title-mobile: 24px;
   --text-plus-lead: 17px;
   --text-plus-event: 24px;
   --text-plus-event-mobile: 24px;
   --tracking-plus-title: -0.03em;
-  --plus-columns: minmax(0, 1fr) minmax(0, 1.82fr);
-  --plus-height: 400px;
+  --plus-height: 440px;
   --plus-height-mobile: 360px;
   --radius-plus: 28px;
   --plus-inset: 28px;

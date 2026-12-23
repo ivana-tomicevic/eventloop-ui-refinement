@@ -3,7 +3,7 @@
   width: 100%;
   max-width: var(--wide-max-width);
   margin: 0 auto;
-  padding: var(--space-3) var(--page-gutter) var(--space-8);
+  padding: var(--space-3) var(--page-gutter) 0;
 }
 .ev :is(h1, h2, p) {
   margin: 0;
@@ -241,7 +241,7 @@
 }
 @media (max-width: 720px) {
   .ev {
-    padding: var(--space-2) var(--page-gutter-mobile) calc(var(--details-bar-space) + var(--space-6));
+    padding: var(--space-2) var(--page-gutter-mobile) 0;
   }
   .ev__hero {
     min-height: var(--event-hero-height-mobile);

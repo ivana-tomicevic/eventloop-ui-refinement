@@ -7,36 +7,29 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0 var(--space-6);
+  gap: 0 var(--space-3);
   margin-bottom: var(--space-4);
 }
 
-/* ---------- Title, then the days as plain text with a line under the picked one ---------- */
-.ex-title {
-  margin: 0;
-  color: var(--color-text);
-  font-family: var(--font-hand);
-  font-size: var(--text-explore-title);
-  font-weight: var(--font-weight-bold);
-  letter-spacing: var(--tracking-explore-title);
-  line-height: 1;
-}
+/* ---------- The days are the headline: the picked one is black with a line, the others grey ---------- */
 .ex-when {
   display: flex;
   gap: var(--when-gap);
 }
 .ex-when__day {
-  min-width: var(--tap-min);
   min-height: var(--tap-min);
   padding: 0;
   border: 0;
   background: none;
-  color: var(--color-text-muted);
+  color: var(--color-text-quiet);
   font: inherit;
-  font-size: var(--text-price);
-  text-align: left;
+  font-size: var(--text-when);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--tracking-plus-title);
+  line-height: 1.2;
   text-decoration: 3px underline transparent;
   text-underline-offset: 8px;
+  white-space: nowrap;
   cursor: pointer;
 }
 .ex-when__day:hover {
@@ -44,7 +37,6 @@
 }
 .ex-when__day[aria-pressed="true"] {
   color: var(--color-text);
-  font-weight: var(--font-weight-semibold);
   text-decoration-color: var(--color-picked);
 }
 
@@ -271,32 +263,37 @@
   outline-offset: 2px;
 }
 
-/* ---------- No plus-one needed: text on the left, one large photo at a time on the right ---------- */
+/* ---------- No plus-one needed: heading and "See all" in a row, then one large photo at a time ---------- */
 .ex-plus {
   display: grid;
-  grid-template-columns: var(--plus-columns);
-  align-items: center;
-  gap: var(--space-6);
+  gap: var(--space-4);
   margin-bottom: var(--space-7);
+}
+.ex-plus__intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
 }
 .ex-plus__intro :is(h2, p) {
   margin: 0;
 }
 .ex-plus__intro h2 {
-  font-size: var(--text-plus-title);
+  font-size: var(--text-event-section);
   font-weight: var(--font-weight-heavy);
-  letter-spacing: var(--tracking-plus-title);
-  line-height: 1;
+  letter-spacing: var(--tracking-title);
+  line-height: 1.2;
 }
 .ex-plus__intro p {
-  margin: var(--space-3) 0 var(--space-5);
+  margin-top: var(--space-1);
   color: var(--color-text-muted);
-  font-size: var(--text-plus-lead);
+  font-size: var(--text-filter);
   line-height: 1.4;
   text-wrap: balance;
 }
 .ex-plus__all {
   display: inline-flex;
+  flex: none;
   align-items: center;
   min-height: var(--tap-min);
   padding: 0 var(--space-5);
@@ -351,9 +348,9 @@
   outline: 3px solid var(--color-on-photo);
   outline-offset: -6px;
 }
-/* A wide crop: keep heads in the picture */
+/* A wide crop: from the top, so heads stay in the picture */
 .ex-plus__slide img {
-  object-position: 50% 25%;
+  object-position: 50% 0;
 }
 .ex-plus__slide::before {
   content: "";
@@ -448,12 +445,6 @@
 @media (prefers-reduced-motion: reduce) {
   .ex-plus__track {
     scroll-behavior: auto;
-  }
-}
-@media (max-width: 900px) {
-  .ex-plus {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-5);
   }
 }
 
@@ -663,13 +654,6 @@
   .ex-plus {
     margin-bottom: var(--space-6);
   }
-  .ex-plus__intro h2 {
-    font-size: var(--text-plus-title-mobile);
-  }
-  .ex-plus__intro p {
-    margin: var(--space-2) 0 var(--space-4);
-    font-size: var(--text-price);
-  }
   .ex-plus__slide {
     height: var(--plus-height-mobile);
     padding: var(--plus-inset-mobile);
@@ -732,19 +716,26 @@
   .eventloop-content.explore-content.ex {
     padding-top: var(--space-4);
   }
-  .ex-title {
-    font-size: var(--text-explore-title-mobile);
+  .ex-top {
+    position: relative;
+    flex-wrap: nowrap;
+    margin-bottom: var(--space-3);
   }
   .ex-when__day {
-    font-size: var(--text-filter); /* all four days on one line at 390px */
+    font-size: var(--text-when-mobile);
+    text-underline-offset: 6px;
   }
-  .ex-when {
-    position: relative;
-    flex-wrap: wrap;
-    row-gap: 0;
-  }
+  /* Only the icon, so days and date stay on one line; the results heading names the picked date */
   .ex-date {
     position: static;
+  }
+  .ex-date__button {
+    justify-content: center;
+    width: var(--tap-min);
+    padding: 0;
+  }
+  .ex-date__button span {
+    display: none;
   }
   .ex-cal {
     width: 100%;
@@ -782,17 +773,5 @@
   }
   .ex-panel__box {
     max-height: var(--sheet-max-height);
-  }
-}
-/* Small phones: the calendar icon gives way, so the four times stay on one line */
-@media (max-width: 380px) {
-  .ex-when {
-    column-gap: var(--space-2);
-  }
-  .ex-when__day {
-    font-size: var(--text-filter);
-  }
-  .ex-date__button svg {
-    display: none;
   }
 }

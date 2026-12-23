@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import SiteNav from "./site-nav";
+import SiteFooter from "./site-footer";
 import EventCard from "./event-card";
 import { toggleSave } from "./auth";
 import { eventTiming, getEvents, getSavedIds, type EventRecord } from "./event-data";
@@ -75,6 +76,7 @@ export default function SavedScreen() {
           </div>
         )}
       </div>
+      <SiteFooter />
       <div className="sv__undo" role="status">
         {removed && (
           <p>

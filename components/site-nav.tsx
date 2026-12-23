@@ -102,6 +102,7 @@ export default function SiteNav({
           e
         </span>
         <span className="el-nav__wordmark">eventloop</span>
+        <span className="el-nav__city">Madrid</span>
       </a>
       <nav className="el-nav__links" aria-label="Main">
         {links.map((link) => {

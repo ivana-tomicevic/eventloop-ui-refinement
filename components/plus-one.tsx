@@ -15,8 +15,8 @@ import {
 
 /**
  * "No plus-one needed" on Explore: the evenings where the host introduces the people who come
- * alone. Text and "See all" on the left, one large photo at a time on the right, with the event's
- * facts over it. The photos are one sideways scrolling row, so phones can swipe; the arrows do the
+ * alone. Heading, one sentence and "See all" in a row, then one large photo at a time over the full width,
+ * with the event's facts on it. The photos are one sideways scrolling row, so phones can swipe; the arrows do the
  * same and go round. Styles: .ex-plus in app/explore-screen.css.
  */
 export default function PlusOne({
@@ -49,13 +49,15 @@ export default function PlusOne({
   return (
     <section className="ex-plus" aria-labelledby="plus-title">
       <div className="ex-plus__intro">
-        <h2 id="plus-title">
-          No <span className="whitespace-nowrap">plus-one</span> needed
-        </h2>
-        <p>
-          No one to go with? Come on your own and we&apos;ll find you the perfect spot and good
-          company.
-        </p>
+        <div>
+          <h2 id="plus-title">
+            No <span className="whitespace-nowrap">plus-one</span> needed
+          </h2>
+          <p>
+            No one to go with? Come on your own and we&apos;ll find you the perfect spot and good
+            company.
+          </p>
+        </div>
         <a className="ex-plus__all" href="/?when=all&solo=1" aria-label="See all events with a host introduction">
           See all
         </a>
@@ -75,7 +77,7 @@ export default function PlusOne({
                     alt={eventImageAlt(event)}
                     fill
                     priority={i === 0}
-                    sizes="(max-width: 900px) 100vw, 900px"
+                    sizes="(max-width: 1440px) 100vw, 1392px"
                     className="object-cover"
                     onError={(e) => {
                       e.currentTarget.style.visibility = "hidden";

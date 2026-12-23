@@ -2,14 +2,14 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Search, SlidersHorizontal } from "lucide-react";
 import SiteNav from "./site-nav";
+import SiteFooter from "./site-footer";
 import EventCard from "./event-card";
 import PlusOne from "./plus-one";
 import { ReminderStrip } from "./reminders";
 import DatePicker from "./date-picker";
 import FilterPanel from "./filter-panel";
 import { CATEGORIES } from "./vibes";
-import { authUrl, isSignedIn, startHosting, toggleSave } from "./auth";
-import { readHostProfile } from "./host";
+import { toggleSave } from "./auth";
 import {
   getEvents,
   getSavedIds,
@@ -51,9 +51,10 @@ const names = (list: string[]) =>
   list.length < 2 ? list.join("") : `${list.slice(0, -1).join(", ")} or ${list.at(-1)}`;
 
 /**
- * Explore. The title names the picked time ("Tonight in Madrid"), with the days next to it; the
- * search is in the navbar. Then five vibes and Filters, the evenings where the host introduces the
- * people who come alone, and the other events, soonest first. Everything else lives in the Filters panel.
+ * Explore. The days are the headline: the picked one is black, the others grey, and "Pick a date"
+ * sits on the right. The search is in the navbar. Then five vibes and Filters, the evenings where the
+ * host introduces the people who come alone, and the other events, soonest first. Everything else
+ * lives in the Filters panel.
  */
 export default function ExploreScreen() {
   const [events, setEvents] = useState<EventRecord[]>([]);
@@ -64,7 +65,6 @@ export default function ExploreScreen() {
   const [panelOpen, setPanelOpen] = useState(false);
   const [saved, setSaved] = useState<string[]>([]);
   /** Footer "Host an event": sign up as a host, the host profile, or the workspace. */
-  const [hostLink, setHostLink] = useState(authUrl("/", { mode: "signup", host: true }));
 
   useEffect(() => {
     const today = new Date();
@@ -82,7 +82,6 @@ export default function ExploreScreen() {
     setNow(today);
     setFilters({ ...NO_FILTERS, ...rest, when: when || first || "all" });
     setSaved(getSavedIds());
-    if (isSignedIn()) setHostLink(readHostProfile() ? "/organizer" : "/organizer/setup");
     setLoaded(true);
   }, []);
   // The filters live in the address, so Back from an event returns to the same list.
@@ -213,9 +212,7 @@ export default function ExploreScreen() {
       <div className="eventloop-content explore-content ex">
         <ReminderStrip />
         <div className="ex-top">
-          <h1 className="ex-title">
-            {title} in Madrid
-          </h1>
+          <h1 className="sr-only">{title} in Madrid</h1>
           <div className="ex-when" role="group" aria-label="When">
             {tabs.map((w) => (
               <button
@@ -228,8 +225,8 @@ export default function ExploreScreen() {
                 {w.label}
               </button>
             ))}
-            <DatePicker value={day || (filters.when === "all" ? "all" : "")} days={days} onPick={pickDay} />
           </div>
+          <DatePicker value={day || (filters.when === "all" ? "all" : "")} days={days} onPick={pickDay} />
         </div>
 
         <div className="ex-controls">
@@ -270,7 +267,7 @@ export default function ExploreScreen() {
               <div className="ex-summary">
                 <h2 id="results-title" aria-live="polite">
                   {alone.length > 0
-                    ? `Also ${phrase}`
+                    ? `Also ${phrase} in Madrid`
                     : `${rest.length} ${rest.length === 1 ? "event" : "events"} ${phrase}`}
                   {active.length > 0 && <span> · {active.join(" · ")}</span>}
                 </h2>
@@ -308,25 +305,7 @@ export default function ExploreScreen() {
         places={places}
         count={results.length}
       />
-      <footer className="el-explore-footer">
-        <p>
-          Running something?{" "}
-          <a
-            className="el-details__map"
-            href={hostLink}
-            onClick={(e) => {
-              // With a host profile the link opens the workspace, which needs the hosting role.
-              if (hostLink === "/organizer") {
-                e.preventDefault();
-                startHosting();
-                window.location.assign(hostLink);
-              }
-            }}
-          >
-            Host an event
-          </a>
-        </p>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }
