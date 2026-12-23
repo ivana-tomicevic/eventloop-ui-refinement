@@ -21,7 +21,7 @@ There is no backend. Everything lives in the browser's localStorage and sessionS
 
 - Next.js (app router), React 19, TypeScript
 - Tailwind CSS 4, shadcn/ui, lucide-react icons
-- Inter and Bricolage Grotesque via next/font
+- Urbanist via next/font
 
 ## Photos
 

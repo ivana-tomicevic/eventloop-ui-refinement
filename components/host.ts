@@ -44,6 +44,12 @@ export function saveHostProfile(p: HostProfile) {
 export const hostLanding = () =>
   readHostProfile() ? "/organizer" : "/organizer/setup";
 
+/** Who runs the event: the demo host, or the owner's host profile. */
+export function eventHost(e: EventRecord): { name: string; line?: string } | null {
+  const name = hostName(e);
+  return e.host || (name ? { name } : null);
+}
+
 /** "Hosted by …" on event details: the owner's host profile name. */
 export function hostName(e: EventRecord) {
   return e.ownerId ? readHostProfile(e.ownerId)?.name || null : null;

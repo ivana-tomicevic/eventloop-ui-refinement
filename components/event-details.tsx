@@ -1,19 +1,11 @@
 "use client";
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import {
-  ArrowLeft,
-  CalendarDays,
-  Clock3,
-  ExternalLink,
-  Bookmark,
-  Languages,
-  Ticket,
-} from "lucide-react";
+import { ArrowLeft, Bookmark } from "lucide-react";
 import SiteNav from "./site-nav";
+import SiteFooter from "./site-footer";
 import {
   bookingLabel,
-  eventCategory,
   eventDate,
   eventTiming,
   eventImage,
@@ -23,15 +15,33 @@ import {
   findEvent,
   formatDuration,
   getSavedIds,
-  isFree,
+  soonChip,
+  spotsLeft,
   type EventRecord,
 } from "./event-data";
 import { authUrl, isSignedIn, toggleSave } from "./auth";
-import { hostName } from "./host";
+import { eventHost } from "./host";
+import { ComingAlone } from "./meet-up";
+import Going from "./going";
+
+/** "4 spots left" shows from here down; more than that is no news. */
+const FEW_SPOTS = 10;
+
+/** Back returns to the same filtered list when the visitor came from Explore. */
+function backToExplore(e: React.MouseEvent) {
+  try {
+    const from = new URL(document.referrer);
+    if (from.origin === location.origin && from.pathname === "/" && history.length > 1) {
+      e.preventDefault();
+      history.back();
+    }
+  } catch {}
+}
 
 /**
- * Event details. Same type, price and button styles as the Explore cards (docs/explore-reference.html).
- * Styles: app/details.css (tokens only).
+ * Event page: one large photo with the title on it, one bar with when, where, price and the button,
+ * then a short text and, next to it, what happens if you come alone. A line without data is left out.
+ * Styles: app/event-page.css.
  */
 export default function EventDetails({ id }: { id: string }) {
   // undefined = still reading localStorage, null = no event with this id
@@ -47,8 +57,8 @@ export default function EventDetails({ id }: { id: string }) {
     return (
       <main className="event-details-page">
         <SiteNav showSearch={false} />
-        <div className="el-details" aria-busy="true">
-          <div className="el-details__hero el-details__hero--loading" />
+        <div className="ev" aria-busy="true">
+          <div className="ev__hero" />
           <p className="el-details__loading">Loading…</p>
         </div>
       </main>
@@ -70,123 +80,120 @@ export default function EventDetails({ id }: { id: string }) {
       </main>
     );
 
-  const price = eventPrice(event);
   const checkoutHref = `/checkout?event=${encodeURIComponent(String(event.id))}`;
-  const free = isFree(event);
-  /** Started or ended events can't be booked any more. */
   const timing = eventTiming(event);
-  const description = event.description || event.summary;
-  // Tags that repeat the category ("Social", "Sport" for Sports) or the price ("Free") are already shown above.
-  const singular = (word: string) => word.toLowerCase().replace(/s$/, "");
-  const shownAbove = new Set(
-    [...eventCategory(event).split(/[^\p{L}]+/u), event.category || "", "free"]
-      .filter(Boolean)
-      .map(singular),
-  );
-  const tags = (event.tags || []).filter(
-    (tag) => !shownAbove.has(singular(tag)),
-  );
+  const chip = soonChip(event);
+  const left = spotsLeft(event);
   const place =
     event.address ||
     [event.venue, event.neighbourhood].filter(Boolean).join(", ") ||
     event.location;
-  const mapUrl = place
-    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place + ", Madrid")}`
-    : "";
-  const goodToKnow = [
-    event.entry && { icon: Ticket, label: "Entry", value: event.entry },
-    event.durationMinutes && {
-      icon: Clock3,
-      label: "Duration",
-      value: formatDuration(event.durationMinutes),
-    },
-    event.language && {
-      icon: Languages,
-      label: "Language",
-      value: event.language,
-    },
-  ].filter(Boolean) as { icon: typeof Ticket; label: string; value: string }[];
+  const mapUrl =
+    place && !event.online
+      ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place + ", Madrid")}`
+      : "";
+  // The price already says "free entry" or "ticket required"; anything else is worth a line.
+  const entry = /^(free entry|ticket required)$/i.test(event.entry || "") ? "" : event.entry;
+  const about = event.description || event.summary;
+  const host = eventHost(event);
+  /** Started, over or full: the button stays in place but says why it can't be used. */
+  const closed =
+    timing.state === "ended"
+      ? "This event has ended"
+      : timing.state === "started"
+        ? "This event has started"
+        : left === 0
+          ? "Sold out"
+          : "";
 
   return (
     <main className="event-details-page">
       <SiteNav showSearch={false} />
-      <article className="el-details">
-        <div className="el-details__hero">
+      <article className="ev">
+        <header className="ev__hero">
           <Image
             src={eventImage(event)}
             alt={eventImageAlt(event)}
             fill
-            sizes="(max-width: 760px) 100vw, 760px"
+            sizes="(max-width: 1440px) 100vw, 1392px"
             className="object-cover"
-            // A missing photo leaves the placeholder behind it visible.
+            // A missing photo leaves the dark placeholder behind it, so the title stays readable.
             onError={(e) => {
               e.currentTarget.style.visibility = "hidden";
             }}
             preload
           />
-          <a className="el-details__back" href="/" aria-label="Back to Explore">
-            <ArrowLeft aria-hidden="true" />
-          </a>
-          <button
-            className={
-              "el-card__save" + (saved ? " el-card__save--active" : "")
-            }
-            type="button"
-            aria-label={
-              saved ? `Remove ${event.title} from saved` : `Save ${event.title}`
-            }
-            aria-pressed={saved}
-            onClick={() => {
-              setSaved(toggleSave(event.id).includes(String(event.id)));
-            }}
-          >
-            <Bookmark
-              size={17}
-              strokeWidth={2}
-              fill={saved ? "currentColor" : "none"}
-              aria-hidden="true"
-            />
-          </button>
-        </div>
-
-        <header className="el-details__head">
-          <p className="el-details__category">{eventCategory(event)}</p>
-          <h1 className="el-details__title">{event.title}</h1>
-          <p className="el-details__place">
-            {eventLocation(event)}
-            {!event.online && mapUrl && (
-              <a
-                className="el-details__map"
-                href={mapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Open map <ExternalLink aria-hidden="true" />
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
+          <div className="ev__top">
+            <a className="ev__back" href="/" onClick={backToExplore}>
+              <ArrowLeft aria-hidden="true" />
+              Explore
+            </a>
+            <button
+              type="button"
+              className={"el-card__save" + (saved ? " el-card__save--active" : "")}
+              aria-label={saved ? `Remove ${event.title} from saved` : `Save ${event.title}`}
+              aria-pressed={saved}
+              onClick={() => setSaved(toggleSave(event.id).includes(String(event.id)))}
+            >
+              <Bookmark fill={saved ? "currentColor" : "none"} aria-hidden="true" />
+            </button>
+          </div>
+          <div className="ev__title">
+            {chip && (
+              <span className={"ev__chip" + (chip.soon ? " ev__chip--live" : "")}>{chip.label}</span>
             )}
-          </p>
-          {hostName(event) && (
-            <p className="el-details__host">Hosted by {hostName(event)}</p>
-          )}
+            <h1>{event.title}</h1>
+            <div className="ev__meta">
+              {host && <span>Hosted by {host.name}</span>}
+              {event.language && <span>{event.language}</span>}
+              <Going event={event} />
+            </div>
+          </div>
         </header>
 
-        <div className="el-details__facts">
-          <p className="el-details__date">
-            <CalendarDays aria-hidden="true" />
-            {eventDate(event)}
-          </p>
-          {/* Price + main action. On phones this bar sticks to the bottom of the screen. */}
-          <div className="el-details__action">
-            <span className="el-card__price el-feat__price">
-              {free ? "Free" : price}
-            </span>
-            {timing.state === "upcoming" ? (
+        {/* When, where and the button in one bar. It stays in view while the text scrolls;
+            on phones only the price and the button do, at the bottom. */}
+        <div className="ev__bar">
+          <dl className="ev__facts">
+            <div>
+              <dt className="sr-only">When</dt>
+              <dd>
+                {eventDate(event)}
+                {event.durationMinutes && <small>{formatDuration(event.durationMinutes)}</small>}
+              </dd>
+            </div>
+            <div>
+              <dt className="sr-only">Where</dt>
+              <dd>
+                {eventLocation(event)}
+                {mapUrl && (
+                  <a href={mapUrl} target="_blank" rel="noopener noreferrer">
+                    Open map
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                )}
+              </dd>
+            </div>
+          </dl>
+          <div className="ev__book" role="group" aria-label="Booking">
+            <p className="ev__price">
+              {eventPrice(event)}
+              {!closed && left !== null && left <= FEW_SPOTS && (
+                <small>
+                  {left} {left === 1 ? "spot" : "spots"} left
+                </small>
+              )}
+            </p>
+            {closed ? (
+              <button type="button" className="ev__cta" disabled>
+                {closed}
+              </button>
+            ) : (
               <a
-                className="el-details__cta"
+                className="ev__cta"
                 href={checkoutHref}
                 onClick={(e) => {
-                  // Tickets need an account; after signing in they land on checkout.
+                  // Booking needs an account; after signing in they land on checkout.
                   if (!isSignedIn()) {
                     e.preventDefault();
                     window.location.assign(authUrl(checkoutHref));
@@ -195,51 +202,22 @@ export default function EventDetails({ id }: { id: string }) {
               >
                 {bookingLabel(event)}
               </a>
-            ) : (
-              // Started or over: no booking.
-              <button type="button" className="el-details__cta" disabled>
-                {timing.state === "ended"
-                  ? "This event has ended"
-                  : "This event has started"}
-              </button>
             )}
           </div>
         </div>
 
-        {description && (
-          <section
-            className="el-details__section"
-            aria-labelledby="about-title"
-          >
-            <h2 id="about-title">About</h2>
-            <p className="el-details__text">{description}</p>
-            {tags.length ? (
-              <ul className="el-details__tags" aria-label="Tags">
-                {tags.map((tag) => (
-                  <li key={tag}>{tag}</li>
-                ))}
-              </ul>
-            ) : null}
-          </section>
-        )}
-
-        {goodToKnow.length > 0 && (
-          <section className="el-details__section" aria-labelledby="good-title">
-            <h2 id="good-title">Good to know</h2>
-            <dl className="el-details__facts-list">
-              {goodToKnow.map(({ icon: Icon, label, value }) => (
-                <div key={label}>
-                  <dt>
-                    <Icon aria-hidden="true" />
-                    {label}
-                  </dt>
-                  <dd>{value}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-        )}
+        <div className="ev__text">
+          <div className="ev__about">
+            {about && <p>{about}</p>}
+            {event.plan && event.plan.length > 0 && (
+              <p>{event.plan.map((line) => `${line}.`).join(" ")}</p>
+            )}
+            {entry && <p>{entry}</p>}
+          </div>
+          {timing.state === "upcoming" && <ComingAlone event={event} />}
+        </div>
       </article>
+      <SiteFooter />
     </main>
   );
 }

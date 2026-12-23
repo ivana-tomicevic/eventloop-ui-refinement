@@ -1,10 +1,11 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import { Search, LogOut } from "lucide-react";
+import { Bookmark, Search, LogOut } from "lucide-react";
 import AccountMenu, { type MenuItem } from "./account-menu";
 import { authUrl, signOut, startHosting, userName } from "./auth";
 import { readHostProfile } from "./host";
+import { useSavedSoon } from "./reminders";
 
 const links = [
   { href: "/", label: "Explore" },
@@ -21,13 +22,18 @@ const links = [
  */
 export default function SiteNav({
   showSearch = true,
+  search: searchSlot,
 }: {
   showSearch?: boolean;
+  /** Explore's own search field, left of the account links */
+  search?: ReactNode;
 }) {
   const pathname = usePathname();
   const [user, setUser] = useState("");
   const [hasHostProfile, setHasHostProfile] = useState(false);
   const [query, setQuery] = useState("");
+  const savedSoon = useSavedSoon();
+  const savedLabel = savedSoon ? "Saved, one starts soon" : "Saved";
 
   useEffect(() => {
     setUser(userName());
@@ -96,6 +102,7 @@ export default function SiteNav({
           e
         </span>
         <span className="el-nav__wordmark">eventloop</span>
+        <span className="el-nav__city">Madrid</span>
       </a>
       <nav className="el-nav__links" aria-label="Main">
         {links.map((link) => {
@@ -110,8 +117,10 @@ export default function SiteNav({
                 (link.href === "/" ? "" : " el-nav__link--member")
               }
               aria-current={active ? "page" : undefined}
+              aria-label={link.href === "/saved" ? savedLabel : undefined}
             >
               {link.label}
+              {link.href === "/saved" && savedSoon && <span className="el-nav__dot" aria-hidden="true" />}
             </a>
           );
         })}
@@ -129,6 +138,12 @@ export default function SiteNav({
         </form>
       )}
       <span className="el-nav__spacer" />
+      {searchSlot}
+      {/* Signed out on phones there is no room for the "Saved" link, so it is an icon there */}
+      <a className="el-nav__saved" href="/saved" aria-label={savedLabel}>
+        <Bookmark aria-hidden="true" />
+        {savedSoon && <span className="el-nav__dot" aria-hidden="true" />}
+      </a>
       {user ? (
         <>
           {!hasHostProfile && (

@@ -1,0 +1,830 @@
+/* Explore (components/explore-screen.tsx, filter-panel.tsx). Tokens only: see app/tokens.css. */
+.eventloop-content.explore-content.ex {
+  padding-top: var(--space-5);
+}
+/* ---------- One row: when, vibes, Filters ---------- */
+.ex-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+/* The days are one soft pill with four choices; the picked one is salmon */
+.ex-when {
+  display: flex;
+  flex: none;
+  padding: var(--segment-inset);
+  border-radius: var(--radius-pill);
+  background: var(--color-chip-fill);
+}
+.ex-when__day {
+  position: relative;
+  min-height: calc(var(--tap-min) - 2 * var(--segment-inset));
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--text-filter);
+  white-space: nowrap;
+  cursor: pointer;
+}
+/* The tap area is the full height of the pill */
+.ex-when__day::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--segment-inset)) 0;
+}
+.ex-when__day:hover {
+  color: var(--color-text);
+}
+.ex-when__day[aria-pressed="true"] {
+  background: var(--color-selected);
+  color: var(--color-on-selected);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* "Pick a date": a small month calendar under its button */
+.ex-date {
+  position: relative;
+}
+.ex-date__button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--vibe-icon-gap);
+}
+.ex-date__button svg,
+.ex-cal__head svg {
+  flex: none;
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+}
+.ex-cal {
+  position: absolute;
+  z-index: var(--z-popover);
+  top: 100%;
+  right: 0;
+  width: var(--calendar-width);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-popover);
+}
+.ex-cal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ex-cal__head p {
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+}
+.ex-cal__days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+}
+.ex-cal__days span {
+  padding: var(--space-1) 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-chip);
+}
+.ex-cal button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: var(--tap-min);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-button);
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-filter);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.ex-cal__head button {
+  width: var(--tap-min);
+}
+.ex-cal .ex-cal__any {
+  width: 100%;
+  margin-top: var(--space-2);
+  border: 1px solid var(--color-border);
+  font-weight: var(--font-weight-semibold);
+}
+.ex-cal__days button:enabled {
+  font-weight: var(--font-weight-bold);
+}
+/* The dot: this day has events */
+.ex-cal__days button:enabled::after {
+  content: "";
+  position: absolute;
+  bottom: var(--space-1);
+  width: var(--space-1);
+  height: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: currentColor;
+}
+.ex-cal button:enabled:hover {
+  background: var(--color-hover-warm);
+}
+.ex-cal button[aria-pressed="true"],
+.ex-cal button[aria-pressed="true"]:hover {
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+}
+.ex-cal button:disabled {
+  color: var(--color-text-muted);
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* ---------- Search, in the navbar ---------- */
+.ex-search {
+  flex: 0 1 var(--nav-search-width);
+  min-width: 0;
+}
+.ex-search label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--nav-control-height);
+  padding: 0 var(--space-4) 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-chip-fill);
+  cursor: text;
+}
+.ex-search:focus-within label {
+  box-shadow: var(--shadow-focus);
+}
+.ex-search svg {
+  flex: none;
+  width: var(--icon-md);
+  height: var(--icon-md);
+  color: var(--color-text-muted);
+}
+.ex-search input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-input);
+}
+.ex-search input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+/* ---------- The vibes, with Filters at the end of the row ---------- */
+.ex-controls {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.ex-vibes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.ex-vibes__label {
+  margin-right: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-filter);
+}
+.ex-chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--vibe-icon-gap);
+  min-height: var(--tap-min);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-chip-fill);
+  border-radius: var(--radius-pill);
+  background: var(--color-chip-fill);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-filter);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ex-chip:hover {
+  border-color: var(--color-text);
+}
+.ex-chip[aria-pressed="true"] {
+  border-color: var(--color-selected);
+  background: var(--color-selected);
+  color: var(--color-on-selected);
+  font-weight: var(--font-weight-semibold);
+}
+/* Choices inside the Filters panel: boxes, so only the vibes are pills */
+.ex-chip--box {
+  background: var(--color-surface);
+  border-color: var(--color-border-strong);
+  border-radius: var(--radius-button);
+}
+.ex-chip__count {
+  opacity: 0.75;
+  font-variant-numeric: tabular-nums;
+}
+/* The outline sets it apart from the vibes next to it */
+.ex-filters {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--vibe-icon-gap);
+  min-height: var(--tap-min);
+  padding: 0 var(--space-4);
+  border: 1.5px solid var(--color-text);
+  border-radius: var(--radius-pill);
+  background: var(--color-chip-fill);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-filter);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+.ex-filters:hover {
+  background: var(--color-brand-soft);
+}
+.ex-filters svg {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+}
+.ex :is(button, a):focus-visible,
+.ex-panel button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* No room for the label next to the pills */
+@media (max-width: 900px) {
+  .ex-vibes__label {
+    display: none;
+  }
+}
+
+/* Wide screens: the days on the left, vibes and Filters together on the right, so that the vibes
+   do not read as more days */
+@media (min-width: 1321px) {
+  .ex-controls {
+    justify-content: flex-end;
+  }
+}
+
+/* ---------- No plus-one needed: heading and "See all" in a row, then one large photo at a time ---------- */
+.ex-plus {
+  display: grid;
+  gap: var(--space-4);
+  margin-bottom: var(--space-7);
+}
+.ex-plus__intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-3);
+}
+.ex-plus__intro :is(h2, p) {
+  margin: 0;
+}
+.ex-plus__intro h2 {
+  font-size: var(--text-event-section);
+  font-weight: var(--font-weight-heavy);
+  letter-spacing: var(--tracking-title);
+  line-height: 1.2;
+}
+.ex-plus__intro p {
+  flex-basis: 100%;
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-filter);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+/* A quiet link, so that Filters is the only button on the right. The tap area is taller than the text */
+.ex-plus__all {
+  position: relative;
+  color: var(--color-text);
+  font-size: var(--text-filter);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.ex-plus__all::after {
+  content: "";
+  position: absolute;
+  inset: calc((1lh - var(--tap-min)) / 2) calc(-1 * var(--space-2));
+}
+.ex-plus__all:hover {
+  text-decoration-thickness: 2px;
+}
+.ex-plus__show {
+  position: relative;
+  min-width: 0;
+}
+.ex-plus__track {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  border-radius: var(--radius-plus);
+  list-style: none;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.ex-plus__track::-webkit-scrollbar {
+  display: none;
+}
+.ex-plus__track li {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.ex-plus__slide {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: var(--plus-height);
+  padding: var(--plus-inset);
+  overflow: hidden;
+  border-radius: var(--radius-plus);
+  background: var(--color-brand);
+  color: var(--color-on-photo);
+  text-decoration: none;
+}
+/* The photo's edge clips an outer ring, so it is drawn inside */
+.ex .ex-plus__slide:focus-visible {
+  outline: 3px solid var(--color-on-photo);
+  outline-offset: -6px;
+}
+/* A wide crop: from the top, so heads stay in the picture */
+.ex-plus__slide img {
+  object-position: 50% 0;
+}
+.ex-plus__slide::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: var(--photo-shade-large);
+}
+.ex-plus__slide > span {
+  position: relative;
+  z-index: 1;
+}
+.ex-plus__tags {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+.ex-plus__tags > span {
+  white-space: nowrap;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-pill);
+  font-weight: var(--font-weight-semibold);
+}
+.ex-plus__tags .ex-plus__soon {
+  background: var(--color-live);
+  color: var(--color-on-live);
+}
+.ex-plus__tags .ex-plus__why {
+  background: var(--color-solo);
+  color: var(--color-on-solo);
+}
+.ex-plus__tags .ex-plus__lang {
+  margin-left: auto;
+}
+.ex-plus__facts {
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--text-plus-lead);
+}
+.ex-plus__facts strong {
+  font-weight: var(--font-weight-heavy);
+  line-height: 1.15;
+}
+.ex-plus__facts .el-going {
+  --going-ring: rgb(0 0 0 / 0.5);
+  color: inherit;
+  font-size: var(--text-filter);
+}
+.ex-plus__title,
+.ex-plus__price {
+  font-size: var(--text-plus-event);
+}
+.ex-plus__price {
+  padding-right: var(--plus-browse-space);
+}
+.ex-plus__browse {
+  position: absolute;
+  z-index: 1;
+  right: var(--plus-inset);
+  bottom: var(--plus-inset);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-on-photo);
+  font-size: var(--text-filter);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+.ex-plus__browse p {
+  margin: 0;
+}
+.ex-plus__browse button {
+  display: grid;
+  place-items: center;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+}
+.ex-plus__browse button:hover {
+  background: var(--color-brand-soft);
+}
+.ex-plus__browse .ex-plus__play {
+  background: none;
+  color: inherit;
+}
+.ex-plus__browse .ex-plus__play:hover {
+  background: var(--photo-button-hover);
+}
+.ex .ex-plus__browse button:focus-visible {
+  outline-color: var(--color-on-photo);
+}
+.ex-plus__browse svg {
+  width: var(--icon-md);
+  height: var(--icon-md);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ex-plus__track {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- Results ---------- */
+.ex-summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--text-filter);
+}
+.ex-summary :is(h2, p) {
+  margin: 0;
+  font-size: inherit;
+}
+.ex-summary h2 {
+  color: var(--color-text);
+  font-size: var(--text-event-section);
+  font-weight: var(--font-weight-heavy);
+  letter-spacing: var(--tracking-title);
+}
+.ex-summary h2 span {
+  color: var(--color-text-muted);
+  font-size: var(--text-filter);
+  letter-spacing: 0;
+  font-weight: var(--font-weight-regular);
+}
+.ex-summary p,
+.ex-text-button {
+  flex: none;
+}
+.ex-text-button {
+  min-height: var(--tap-min);
+  padding: 0 var(--space-1);
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-filter);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.ex-summary .ex-text-button {
+  margin-block: calc(-1 * var(--space-3));
+}
+/* ---------- Filters: side panel, bottom sheet on phones ---------- */
+.ex-panel {
+  width: min(var(--filter-panel-width), 100vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+.ex-panel::backdrop {
+  background: var(--color-scrim);
+}
+.ex-panel__box {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.ex-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-5);
+}
+.ex-panel__head h2 {
+  margin: 0;
+  font-size: var(--text-page-title);
+  font-weight: var(--font-weight-semibold);
+}
+.ex-panel__close {
+  display: grid;
+  place-items: center;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  margin-right: calc(-1 * var(--space-3));
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.ex-panel__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-height: 0;
+  padding: var(--space-2) var(--space-5) var(--space-5);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.ex-panel fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.ex-panel legend {
+  font-size: var(--text-input);
+  font-weight: var(--font-weight-semibold);
+}
+.ex-panel legend {
+  margin-bottom: var(--space-3);
+  padding: 0;
+}
+.ex-switch {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--tap-min);
+  font-size: var(--text-filter);
+  cursor: pointer;
+}
+.ex-switch small {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: var(--text-body);
+  font-weight: var(--font-weight-regular);
+}
+.ex-switch input {
+  position: relative;
+  flex: none;
+  width: var(--switch-width);
+  height: var(--switch-height);
+  margin: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-switch-off);
+  appearance: none;
+  cursor: pointer;
+  transition: background var(--vibe-transition);
+}
+.ex-switch input::before {
+  content: "";
+  position: absolute;
+  inset: var(--segment-inset) auto var(--segment-inset) var(--segment-inset);
+  aspect-ratio: 1;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  transition: transform var(--vibe-transition);
+}
+.ex-switch input:checked {
+  background: var(--color-picked);
+}
+.ex-switch input:checked::before {
+  transform: translateX(calc(var(--switch-width) - var(--switch-height)));
+}
+.ex-switch input:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.ex-panel__foot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+.ex-panel__show {
+  flex: 1;
+  min-height: var(--field-height);
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-button);
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+.ex-panel__show:hover {
+  background: var(--color-brand-hover);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ex-panel[open] {
+    animation: ex-panel-in 200ms ease;
+  }
+}
+@keyframes ex-panel-in {
+  from {
+    transform: translate(var(--panel-from-x, 40px), var(--panel-from-y, 0px));
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ex-switch input,
+  .ex-switch input::before {
+    transition: none;
+  }
+}
+
+/* Not enough room for one row: the days get their own */
+@media (max-width: 1320px) {
+  .ex-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+  }
+  .ex-when {
+    align-self: flex-start;
+  }
+}
+@media (max-width: 720px) {
+  .ex-when {
+    align-self: stretch;
+  }
+  .ex-plus {
+    margin-bottom: var(--space-6);
+  }
+  .ex-plus__slide {
+    height: var(--plus-height-mobile);
+    padding: var(--plus-inset-mobile);
+  }
+  .ex-plus__facts {
+    font-size: var(--text-price);
+  }
+  .ex-plus__title,
+  .ex-plus__price {
+    font-size: var(--text-plus-event-mobile);
+  }
+  .ex-plus__browse {
+    right: var(--plus-inset-mobile);
+    bottom: var(--plus-inset-mobile);
+  }
+  /* A round button; focus opens the field over the whole navbar */
+  .ex-search {
+    flex: none;
+  }
+  .ex-search label {
+    width: var(--tap-min);
+    height: var(--tap-min);
+    padding: 0;
+    justify-content: center;
+    gap: 0;
+    cursor: pointer;
+  }
+  .ex-search input {
+    width: 0;
+  }
+  .ex-search--on label {
+    background: var(--color-brand);
+  }
+  .ex-search--on svg {
+    color: var(--color-on-brand);
+  }
+  .ex-search:focus-within {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    padding: 0 var(--page-gutter-mobile);
+    background: var(--color-page);
+  }
+  .ex-search:focus-within label {
+    width: 100%;
+    justify-content: flex-start;
+    gap: var(--space-2);
+    padding: 0 var(--space-4) 0 var(--space-3);
+    background: var(--color-chip-fill);
+    cursor: text;
+  }
+  .ex-search:focus-within input {
+    width: 100%;
+  }
+  .ex-search:focus-within svg {
+    color: var(--color-text-muted);
+  }
+  .eventloop-content.explore-content.ex {
+    padding-top: var(--space-4);
+  }
+  .ex-when {
+    position: relative;
+    justify-content: space-between;
+  }
+  .ex-when__day {
+    padding: 0 var(--when-inset);
+  }
+  .ex-date {
+    position: static;
+  }
+  .ex-cal {
+    width: 100%;
+    max-width: var(--calendar-width);
+    right: 0;
+    left: auto;
+  }
+  /* One row that scrolls sideways, Filters first so it is always in view */
+  .ex-controls {
+    justify-content: flex-start;
+    gap: var(--space-3);
+    margin: 0 calc(-1 * var(--page-gutter-mobile));
+    padding: var(--space-1) var(--page-gutter-mobile);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .ex-controls::-webkit-scrollbar {
+    display: none;
+  }
+  .ex-filters {
+    order: -1;
+  }
+  .ex-vibes {
+    flex: none;
+    flex-wrap: nowrap;
+  }
+  .ex-panel {
+    --panel-from-x: 0px;
+    --panel-from-y: 40px;
+    width: 100vw;
+    height: auto;
+    max-height: var(--sheet-max-height);
+    margin: auto 0 0;
+    border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  }
+  .ex-panel__box {
+    max-height: var(--sheet-max-height);
+  }
+}
+@media (max-width: 480px) {
+  .ex-date__button svg {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  /* No room for three tags; the language is on the event page */
+  .ex-plus__tags .ex-plus__lang {
+    display: none;
+  }
+  .ex-when__day {
+    padding: 0 var(--space-1);
+    font-size: var(--text-pill);
+  }
+}

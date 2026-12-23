@@ -7,79 +7,12 @@
   padding: var(--page-padding);
 }
 
-/* ---------- Hero ---------- */
-.el-details__hero {
-  position: relative;
-  aspect-ratio: var(--details-hero-ratio);
-  overflow: hidden;
-  border-radius: var(--radius-card);
-  background: var(--photo-placeholder);
-}
-.el-details__back {
-  position: absolute;
-  top: var(--card-inset);
-  left: var(--card-inset);
-  display: grid;
-  place-items: center;
-  width: var(--card-save-size);
-  height: var(--card-save-size);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  color: var(--color-text);
-}
-.el-details__back svg {
-  width: var(--card-save-icon);
-  height: var(--card-save-icon);
-}
-/* 44x44 touch target around the 34px circle */
-.el-details__back::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: var(--tap-min);
-  height: var(--tap-min);
-  transform: translate(-50%, -50%);
-}
-.el-details__back:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
-}
 .el-details__loading {
   margin: var(--space-4) 0 0;
   color: var(--color-text-muted);
   font-size: var(--text-body);
 }
 
-/* ---------- Category, title, place (same scale as the featured card) ---------- */
-.el-details__head {
-  margin-top: var(--space-5);
-}
-.el-details__head :where(p, h1) {
-  margin: 0;
-}
-.el-details__category {
-  margin-bottom: var(--card-line-gap);
-  color: var(--color-text-muted);
-  font-size: var(--text-category);
-  font-weight: var(--font-weight-medium);
-}
-.el-details__title {
-  margin-bottom: var(--feat-title-gap);
-  color: var(--color-text);
-  font-size: var(--text-feat-title);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: 0;
-  line-height: 1.25;
-}
-.el-details__place {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-1) var(--space-3);
-  color: var(--color-text-muted);
-  font-size: var(--text-feat-meta);
-}
 .el-details__map {
   position: relative;
   display: inline-flex;
@@ -100,36 +33,6 @@
   outline-offset: 2px;
 }
 
-/* ---------- Date + price + action ---------- */
-.el-details__facts {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3) var(--space-4);
-  margin-top: var(--space-4);
-  padding: var(--space-4) 0;
-  border-block: 1px solid var(--color-border);
-}
-.el-details__date {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin: 0;
-  color: var(--color-text);
-  font-size: var(--text-body);
-  font-weight: var(--font-weight-medium);
-}
-.el-details__date svg {
-  width: var(--icon-sm);
-  height: var(--icon-sm);
-  color: var(--color-text-secondary);
-}
-.el-details__action {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-}
 .el-details__cta {
   display: inline-flex;
   align-items: center;
@@ -168,68 +71,6 @@
   }
 }
 
-/* ---------- About, tags, good to know ---------- */
-.el-details__section {
-  margin-top: var(--section-gap);
-}
-.el-details__section h2 {
-  margin: 0 0 var(--space-3);
-  color: var(--color-text);
-  font-size: var(--text-section-label);
-  font-weight: var(--font-weight-medium);
-  letter-spacing: 0;
-}
-.el-details__text {
-  margin: 0;
-  color: var(--color-text-secondary);
-  font-size: var(--text-body);
-  line-height: 1.6;
-}
-.el-details__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin: var(--space-4) 0 0;
-  padding: 0;
-  list-style: none;
-}
-.el-details__tags li {
-  padding: var(--pill-padding);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  color: var(--color-text-secondary);
-  font-size: var(--text-meta);
-}
-.el-details__facts-list {
-  display: grid;
-  gap: var(--space-3);
-  margin: 0;
-}
-.el-details__facts-list > div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1) var(--space-3);
-  margin: 0;
-}
-.el-details__facts-list dt {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-width: var(--details-label-width);
-  color: var(--color-text-muted);
-  font-size: var(--text-body);
-}
-.el-details__facts-list dt svg {
-  width: var(--icon-sm);
-  height: var(--icon-sm);
-}
-.el-details__facts-list dd {
-  margin: 0;
-  color: var(--color-text);
-  font-size: var(--text-body);
-}
-
 /* ---------- Mobile: 4:3 hero, action bar stuck to the bottom ---------- */
 @media (max-width: 720px) {
   .el-details {
@@ -237,22 +78,6 @@
     padding-bottom: calc(
       var(--details-bar-space) + env(safe-area-inset-bottom, 0px)
     );
-  }
-  .el-details__hero {
-    aspect-ratio: var(--details-hero-ratio-mobile);
-  }
-  .el-details__action {
-    position: fixed;
-    z-index: 20;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    justify-content: space-between;
-    padding: var(--space-3) var(--page-gutter-mobile);
-    padding-bottom: calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
-    border-top: 1px solid var(--color-border);
-    background: var(--color-surface);
-    box-shadow: var(--shadow-raised);
   }
   .el-details__cta {
     flex: 1;
@@ -451,9 +276,49 @@
   min-height: var(--tap-min);
 }
 
-/* "Hosted by …" (host profile) under the place line */
-.el-details__host {
+
+/* ---------- "Host introduces you": the meet-up (components/meet-up.tsx) ---------- */
+.el-meet {
+  margin-top: var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--color-solo-soft);
+  color: var(--color-cup-ink);
+  font-size: var(--text-input);
+  line-height: 1.45;
+  text-align: left;
+}
+.el-meet :is(h2, p) {
+  margin: 0;
+}
+.el-meet h2 {
+  margin-bottom: var(--space-1);
+}
+.el-meet .el-meet__note {
   margin-top: var(--space-2);
-  color: var(--color-text-secondary);
-  font-size: var(--text-feat-meta);
+  font-size: var(--text-meta);
+}
+.el-meet--choice {
+  display: flex;
+  gap: var(--space-3);
+  margin-top: 0;
+  padding: var(--space-4);
+  font-size: var(--text-meta);
+  cursor: pointer;
+}
+.el-meet--choice:has(input:checked) {
+  box-shadow: inset 0 0 0 2px var(--color-text);
+}
+.el-meet--choice input {
+  flex: none;
+  width: var(--space-5);
+  height: var(--space-5);
+  margin: 0;
+  accent-color: var(--color-brand);
+}
+.el-meet--choice strong {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-size: var(--text-input);
+  line-height: 1.5;
 }

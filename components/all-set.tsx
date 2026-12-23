@@ -33,7 +33,7 @@ const photos = (
 
 /**
  * /all-set?next=/path — "Welcome to Eventloop." right after sign up (finishes the one-time setup).
- * Started from "Get tickets": "Back to your event". ?as=host (after the host profile):
+ * Started from "Grab a spot": "Back to your event". ?as=host (after the host profile):
  * "Create my first event" + "Skip for now".
  */
 export default function AllSet() {
@@ -67,7 +67,7 @@ export default function AllSet() {
 
   if (!ready) return <OnboardingShell />;
 
-  // Signed up from an event ("Get tickets" / "Save your spot"): go back to it.
+  // Signed up from an event ("Grab a spot"): go back to it.
   const backToEvent = eventToReturnTo(next);
 
   return (

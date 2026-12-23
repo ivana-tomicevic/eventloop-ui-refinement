@@ -9,11 +9,12 @@ import {
 import { BookingPage, BookingEmpty, FreeJoin, PaidCheckout } from "./booking";
 import { requireAccount } from "./auth";
 
-/** /checkout?event=ID[&tickets=N]: "Save your spot" for free events, how many tickets for paid ones (for the signed-in account). */
+/** /checkout?event=ID[&tickets=N]: "Grab a spot" for free events, how many tickets for paid ones (for the signed-in account). */
 export default function CheckoutPage() {
   const [state, setState] = useState<{
     event: EventRecord | null;
     tickets: number;
+    alone: boolean;
   } | null>(null);
   useEffect(() => {
     // Tickets need an account (e.g. someone opened this URL directly).
@@ -22,6 +23,7 @@ export default function CheckoutPage() {
     setState({
       event: findEvent(params.get("event") || "") ?? null,
       tickets: Number(params.get("tickets")) || 1,
+      alone: params.get("alone") === "1",
     });
   }, []);
 
@@ -31,7 +33,7 @@ export default function CheckoutPage() {
         <p className="el-details__loading">Loading…</p>
       </BookingPage>
     );
-  const { event, tickets } = state;
+  const { event, tickets, alone } = state;
   const price = event ? eventPriceValue(event) : null;
   if (!event || price === null)
     return (
@@ -44,6 +46,6 @@ export default function CheckoutPage() {
     );
   if (isFree(event)) return <FreeJoin event={event} />;
   return (
-    <PaidCheckout event={event} unitPrice={price} initialTickets={tickets} />
+    <PaidCheckout event={event} unitPrice={price} initialTickets={tickets} initialAlone={alone} />
   );
 }

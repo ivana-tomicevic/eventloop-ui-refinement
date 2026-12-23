@@ -1,0 +1,103 @@
+/* Saved (components/saved-screen.tsx). Cards and section heads come from Explore. Tokens only. */
+.sv__title {
+  margin: 0 0 var(--space-5);
+  color: var(--color-text);
+  font-size: var(--text-saved-title);
+  font-weight: var(--font-weight-heavy);
+  letter-spacing: var(--tracking-hero);
+  line-height: 1.1;
+}
+.sv section + section {
+  margin-top: var(--space-8);
+}
+/* Over: still here to look back at, but quiet */
+.sv__over .el-card__media img {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+/* ---------- Nothing saved ---------- */
+.sv__empty {
+  max-width: var(--saved-empty-width);
+  margin: var(--space-8) auto;
+  text-align: center;
+}
+.sv__empty :is(h2, p) {
+  margin: 0;
+}
+.sv__empty h2 {
+  font-size: var(--text-event-section);
+  font-weight: var(--font-weight-heavy);
+  letter-spacing: var(--tracking-title);
+}
+.sv__empty p {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-input);
+  line-height: 1.5;
+}
+.sv__empty a {
+  display: inline-grid;
+  place-items: center;
+  min-height: var(--tap-min);
+  margin-top: var(--space-5);
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-pill);
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+  font-size: var(--text-filter);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+}
+.sv__empty a:hover {
+  background: var(--color-brand-hover);
+}
+
+/* ---------- "Removed ... Undo": floats at the bottom like the booking bar ---------- */
+.sv__undo p {
+  position: fixed;
+  z-index: var(--z-popover);
+  bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: max-content;
+  max-width: calc(100% - 2 * var(--space-4));
+  margin: 0;
+  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-5);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-float);
+  color: var(--color-text);
+  font-size: var(--text-filter);
+  transform: translateX(-50%);
+}
+.sv__undo span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sv__undo button {
+  flex: none;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  padding: 0 var(--space-2);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.sv__undo button:focus-visible {
+  border-radius: var(--radius-pill);
+  outline: 2px solid var(--color-focus);
+}
+@media (max-width: 720px) {
+  .sv__title {
+    font-size: var(--text-event-title-mobile);
+  }
+}

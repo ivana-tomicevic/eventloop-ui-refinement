@@ -12,6 +12,7 @@ import SiteNav from "./site-nav";
 import OnboardingShell from "./onboarding-shell";
 import FieldError from "./field-error";
 import AddToCalendar from "./add-to-calendar";
+import { AloneChoice, MeetReminder } from "./meet-up";
 import { accountName, currentUserId } from "./auth";
 import {
   eventDate,
@@ -23,7 +24,7 @@ import {
 } from "./event-data";
 
 /**
- * Booking flow (demo, no backend): free "Save your spot", paid checkout -> payment, confirmation.
+ * Booking flow (demo, no backend): free "Grab a spot", paid checkout -> payment, confirmation.
  * All steps sit in the shared centred card (OnboardingShell). Checkout and payment get a slim
  * header (logo + "Back to event"); the confirmation gets the full header back.
  * Styles: app/details.css (.el-join*), app/tickets.css (.el-pay*, .el-booking*). Tokens only.
@@ -39,6 +40,8 @@ export type Booking = {
   tickets: number;
   total: number; // euros
   free: boolean;
+  /** Came alone and wants the host to introduce them. Only the host would see it. */
+  alone?: boolean;
   confirmed: true;
 };
 
@@ -71,6 +74,7 @@ export function confirmBooking(
   event: EventRecord,
   tickets: number,
   total: number,
+  alone = false,
 ) {
   const booking: Booking = {
     id,
@@ -78,6 +82,7 @@ export function confirmBooking(
     tickets,
     total,
     free: total === 0,
+    alone: alone && tickets === 1,
     confirmed: true,
   };
   try {
@@ -125,6 +130,7 @@ function normalise(raw: Record<string, unknown>): Booking {
     tickets,
     total,
     free: Boolean(raw.free) || total === 0,
+    alone: raw.alone === true,
     confirmed: true,
   };
 }
@@ -281,20 +287,22 @@ function Total({ total }: { total: number }) {
 
 export function FreeJoin({ event }: { event: EventRecord }) {
   const [spots, setSpots] = useState(1);
+  const [alone, setAlone] = useState(false);
   const { busy, once } = useConfirmOnce();
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    once((id) => confirmBooking(id, event, spots, 0));
+    once((id) => confirmBooking(id, event, spots, 0, alone));
   };
   return (
     <BookingPage flow labelledBy="booking-title">
       <h1 id="booking-title" className="el-shell__title">
-        Save your spot
+        Grab a spot
       </h1>
       <p className="el-join__lead">It's free. Just pick how many.</p>
       <EventSummary event={event} />
       <form className="el-join__form" onSubmit={submit}>
         <Stepper label="Spots" value={spots} onChange={setSpots} />
+        <AloneChoice event={event} count={spots} checked={alone} onChange={setAlone} />
         <TicketHolder free />
         <Total total={0} />
         <button
@@ -315,18 +323,21 @@ export function PaidCheckout({
   event,
   unitPrice,
   initialTickets = 1,
+  initialAlone = false,
 }: {
   event: EventRecord;
   unitPrice: number;
   initialTickets?: number;
+  initialAlone?: boolean;
 }) {
+  const [alone, setAlone] = useState(initialAlone);
   const [tickets, setTickets] = useState(
     Math.min(MAX_TICKETS, Math.max(1, initialTickets)),
   );
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     window.location.assign(
-      `/checkout/payment?event=${encodeURIComponent(String(event.id))}&tickets=${tickets}`,
+      `/checkout/payment?event=${encodeURIComponent(String(event.id))}&tickets=${tickets}${alone && tickets === 1 ? "&alone=1" : ""}`,
     );
   };
   return (
@@ -343,6 +354,7 @@ export function PaidCheckout({
           onChange={setTickets}
           hint={`${formatPrice(unitPrice)} each`}
         />
+        <AloneChoice event={event} count={tickets} checked={alone} onChange={setAlone} />
         <TicketHolder free={false} />
         <Total total={unitPrice * tickets} />
         <button type="submit" className="el-details__cta el-join__submit">
@@ -406,10 +418,12 @@ export function Payment({
   event,
   unitPrice,
   tickets,
+  alone = false,
 }: {
   event: EventRecord;
   unitPrice: number;
   tickets: number;
+  alone?: boolean;
 }) {
   const total = unitPrice * tickets;
   const [card, setCard] = useState("");
@@ -426,7 +440,7 @@ export function Payment({
       document.getElementById(`pay-${first}`)?.focus();
       return;
     }
-    once((id) => confirmBooking(id, event, tickets, total));
+    once((id) => confirmBooking(id, event, tickets, total, alone));
   };
   return (
     <BookingPage flow labelledBy="booking-title">
@@ -480,7 +494,7 @@ export function Payment({
         <p className="el-pay__demo">Demo checkout. No real payment.</p>
         <a
           className="el-details__map"
-          href={`/checkout?event=${encodeURIComponent(String(event.id))}&tickets=${tickets}`}
+          href={`/checkout?event=${encodeURIComponent(String(event.id))}&tickets=${tickets}${alone ? "&alone=1" : ""}`}
         >
           Back to tickets
         </a>
@@ -514,6 +528,7 @@ export function BookingConfirmed({
           : `Payment confirmed. ${ticketLabel(booking.tickets, false)} for ${event.title}.`}
       </p>
       <EventSummary event={event} />
+      {booking.alone && <MeetReminder event={event} />}
       {booking.free ? (
         <p className="el-booking-done__paid">
           <span className="el-card__price">Free</span>

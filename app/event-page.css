@@ -1,0 +1,293 @@
+/* Event page (components/event-details.tsx). Tokens only: see app/tokens.css. */
+.ev {
+  width: 100%;
+  max-width: var(--wide-max-width);
+  margin: 0 auto;
+  padding: var(--space-3) var(--page-gutter) 0;
+}
+.ev :is(h1, h2, p) {
+  margin: 0;
+}
+
+/* ---------- The photo, with the title on it ---------- */
+.ev__hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-6);
+  min-height: var(--event-hero-height);
+  padding: var(--plus-inset);
+  overflow: hidden;
+  border-radius: var(--radius-plus);
+  background: var(--color-brand);
+  color: var(--color-on-photo);
+}
+/* A wide crop: keep heads in the picture */
+.ev__hero img {
+  object-position: 50% 35%;
+}
+.ev__hero::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: var(--photo-shade-large);
+}
+.ev__top,
+.ev__title {
+  position: relative;
+  z-index: 1;
+}
+.ev__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ev__top .el-card__save {
+  position: relative;
+  inset: auto;
+}
+.ev__back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-min);
+  padding: 0 var(--space-5) 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-filter);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+}
+.ev__back:hover {
+  background: var(--color-brand-soft);
+}
+.ev__back svg {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+}
+.ev__chip {
+  display: inline-block;
+  margin-bottom: var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-pill);
+  font-weight: var(--font-weight-semibold);
+}
+.ev__chip--live {
+  background: var(--color-live);
+  color: var(--color-on-live);
+}
+.ev h1 {
+  font-size: var(--text-event-title);
+  font-weight: var(--font-weight-heavy);
+  letter-spacing: var(--tracking-hero);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.ev__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-5);
+  margin-top: var(--space-3);
+  font-size: var(--text-plus-lead);
+}
+.ev__meta .el-going {
+  --going-ring: rgb(0 0 0 / 0.5);
+  color: inherit;
+  font-size: inherit;
+}
+
+/* ---------- One bar: when, where, price, button ---------- */
+.ev__bar {
+  position: sticky;
+  z-index: var(--z-popover);
+  top: var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--plus-inset);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+}
+.ev__facts {
+  display: flex;
+  flex: 1;
+  gap: var(--space-8);
+  min-width: 0;
+  margin: 0;
+}
+.ev__facts dd {
+  margin: 0;
+  font-size: var(--text-plus-lead);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.3;
+}
+.ev__bar :is(small, dd a) {
+  display: block;
+  width: fit-content;
+  color: var(--color-text-muted);
+  font-size: var(--text-meta);
+  font-weight: var(--font-weight-regular);
+  white-space: nowrap;
+}
+.ev__facts a {
+  position: relative;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* A full-size tap area around the short link */
+.ev__facts a::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: var(--tap-min);
+  transform: translateY(-50%);
+}
+.ev__book {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-5);
+}
+.ev__price {
+  font-size: var(--text-page-title);
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.ev__cta {
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-height: var(--field-height);
+  padding: 0 var(--space-6);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+  font: inherit;
+  font-size: var(--text-input);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+}
+.ev__cta:hover {
+  background: var(--color-brand-hover);
+}
+.ev__cta:disabled {
+  background: var(--color-brand-soft);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+.ev :is(a, button):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.ev .ev__top :is(a, button):focus-visible {
+  outline-color: var(--color-on-photo);
+}
+
+/* ---------- Short text, and next to it "Coming alone?" ---------- */
+.ev__text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--event-aside-width);
+  align-items: start;
+  gap: var(--space-7);
+  margin-top: var(--space-7);
+  padding: 0 var(--plus-inset);
+}
+.ev__about {
+  display: grid;
+  gap: var(--space-4);
+  max-width: var(--event-text-width);
+  color: var(--color-text-muted);
+  font-size: var(--text-plus-lead);
+  line-height: 1.55;
+}
+.ev__about p:first-child {
+  color: var(--color-text);
+  font-size: var(--text-event-section);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-title);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.ev .el-meet {
+  margin: 0;
+  padding: var(--space-5) var(--space-6);
+  text-wrap: pretty;
+}
+.ev .el-meet h2 {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-plus-lead);
+  font-weight: var(--font-weight-bold);
+}
+
+@media (max-width: 900px) {
+  .ev__text {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+  /* Right under time and place: it is what sets these evenings apart */
+  .ev .el-meet {
+    order: -1;
+  }
+}
+@media (max-width: 720px) {
+  .ev {
+    padding: var(--space-2) var(--page-gutter-mobile) 0;
+  }
+  .ev__hero {
+    min-height: var(--event-hero-height-mobile);
+    padding: var(--plus-inset-mobile);
+  }
+  .ev h1 {
+    font-size: var(--text-event-title-mobile);
+  }
+  .ev__meta {
+    column-gap: var(--space-4);
+    font-size: var(--text-filter);
+  }
+  /* Time and place under the photo; price and button float at the bottom */
+  .ev__bar {
+    position: static;
+    padding: var(--space-4) var(--plus-inset-mobile);
+    border-radius: var(--radius-photo);
+  }
+  .ev__facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+  .ev__facts dd {
+    font-size: var(--text-input);
+  }
+  .ev__book {
+    position: fixed;
+    z-index: var(--z-popover);
+    right: var(--space-2);
+    bottom: calc(var(--space-2) + env(safe-area-inset-bottom, 0px));
+    left: var(--space-2);
+    justify-content: space-between;
+    padding: var(--space-2) var(--space-2) var(--space-2) var(--space-5);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-float);
+  }
+  .ev__text {
+    margin-top: var(--space-4);
+    padding: 0;
+  }
+  .ev .el-meet {
+    padding: var(--space-4) var(--plus-inset-mobile);
+  }
+  .ev__about p:first-child {
+    font-size: var(--text-feat-title);
+  }
+}

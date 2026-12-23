@@ -9,7 +9,7 @@
   gap: var(--nav-gap);
   padding: var(--nav-padding);
   border-bottom: 1px solid var(--color-border);
-  background: var(--color-surface);
+  background: var(--color-page);
   color: var(--color-text);
 }
 .el-nav a {
@@ -25,7 +25,7 @@
   align-items: center;
   gap: var(--space-2);
   border-radius: var(--nav-mark-radius);
-  color: var(--color-logo); /* purple wordmark */
+  color: var(--color-logo);
   font-size: var(--text-logo);
   font-weight: var(--font-weight-medium);
 }
@@ -35,10 +35,14 @@
   width: var(--nav-mark-size);
   height: var(--nav-mark-size);
   border-radius: var(--nav-mark-radius);
-  background: var(--color-logo); /* same purple as the wordmark */
+  background: var(--color-logo);
   color: var(--color-on-accent);
   font-size: var(--text-mark);
   line-height: 1;
+}
+.el-nav__city {
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-regular);
 }
 .el-nav__links {
   display: flex;
@@ -47,13 +51,14 @@
 }
 .el-nav__link {
   border-radius: var(--space-1);
-  color: var(--color-text-secondary);
+  color: var(--color-text);
   font-size: var(--text-body);
   font-weight: var(--font-weight-regular);
   white-space: nowrap;
 }
 .el-nav__link:hover {
-  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .el-nav__link--active {
   color: var(--color-text);
@@ -69,14 +74,14 @@
 .el-nav__join {
   flex-shrink: 0;
   padding: var(--button-padding);
-  border-radius: var(--radius-button);
-  background: var(--color-brand);
-  color: var(--color-on-brand);
+  border-radius: var(--radius-pill);
+  background: var(--color-chip-fill);
+  color: var(--color-text);
   font-size: var(--text-body);
   font-weight: var(--font-weight-medium);
 }
 .el-nav__join:hover {
-  background: var(--color-brand-hover);
+  background: var(--color-brand-soft);
 }
 
 /* Signed-in (demo) state: avatar + click-to-open menu */
@@ -101,8 +106,8 @@
   width: var(--avatar-size);
   height: var(--avatar-size);
   border-radius: var(--radius-pill);
-  background: var(--color-brand);
-  color: var(--color-on-brand);
+  background: var(--going-face-2);
+  color: var(--color-text);
   font-size: var(--text-meta);
   font-weight: var(--font-weight-medium);
 }
@@ -148,7 +153,7 @@
 /* The navbar is see-through over the band: no white bar, no bottom border */
 /* ...and it sits in the same column as the title and the search bar (same max-width, same left edge) */
 .el-hero-band .el-nav {
-  max-width: var(--content-max-width-padded);
+  max-width: var(--wide-max-width);
   margin-inline: auto;
   padding-inline: var(--page-gutter);
   border-bottom: 0;
@@ -156,7 +161,7 @@
 }
 /* Same column as the page content below */
 .el-hero-band__inner {
-  max-width: var(--content-max-width-padded);
+  max-width: var(--wide-max-width);
   margin: 0 auto;
   padding: var(--hero-band-padding-top) var(--page-gutter) 0;
 }
@@ -199,7 +204,7 @@
 /* ---------- Page container ---------- */
 .eventloop-content.explore-content {
   width: 100%;
-  max-width: var(--content-max-width-padded);
+  max-width: var(--wide-max-width);
   margin: 0 auto;
   padding: var(--page-padding);
 }
@@ -1046,7 +1051,7 @@
       -1 *
         min(
           var(--search-overhang),
-          (100vw - var(--content-max-width)) / 2 - var(--search-overhang-edge)
+          (100vw - var(--wide-max-width)) / 2 - var(--search-overhang-edge)
         )
     );
   }
@@ -1285,5 +1290,91 @@
   .el-search-card__seg-button > .el-search-card__seg-chevron {
     width: var(--icon-xs);
     height: var(--icon-xs);
+  }
+}
+
+/* ---------- Footer (components/site-footer.tsx) ---------- */
+.el-foot {
+  margin-top: var(--space-8);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--text-body);
+}
+.el-foot__in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-7);
+  max-width: var(--wide-max-width);
+  margin: 0 auto;
+  padding: var(--space-7) var(--page-gutter) var(--space-5);
+}
+.el-foot :is(h2, p) {
+  margin: 0;
+}
+.el-foot__about > a {
+  font-size: var(--text-event-section);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--tracking-title);
+}
+.el-foot__about p {
+  max-width: var(--foot-text-width);
+  line-height: 1.5;
+}
+.el-foot nav {
+  display: flex;
+  gap: var(--space-8);
+}
+.el-foot nav > div {
+  display: grid;
+  align-content: start;
+}
+.el-foot h2 {
+  margin-bottom: var(--space-1);
+  font-size: var(--text-pill);
+  font-weight: var(--font-weight-regular);
+}
+.el-foot a {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: var(--foot-link-height);
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+}
+.el-foot a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.el-foot a:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.el-foot__demo {
+  grid-column: 1 / -1;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-pill);
+}
+@media (max-width: 720px) {
+  .el-nav__city {
+    display: none; /* no room next to the links */
+  }
+  .el-foot__in {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    padding: var(--space-6) var(--page-gutter-mobile) var(--space-5);
+  }
+  .el-foot nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5) var(--space-4);
+  }
+  .el-foot a {
+    min-height: var(--tap-min);
+  }
+  /* Event page: the price pill floats over the end of the page */
+  .event-details-page .el-foot__in {
+    padding-bottom: calc(var(--details-bar-space) + var(--space-5));
   }
 }

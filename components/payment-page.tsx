@@ -9,6 +9,7 @@ export default function PaymentPage() {
   const [state, setState] = useState<{
     event: EventRecord | null;
     tickets: number;
+    alone: boolean;
   } | null>(null);
   useEffect(() => {
     // Tickets need an account (e.g. someone opened this URL directly).
@@ -17,6 +18,7 @@ export default function PaymentPage() {
     setState({
       event: findEvent(params.get("event") || "") ?? null,
       tickets: Number(params.get("tickets")) || 0,
+      alone: params.get("alone") === "1",
     });
   }, []);
 
@@ -26,7 +28,7 @@ export default function PaymentPage() {
         <p className="el-details__loading">Loading…</p>
       </BookingPage>
     );
-  const { event, tickets } = state;
+  const { event, tickets, alone } = state;
   const price = event ? eventPriceValue(event) : null;
   if (!event || !price || tickets < 1 || tickets > MAX_TICKETS)
     return (
@@ -37,5 +39,5 @@ export default function PaymentPage() {
         label={event ? "Back to event" : "Explore events"}
       />
     );
-  return <Payment event={event} unitPrice={price} tickets={tickets} />;
+  return <Payment event={event} unitPrice={price} tickets={tickets} alone={alone} />;
 }

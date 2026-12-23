@@ -1,2 +1,5 @@
-import EventloopScreen from '@/components/eventloop-screen'
-export default function SavedPage(){return <EventloopScreen savedOnly/>}
+import SavedScreen from "@/components/saved-screen";
+
+export default function SavedPage() {
+  return <SavedScreen />;
+}

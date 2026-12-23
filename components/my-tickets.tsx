@@ -13,6 +13,7 @@ import {
   type EventRecord,
 } from "./event-data";
 import { readBookings, ticketLabel, type Booking } from "./booking";
+import { meetLine } from "./meet-up";
 import AddToCalendar from "./add-to-calendar";
 
 /** My Tickets: every demo booking made in this browser. Styles: app/tickets.css. */
@@ -74,6 +75,9 @@ export default function MyTickets() {
                     <p>{eventLocation(event)}</p>
                     <p>{eventDate(event)}</p>
                     <p>{ticketLabel(booking.tickets, booking.free)}</p>
+                    {booking.alone && meetLine(event) && (
+                      <p className="el-ticket__meet">{meetLine(event)}</p>
+                    )}
                   </div>
                   <div className="el-ticket__side">
                     <span className="el-ticket__status">

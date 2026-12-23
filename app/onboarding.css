@@ -391,21 +391,6 @@
 }
 
 /* ---------- Explore: quiet footer ---------- */
-.el-explore-footer {
-  margin-top: var(--space-7);
-  padding: var(--space-5) var(--space-4);
-  border-top: 1px solid var(--color-border);
-  color: var(--color-text-secondary);
-  font-size: var(--text-body);
-  text-align: center;
-}
-.el-explore-footer p {
-  margin: 0;
-}
-.el-explore-footer .el-details__map {
-  min-height: var(--tap-min);
-}
-
 /* ---------- Header additions ---------- */
 /* "Become a host": text link left of the avatar; hidden on narrow phones (the footer has it) */
 .el-nav__become {
@@ -413,16 +398,18 @@
   align-items: center;
   min-height: var(--tap-min);
 }
-@media (max-width: 480px) {
+@media (max-width: 720px) {
   .el-nav__become {
     display: none;
   }
 }
-/* Signed out on narrow phones: Saved/Tickets need an account anyway, so make room for Log in + Sign up. */
-@media (max-width: 400px) {
+/* Signed out on narrow phones: no room for Saved/Tickets next to Log in + Sign up; Saved becomes an icon (reminders.css). */
+@media (max-width: 520px) {
   .el-nav--guest .el-nav__link--member {
     display: none;
   }
+}
+@media (max-width: 400px) {
   .el-nav__avatar-button svg {
     display: none;
   }

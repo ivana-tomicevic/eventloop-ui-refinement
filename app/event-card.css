@@ -5,24 +5,31 @@
   flex-direction: column;
   height: 100%;
   min-width: 0;
-  border: 1px solid transparent; /* the shadow outlines the card */
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
+  border-radius: var(--radius-photo);
   color: var(--color-text);
-  box-shadow: var(--shadow-card);
-  transition:
-    transform 200ms ease,
-    box-shadow 200ms ease;
 }
-.el-card:hover {
-  transform: translateY(var(--card-hover-lift));
-  box-shadow: var(--shadow-popover);
+/* Organizer: status and actions belong to the card, so it gets a box */
+.el-card--boxed {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+.el-card--boxed .el-card__media {
+  border-radius: var(--radius-photo) var(--radius-photo) 0 0;
+}
+.el-card--boxed .el-card__body {
+  padding: var(--card-padding);
+}
+.el-card__media img {
+  transition: transform 300ms ease;
+}
+.el-card__link:is(a):hover .el-card__media img {
+  transform: scale(1.03);
 }
 @media (prefers-reduced-motion: reduce) {
-  .el-card {
+  .el-card__media img {
     transition: none;
   }
-  .el-card:hover {
+  .el-card__link:is(a):hover .el-card__media img {
     transform: none;
   }
 }
@@ -43,10 +50,9 @@
 
 .el-card__media {
   position: relative;
-  aspect-ratio: var(--card-media-ratio);
+  aspect-ratio: var(--card-photo-ratio);
   overflow: hidden;
-  border-radius: calc(var(--radius-card) - 1px) calc(var(--radius-card) - 1px) 0
-    0;
+  border-radius: var(--radius-photo);
   background: var(--photo-placeholder);
 }
 .el-card__media img {
@@ -77,7 +83,7 @@
   background: var(--color-hot);
   color: var(--color-on-hot);
 }
-/* Starts within 2 hours, or started less than 2 hours ago */
+/* Starts within the hour */
 .el-card__chip--live {
   background: var(--color-live);
   color: var(--color-on-live);
@@ -93,13 +99,13 @@
   height: var(--card-save-size);
   padding: 0;
   border: 0;
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-save);
-  color: var(--color-text);
+  border-radius: var(--radius-button);
+  background: none;
+  color: var(--color-on-photo);
+  filter: var(--save-shade); /* keeps the white line visible on light photos */
   cursor: pointer;
 }
-/* 44x44 touch target around the smaller visible circle */
+/* 44x44 touch target around the icon */
 .el-card__save::after {
   content: "";
   position: absolute;
@@ -109,18 +115,21 @@
   height: var(--tap-min);
   transform: translate(-50%, -50%);
 }
-.el-card__save svg {
+.el-card__save svg,
+.ev .el-card__save svg {
   width: var(--card-save-icon);
   height: var(--card-save-icon);
 }
-/* Saved: the same bookmark filled with ink (fill="currentColor") on a soft peach circle, so a row of
-   saved cards stays light. Ink on peach 14.8:1. No red: coral is for urgency only. */
-.el-card__save--active {
-  background: var(--color-saved-bg);
-  color: var(--color-text);
+/* Just the bookmark, no circle: outline = not saved, filled = saved. */
+.el-card__save:hover svg {
+  fill: var(--save-hover);
+}
+.el-card__save--active svg,
+.el-card__save--active:hover svg {
+  fill: currentColor;
 }
 .el-card__save:focus-visible {
-  outline: 2px solid var(--color-focus);
+  outline: 2px solid var(--color-on-photo);
   outline-offset: 2px;
 }
 
@@ -128,7 +137,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: var(--card-padding);
+  padding: var(--card-photo-gap) 0 0;
 }
 .el-card__body :where(p, h3) {
   margin: 0;
@@ -141,28 +150,75 @@
   font-weight: var(--font-weight-medium);
 }
 .el-card__title {
-  margin-bottom: var(--card-line-gap);
+  margin-bottom: var(--space-2);
   color: var(--color-text);
   font-size: var(--text-card-title);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-bold);
   line-height: 1.25;
   letter-spacing: 0;
 }
-.el-card__meta {
-  margin-bottom: var(--card-meta-gap);
-  color: var(--color-text-muted);
-  font-size: var(--text-meta);
-  font-weight: var(--font-weight-regular);
-}
-
-/* Price row pinned to the bottom so cards in a row line up */
+/* Last row: who is going on the left, the price at the end; at the bottom, so a row of cards lines up */
 .el-card__footer {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: var(--space-2);
   margin-top: auto;
+  padding-top: var(--space-2);
+}
+/* Three circles instead of faces, in three tones of salmon */
+.el-going {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-meta);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.el-going__faces {
+  display: flex;
+}
+.el-going__faces span {
+  width: var(--going-face-size);
+  height: var(--going-face-size);
+  border: 2px solid var(--going-ring, var(--color-page));
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-pill);
+  background: var(--going-face-1);
+  color: var(--color-cup-ink);
+  font-size: var(--text-initial);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+}
+.el-going__faces span + span {
+  margin-left: var(--going-face-overlap);
+}
+.el-going__faces span:nth-child(2) {
+  background: var(--going-face-2);
+}
+.el-going__faces span:nth-child(3) {
+  background: var(--going-face-3);
+}
+/* The narrowest phones: one circle, so the price keeps its place */
+@media (max-width: 360px) {
+  .el-going__faces span + span {
+    display: none;
+  }
+}
+.el-card--boxed {
+  --going-ring: var(--color-surface);
+}
+.el-card__meta {
+  min-width: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-section-label);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.4;
 }
 .el-card__price {
+  flex: none;
+  margin-left: auto;
   color: var(--color-text);
   font-size: var(--text-price);
   font-weight: var(--font-weight-bold);
@@ -170,25 +226,30 @@
   line-height: 1.2;
 }
 
-/* "Spanish & English": quiet line with a languages icon (right of the price; under the
-   location on the featured card). Shown only when the event has a language. */
-.el-card__lang {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  min-width: 0;
-  margin-left: var(--space-2);
-  color: var(--color-text-secondary);
-  font-size: var(--text-meta);
+/* The tag on the event page: the host introduces guests to each other */
+.el-card__solo {
+  padding: var(--chip-padding);
+  border-radius: var(--radius-pill);
+  background: var(--color-solo);
+  color: var(--color-on-solo);
+  font-size: var(--text-chip);
   font-weight: var(--font-weight-medium);
-  text-align: right;
-}
-.el-card__lang svg {
-  flex-shrink: 0;
-  width: var(--icon-xs);
-  height: var(--icon-xs);
+  line-height: 1.3;
 }
 
+/* "Spanish & English": white over the darkened bottom of the photo. Only when the event has a language. */
+.el-card .el-card__lang {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: var(--card-photo-gap) var(--card-photo-gap);
+  background: var(--photo-shade-card);
+  color: var(--color-on-photo);
+  font-size: var(--text-meta);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.3;
+}
 /* Optional bottom row inside the card, outside the link (organizer status + actions) */
 .el-card__actions {
   display: flex;
@@ -204,4 +265,19 @@
   margin-top: var(--space-2);
   color: var(--color-text-muted);
   font-size: var(--text-meta);
+}
+
+@media (max-width: 720px) {
+  .el-card__title {
+    font-size: var(--text-input);
+  }
+  .el-card__meta {
+    font-size: var(--text-meta);
+  }
+  .el-card__lang {
+    font-size: var(--text-pill);
+  }
+  .el-card__chip-rest {
+    display: none;
+  }
 }
