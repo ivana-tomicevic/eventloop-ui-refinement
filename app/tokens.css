@@ -17,7 +17,7 @@
   /* Surfaces */
   --color-page: #ffffff; /* pure white, like samsung.com: every screen */
   --color-surface: #ffffff; /* cards, header, inputs */
-  --color-chip-fill: #f4f4f4; /* what lies on the page: days, vibes, Filters, search, Sign up, the reminder and the event bar */
+  --color-chip-fill: #f4f4f4; /* what lies on the page: days, search, Sign up, the reminder and the event bar */
   --color-selected: #f0bea8; /* the picked day, a pressed vibe or filter: salmon */
   --color-on-selected: var(--color-cup-ink);
   /* Every screen, the Explore hero included: one flat colour, no gradient. */
