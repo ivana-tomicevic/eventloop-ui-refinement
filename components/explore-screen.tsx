@@ -51,7 +51,7 @@ const names = (list: string[]) =>
   list.length < 2 ? list.join("") : `${list.slice(0, -1).join(", ")} or ${list.at(-1)}`;
 
 /**
- * Explore. The search is in the navbar. One row holds the days with "Pick a date", five vibes and
+ * Explore. The search is in the navbar. One row holds the days with "Pick a date", four vibes and
  * Filters. Then the evenings where the host introduces the people who come alone, and the other
  * events, soonest first. Everything else lives in the Filters panel.
  */

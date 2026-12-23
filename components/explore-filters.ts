@@ -42,7 +42,8 @@ export const LANGUAGES: { id: Language; label: string }[] = [
 ];
 
 const hasMood = (e: EventRecord, id: string) => (e.moods || []).includes(id);
-/** The five vibes on Explore, picked with one tap. They read the mood tags the events already have. */
+/** The four vibes on Explore, picked with one tap: what kind of evening, never who you go with. Every demo
+    event has at least one. They read the mood tags of the events ("solo" is the old id for calm). */
 export const EXPLORE_VIBES: {
   id: string;
   label: string;
@@ -56,8 +57,7 @@ export const EXPLORE_VIBES: {
   // Runs and basketball are easy to join alone, but they are not chill.
   { id: "chill", label: "Chill", match: (e) => hasMood(e, "solo") && !hasMood(e, "get-moving") },
   { id: "get-moving", label: "Get moving", match: (e) => hasMood(e, "get-moving") },
-  { id: "dance", label: "Dance it out", match: (e) => hasMood(e, "dance") },
-  { id: "try-new", label: "Try something new", match: (e) => hasMood(e, "try-new") },
+  { id: "big-night", label: "Big night out", match: (e) => hasMood(e, "big-night") },
 ];
 
 /* ---------- Time ---------- */
@@ -128,7 +128,7 @@ const MEANS: { words: string[]; match: (e: EventRecord) => boolean }[] = [
   { words: ["concert", "concerts", "gig", "gigs", "music"], match: (e) => e.category === "music" },
   { words: ["club", "party", "dance", "dancing"], match: (e) => hasMood(e, "dance") },
   { words: ["art", "arts", "culture", "museum"], match: (e) => e.category === "culture" },
-  { words: ["chill", "relax", "relaxed", "relaxing", "calm"], match: (e) => hasMood(e, "solo") },
+  { words: ["chill", "relax", "relaxed", "relaxing", "calm"], match: EXPLORE_VIBES[1].match },
   { words: ["free"], match: (e) => eventPriceValue(e) === 0 },
 ];
 /** Every meaningful word of the query has to fit the event ("chill jazz" = chill AND jazz). */
