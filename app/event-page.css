@@ -234,6 +234,10 @@
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-6);
   }
+  /* Right under time and place: it is what sets these evenings apart */
+  .ev .el-meet {
+    order: -1;
+  }
 }
 @media (max-width: 720px) {
   .ev {
@@ -277,8 +281,11 @@
     box-shadow: var(--shadow-float);
   }
   .ev__text {
-    margin-top: var(--space-6);
+    margin-top: var(--space-4);
     padding: 0;
+  }
+  .ev .el-meet {
+    padding: var(--space-4) var(--plus-inset-mobile);
   }
   .ev__about p:first-child {
     font-size: var(--text-feat-title);
