@@ -15,7 +15,7 @@
  */
 @theme static {
   /* Surfaces */
-  --color-page: #f9f9f7; /* TRY: a grain warmer than #f5f5f7 */
+  --color-page: #f9f9f7; /* a barely warm off-white: every screen */
   --color-surface: #ffffff; /* cards, header, inputs */
   --color-chip-fill: #efeeea; /* vibes, Filters, search and Sign up: a soft tone of the page instead of bright white */
   /* Every screen, the Explore hero included: one flat colour, no gradient. */
@@ -92,7 +92,7 @@
   --color-error-border: #e5484d; /* input border in the error state (non-text) */
 
   /* Input fields: filled at rest, white with a muted border on focus */
-  --color-field: #f6f6f3;
+  --color-field: #f3f3f0;
   --color-field-hover: #ecebe7;
 
   /* Modal backdrop */

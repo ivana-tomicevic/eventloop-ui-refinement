@@ -5,7 +5,7 @@
   max-width: var(--page-max-width);
   margin: 0 auto;
   padding: var(--page-padding);
-  /* The form sits right on the grey page, so its fields are white */
+  /* The form sits right on the page, so its fields are white */
   --color-field: var(--color-surface);
 }
 
@@ -242,7 +242,7 @@
 
 .el-create__fields {
   /* Fields are grey on the white sheet */
-  --color-field: var(--color-page);
+  --color-field: var(--color-chip-fill);
   display: grid;
   padding: var(--space-6);
   border-radius: var(--radius-sheet);
