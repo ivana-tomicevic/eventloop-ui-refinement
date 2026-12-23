@@ -12,8 +12,10 @@ export default function SiteFooter() {
   return (
     <footer className="el-foot">
       <div className="el-foot__in">
+        <a className="el-foot__logo" href="/">
+          eventloop
+        </a>
         <div className="el-foot__about">
-          <a href="/">eventloop</a>
           <p>Small events in Madrid. Come with friends or on your own.</p>
         </div>
         <nav aria-label="Footer">

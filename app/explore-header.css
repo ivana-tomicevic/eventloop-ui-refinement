@@ -40,7 +40,13 @@
   font-size: var(--text-mark);
   line-height: 1;
 }
+.el-nav__wordmark,
+.el-nav__mark {
+  font-family: var(--font-logo);
+  font-weight: var(--font-weight-regular);
+}
 .el-nav__city {
+  font-size: var(--text-body);
   color: var(--color-text-muted);
   font-weight: var(--font-weight-regular);
 }
@@ -1296,8 +1302,8 @@
 /* ---------- Footer (components/site-footer.tsx) ---------- */
 .el-foot {
   margin-top: var(--space-8);
-  border-top: 1px solid var(--color-border);
-  color: var(--color-text-muted);
+  background: var(--color-live);
+  color: var(--color-text);
   font-size: var(--text-body);
 }
 .el-foot__in {
@@ -1311,10 +1317,17 @@
 .el-foot :is(h2, p) {
   margin: 0;
 }
-.el-foot__about > a {
-  font-size: var(--text-event-section);
-  font-weight: var(--font-weight-bold);
+.el-foot .el-foot__logo {
+  grid-column: 1 / -1;
+  width: 100%;
+  font-family: var(--font-logo);
+  font-size: var(--text-foot-logo);
+  font-weight: var(--font-weight-regular);
   letter-spacing: var(--tracking-title);
+  line-height: 1;
+}
+.el-foot .el-foot__logo:hover {
+  text-decoration: none;
 }
 .el-foot__about p {
   max-width: var(--foot-text-width);
@@ -1352,8 +1365,6 @@
 }
 .el-foot__demo {
   grid-column: 1 / -1;
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--color-border);
   font-size: var(--text-pill);
 }
 @media (max-width: 720px) {

@@ -81,6 +81,8 @@
   --color-on-accent: #ffffff;
   /* Logo: the wordmark and the "e" mark, in ink */
   --color-logo: var(--color-text);
+  --font-logo: var(--font-bowlby), var(--font-sans); /* the wordmark and the "e" mark, nothing else */
+  --text-foot-logo: clamp(40px, 16.5vw - 10px, 227px); /* the wordmark across the footer */
 
   /* Clay: switches, the dot on Saved. Never a normal button */
   --color-picked: #c2622c;
@@ -176,7 +178,7 @@
   /* Explore uses 13 (small), 15 (text), 17 (names, prices), 24 and 40 (headings); 16 only in fields */
   --text-page-title: 24px;
   --text-page-title-mobile: 24px;
-  --text-logo: 16px;
+  --text-logo: 20px;
   --text-body: 15px; /* nav links, segments, buttons, empty-state copy */
   --text-input: 16px; /* never below 16px: mobile Safari zooms into smaller fields */
   --text-empty-title: 18px;

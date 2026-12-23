@@ -1,12 +1,20 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Urbanist } from 'next/font/google'
+import { Bowlby_One, Urbanist } from 'next/font/google'
 import './globals.css'
 
 // Self-hosted at build time by next/font; exposed as --font-urbanist and used via the --font-sans token.
 const urbanist = Urbanist({
   subsets: ['latin', 'latin-ext'],
   variable: '--font-urbanist',
+  display: 'swap',
+})
+
+// Only for the logo.
+const bowlby = Bowlby_One({
+  weight: '400',
+  subsets: ['latin'],
+  variable: '--font-bowlby',
   display: 'swap',
 })
 
@@ -44,7 +52,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={urbanist.variable}>
+    <html lang="en" className={`${urbanist.variable} ${bowlby.variable}`}>
       <body className="antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
