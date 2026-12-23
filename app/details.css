@@ -283,7 +283,7 @@
   padding: var(--space-4) var(--space-5);
   border-radius: var(--radius-card);
   background: var(--solo-gradient);
-  color: var(--color-text);
+  color: var(--color-cup-ink);
   font-size: var(--text-input);
   line-height: 1.45;
   text-align: left;
