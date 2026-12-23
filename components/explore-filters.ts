@@ -50,16 +50,16 @@ export const EXPLORE_VIBES: {
   match: (e: EventRecord) => boolean;
 }[] = [
   {
-    id: "mingle",
-    label: "Mingle",
+    id: "meet-people",
+    label: "Meet people",
     match: (e) => Boolean(e.soloFriendly) || hasMood(e, "easy-to-talk"),
   },
   { id: "date-night", label: "Date night", match: (e) => hasMood(e, "date-night") },
   { id: "loud", label: "Loud & late", match: (e) => hasMood(e, "loud") },
-  // Runs and basketball are easy to join alone, but they are not low-key.
-  { id: "low-key", label: "Low-key", match: (e) => hasMood(e, "solo") && !hasMood(e, "get-moving") },
+  // Runs and basketball are easy to join alone, but they are not chill.
+  { id: "chill", label: "Chill", match: (e) => hasMood(e, "solo") && !hasMood(e, "get-moving") },
   { id: "fresh-air", label: "Fresh air", match: (e) => hasMood(e, "fresh-air") },
-  { id: "sweat", label: "Break a sweat", match: (e) => hasMood(e, "sweat") },
+  { id: "get-moving", label: "Get moving", match: (e) => hasMood(e, "sweat") },
 ];
 
 /* ---------- Time ---------- */
