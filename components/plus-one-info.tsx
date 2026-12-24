@@ -3,7 +3,7 @@ import { MEET_EARLY_MIN } from "./event-data";
 
 /**
  * On top of the list with only "Host introduces you" events: the heading, and under it a low pale
- * salmon row with a question. Pressing it opens why these events exist and how it works; closed at
+ * peach row with a question. Pressing it opens why these events exist and how it works; closed at
  * first. The text holds for every event in the list, so it names none of them.
  * Styles: .ex-plus-info in app/explore-screen.css.
  */
