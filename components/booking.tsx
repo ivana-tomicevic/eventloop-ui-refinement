@@ -13,6 +13,7 @@ import OnboardingShell from "./onboarding-shell";
 import FieldError from "./field-error";
 import AddToCalendar from "./add-to-calendar";
 import { AloneChoice, MeetReminder } from "./meet-up";
+import { refundLine } from "./refund";
 import { accountName, currentUserId, isSignedIn } from "./auth";
 import {
   eventDate,
@@ -21,6 +22,7 @@ import {
   eventLocation,
   formatPrice,
   spotsLeft,
+  TICKETS_KEY,
   type EventRecord,
 } from "./event-data";
 
@@ -36,7 +38,6 @@ export const MAX_TICKETS = 4;
 export const maxTickets = (event: EventRecord) =>
   Math.min(MAX_TICKETS, spotsLeft(event) ?? MAX_TICKETS);
 const ORDER_KEY = "eventloop-demo-order"; // last confirmed booking (confirmation page)
-const TICKETS_KEY = "eventloop-demo-tickets"; // all bookings in this browser (My Tickets)
 
 export type Booking = {
   id: string;
@@ -49,6 +50,8 @@ export type Booking = {
   /** Account that booked it. Bookings from before this field have none. */
   ownerId?: string;
   confirmed: true;
+  /** Set once cancelled: who did it and how many euros went back. */
+  cancelled?: { by: "guest" | "host"; refund: number };
 };
 
 /** A new order id, made once when the order is confirmed. */
@@ -109,7 +112,8 @@ export function readLastBooking(eventId: string): Booking | null {
     const b = JSON.parse(localStorage.getItem(ORDER_KEY) || "null");
     if (!b?.confirmed || String(b.eventId) !== eventId) return null;
     const booking = normalise(b);
-    return isMyBooking(booking) ? booking : null;
+    const cancelled = readBookings().some((b) => b.id === booking.id && b.cancelled);
+    return isMyBooking(booking) && !cancelled ? booking : null;
   } catch {
     return null;
   }
@@ -130,6 +134,30 @@ export function readBookings(): Booking[] {
   }
 }
 
+/** Marks bookings as cancelled. False when the browser refuses the write. */
+function cancelWhere(
+  match: (b: Booking) => boolean,
+  cancel: (b: Booking) => NonNullable<Booking["cancelled"]>,
+) {
+  const next = readBookings().map((b) =>
+    match(b) && !b.cancelled ? { ...b, cancelled: cancel(b) } : b,
+  );
+  try {
+    localStorage.setItem(TICKETS_KEY, JSON.stringify(next));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** The guest cancels one booking. It stays in My tickets, and its spots are free again. */
+export const cancelBooking = (id: string, refund: number) =>
+  cancelWhere((b) => b.id === id, () => ({ by: "guest", refund }));
+
+/** The host cancels the event: everyone gets everything back, however late it is. */
+export const cancelEventBookings = (eventId: string) =>
+  cancelWhere((b) => b.eventId === eventId, (b) => ({ by: "host", refund: b.total }));
+
 /** Accepts the old demo order shape ({quantities: {general, vip, student}}) too. */
 function normalise(raw: Record<string, unknown>): Booking {
   const q = (raw.quantities || {}) as Record<string, number>;
@@ -147,6 +175,7 @@ function normalise(raw: Record<string, unknown>): Booking {
     alone: raw.alone === true,
     ownerId: raw.ownerId ? String(raw.ownerId) : undefined,
     confirmed: true,
+    cancelled: raw.cancelled as Booking["cancelled"],
   };
 }
 
@@ -322,6 +351,7 @@ export function FreeJoin({ event }: { event: EventRecord }) {
         <AloneChoice event={event} count={spots} checked={alone} onChange={setAlone} />
         <TicketHolder free />
         <Total total={0} />
+        <p className="el-join__cancel">Free cancellation until it starts.</p>
         <button
           type="submit"
           className="el-details__cta el-join__submit"
@@ -375,6 +405,7 @@ export function PaidCheckout({
         <AloneChoice event={event} count={tickets} checked={alone} onChange={setAlone} />
         <TicketHolder free={false} />
         <Total total={unitPrice * tickets} />
+        <p className="el-join__cancel">{refundLine(event)}</p>
         <button type="submit" className="el-details__cta el-join__submit">
           Continue to payment
         </button>
@@ -505,6 +536,7 @@ export function Payment({
           />
         </div>
         <Total total={total} />
+        <p className="el-join__cancel">{refundLine(event)}</p>
         <button
           type="submit"
           className="el-details__cta el-join__submit"

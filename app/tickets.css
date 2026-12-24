@@ -183,6 +183,92 @@
   }
 }
 
+/* ---------- Cancelling (components/cancel-ticket.tsx, refund.ts) ---------- */
+/* Checkout: "Free cancellation until 17:00", said before paying */
+.el-join__cancel {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--text-meta);
+  font-weight: var(--font-weight-medium);
+}
+/* Quiet on purpose: text, not a button next to "Add to calendar". Above the card's link */
+.el-ticket__cancel {
+  position: relative;
+  z-index: 1;
+  min-height: var(--tap-min);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  font-size: var(--text-meta);
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+}
+.el-ticket__cancel:hover {
+  color: var(--color-text);
+}
+.el-ticket__cancel:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.el-ticket--cancelled .el-ticket__thumb img {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+.el-ticket--cancelled .el-ticket__status,
+.el-ticket__refund {
+  color: var(--color-text-muted);
+}
+.el-ticket__refund {
+  font-size: var(--text-meta);
+}
+.el-cancel {
+  width: min(var(--cancel-width), calc(100vw - 2 * var(--page-gutter-mobile)));
+  max-width: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sheet);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+.el-cancel::backdrop {
+  background: var(--color-scrim);
+}
+.el-cancel__box {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+}
+.el-cancel :is(h2, p) {
+  margin: 0;
+}
+.el-cancel h2 {
+  font-size: var(--text-page-title);
+  font-weight: var(--font-weight-heavy);
+  letter-spacing: var(--tracking-title);
+  line-height: 1.2;
+}
+.el-cancel__event {
+  display: grid;
+  font-weight: var(--font-weight-semibold);
+}
+.el-cancel__event span {
+  color: var(--color-text-muted);
+  font-size: var(--text-meta);
+  font-weight: var(--font-weight-regular);
+}
+.el-cancel__actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+.el-cancel__actions button {
+  max-width: none;
+  border-width: 1px;
+}
+
 /* ---------- "Add to calendar" (components/add-to-calendar.tsx) ---------- */
 /* Secondary button (.el-org__btn, 44px) + menu (.el-nav__menu); sits above the card's link */
 .el-cal {
@@ -217,4 +303,8 @@
 .el-ticket__body .el-ticket__meet {
   color: var(--color-text);
   font-weight: var(--font-weight-semibold);
+}
+/* The same line as in My events, here without a close button */
+.el-tickets__notice {
+  min-height: var(--tap-min);
 }
