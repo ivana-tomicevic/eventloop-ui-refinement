@@ -68,7 +68,7 @@ export default function SavedScreen() {
                 <div key={e.id} className="sv__item">
                   <EventCard event={e} saved onSave={() => remove(e)} timeOnly={g.timeOnly} />
                   {/* Saving is enough, no ticket needed. Too late once it has started. */}
-                  {eventTiming(e, now).state === "upcoming" && <AddToCalendar event={e} quiet />}
+                  {eventTiming(e, now).state === "upcoming" && <AddToCalendar event={e} small />}
                 </div>
               ))}
             </div>
