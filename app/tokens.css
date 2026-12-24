@@ -81,7 +81,7 @@
   --color-on-accent: #ffffff;
   /* Logo */
   --color-logo: var(--color-brand); /* the wordmark, and the "e" on phones */
-  --color-logo-mark: #bd98e6; /* the square behind the "e": the lilac of the tags, one step stronger. Only here, never for text */
+  --color-logo-mark: var(--color-solo); /* the square behind the "e": the lilac of the tags */
 
   /* Navy: switches, the dot on Saved */
   --color-picked: var(--color-brand);
