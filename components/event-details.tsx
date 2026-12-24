@@ -218,7 +218,8 @@ export default function EventDetails({ id }: { id: string }) {
             )}
             {entry && <p>{entry}</p>}
           </div>
-          {timing.state === "upcoming" && <ComingAlone event={event} />}
+          {/* It says "tick it when you book", so not once booking is impossible: started or sold out */}
+          {timing.state === "upcoming" && left !== 0 && <ComingAlone event={event} />}
         </div>
       </article>
       <SiteFooter />
