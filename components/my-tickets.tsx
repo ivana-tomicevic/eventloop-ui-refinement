@@ -154,24 +154,26 @@ export default function MyTickets() {
                         <span className="el-card__price">
                           {booking.free ? "Free" : formatPrice(booking.total)}
                         </span>
-                        <AddToCalendar event={event} />
-                        {canCancel(event) && (
-                          <button
-                            type="button"
-                            className="el-ticket__cancel"
-                            aria-label={`Cancel ${booking.tickets > 1 ? "tickets" : "ticket"} for ${event.title}`}
-                            onClick={() => {
-                              setNotice("");
-                              setAsking({
-                                booking,
-                                event,
-                                refund: refundNow(event, booking.total),
-                              });
-                            }}
-                          >
-                            Cancel {booking.tickets > 1 ? "tickets" : "ticket"}
-                          </button>
-                        )}
+                        <div className="el-ticket__actions">
+                          <AddToCalendar event={event} quiet />
+                          {canCancel(event) && (
+                            <button
+                              type="button"
+                              className="el-cal__link"
+                              aria-label={`Cancel ${booking.tickets > 1 ? "tickets" : "ticket"} for ${event.title}`}
+                              onClick={() => {
+                                setNotice("");
+                                setAsking({
+                                  booking,
+                                  event,
+                                  refund: refundNow(event, booking.total),
+                                });
+                              }}
+                            >
+                              Cancel {booking.tickets > 1 ? "tickets" : "ticket"}
+                            </button>
+                          )}
+                        </div>
                       </>
                     )}
                   </div>

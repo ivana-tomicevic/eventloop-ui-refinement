@@ -23,7 +23,7 @@ export default function AddToCalendar({
   event: EventRecord;
   /** Full width, e.g. under the confirmation's main button. */
   wide?: boolean;
-  /** Underlined text instead of a button, under each card on Saved; the title tells screen readers which one. */
+  /** Underlined text instead of a button, under each card on Saved and in My tickets; the title tells screen readers which one. */
   quiet?: boolean;
 }) {
   const [open, setOpen] = useState(false);

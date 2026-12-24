@@ -80,18 +80,16 @@
   box-shadow: var(--shadow-card);
   color: inherit;
   text-decoration: none;
-  transition:
-    transform 200ms ease,
-    box-shadow 200ms ease;
-}
-.el-ticket:hover {
-  transform: translateY(var(--card-hover-lift));
-  box-shadow: var(--shadow-popover);
 }
 /* The title link covers the whole card; the ring goes round the card */
 .el-ticket__link {
   color: inherit;
   text-decoration: none;
+}
+/* The card stays still under the mouse; only the title answers */
+.el-ticket__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .el-ticket__link::before {
   content: "";
@@ -109,14 +107,6 @@
 /* An open calendar menu stays above the next ticket (and its calendar button, z-index 1) */
 .el-ticket:has(.el-cal__menu) {
   z-index: 2;
-}
-@media (prefers-reduced-motion: reduce) {
-  .el-ticket {
-    transition: none;
-  }
-  .el-ticket:hover {
-    transform: none;
-  }
 }
 .el-ticket__thumb {
   position: relative;
@@ -181,6 +171,9 @@
     padding-top: var(--space-3);
     border-top: 1px solid var(--color-border);
   }
+  .el-ticket__actions {
+    flex-basis: 100%;
+  }
 }
 
 /* ---------- Cancelling (components/cancel-ticket.tsx, refund.ts) ---------- */
@@ -191,25 +184,15 @@
   font-size: var(--text-meta);
   font-weight: var(--font-weight-medium);
 }
-/* Quiet on purpose: text, not a button next to "Add to calendar". Above the card's link */
-.el-ticket__cancel {
+/* "Add to calendar" and "Cancel ticket": one row of the same quiet text (.el-cal__link), above the card's link */
+.el-ticket__actions {
   position: relative;
   z-index: 1;
-  min-height: var(--tap-min);
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--color-text-muted);
-  font-size: var(--text-meta);
-  text-decoration: underline;
-  text-underline-offset: var(--space-1);
+  display: flex;
+  gap: var(--space-4);
 }
-.el-ticket__cancel:hover {
-  color: var(--color-text);
-}
-.el-ticket__cancel:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
+.el-ticket__actions .el-cal--quiet .el-cal__menu {
+  min-width: 180px;
 }
 .el-ticket--cancelled .el-ticket__thumb img {
   filter: grayscale(1);
@@ -284,7 +267,7 @@
 .el-cal__menu {
   z-index: 20;
 }
-/* On Saved, under the card (components/saved-screen.tsx) */
+/* Quiet text: on Saved under the card (components/saved-screen.tsx), in My tickets next to "Cancel ticket" */
 .el-cal--quiet:has(.el-cal__menu) {
   z-index: 2; /* above the next row */
 }
