@@ -233,6 +233,11 @@
   letter-spacing: var(--tracking-title);
   line-height: 1.2;
 }
+.el-cancel__box--done {
+  justify-items: center;
+  text-align: center;
+  text-wrap: balance;
+}
 .el-cancel__check {
   width: var(--space-7);
   height: var(--space-7);

@@ -52,7 +52,7 @@ export default function CancelTicket({
         if (e.target === e.currentTarget) close();
       }}
     >
-      <div className="el-cancel__box">
+      <div className={"el-cancel__box" + (done ? " el-cancel__box--done" : "")}>
         {done && <CircleCheck className="el-cancel__check" aria-hidden="true" />}
         <h2 id="cancel-title">
           {done
