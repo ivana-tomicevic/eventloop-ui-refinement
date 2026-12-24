@@ -83,7 +83,7 @@
   background: var(--color-hot);
   color: var(--color-on-hot);
 }
-/* Starts within the hour */
+/* Still to come */
 .el-card__chip--live {
   background: var(--color-live);
   color: var(--color-on-live);
@@ -279,5 +279,18 @@
   }
   .el-card__chip-rest {
     display: none;
+  }
+  /* "Tomorrow 20:00" has to fit next to the bookmark on a card half a phone wide */
+  .el-card__chip {
+    max-width: calc(100% - var(--card-inset) - var(--card-save-size) - var(--space-2));
+    padding: var(--chip-padding-small);
+    font-size: var(--text-chip-small);
+  }
+}
+/* The narrowest phones: day and time on two lines, never cut */
+@media (max-width: 350px) {
+  .el-card__chip {
+    border-radius: var(--radius-chip);
+    white-space: normal;
   }
 }

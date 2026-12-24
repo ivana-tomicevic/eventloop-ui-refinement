@@ -194,6 +194,7 @@
   --text-meta: 15px;
   --text-category: 13px;
   --text-chip: 13px;
+  --text-chip-small: 12px; /* time pill on phone cards */
   --text-pill: 13px;
   --text-price: 17px;
   --text-feat-title: 20px; /* featured card */
@@ -332,6 +333,7 @@
   --card-line-gap: 3px; /* category -> title -> location */
   --card-meta-gap: 14px; /* location -> price row */
   --chip-padding: 4px 10px;
+  --chip-padding-small: 4px 8px; /* time pill on phone cards */
   --pill-padding: 3px 10px;
   --card-hover-lift: -2px;
 

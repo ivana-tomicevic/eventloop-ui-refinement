@@ -5,11 +5,10 @@ import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import Going from "./going";
 import LanguageCode from "./language-code";
 import {
-  eventDate,
   eventImage,
   eventImageAlt,
   eventPrice,
-  soonChip,
+  timePill,
   type EventRecord,
 } from "./event-data";
 
@@ -101,9 +100,7 @@ export default function PlusOne({
       >
         <ul className="ex-plus__track" ref={track} onScroll={onScroll} onTouchStart={() => setPlaying(false)}>
           {events.map((event, i) => {
-            const chip = soonChip(event);
-            const [day, time] = eventDate(event).split(" · ");
-            const when = time ? (timeOnly ? time : `${day} ${time}`) : day;
+            const pill = timePill(event, timeOnly);
             const place = event.online ? "Online" : event.venue || event.location || event.neighbourhood;
             return (
               <li key={event.id}>
@@ -120,13 +117,17 @@ export default function PlusOne({
                     }}
                   />
                   <span className="ex-plus__tags">
-                    {chip && <span className={chip.soon ? "ex-plus__soon" : undefined}>{chip.label}</span>}
+                    <span className={pill.ahead ? "ex-plus__soon" : undefined}>
+                      {pill.lead && <span className="el-card__chip-rest">{pill.lead}</span>}
+                      {pill.main}
+                      {pill.rest}
+                    </span>
                     <span className="ex-plus__why">Host introduces you</span>
                     {event.language && <LanguageCode className="ex-plus__lang" language={event.language} />}
                   </span>
                   <span className="ex-plus__facts">
                     <strong className="ex-plus__title">{event.title}</strong>
-                    <span>{[when, place].filter(Boolean).join(" · ")}</span>
+                    <span>{place}</span>
                     <Going event={event} />
                     <strong className="ex-plus__price">{eventPrice(event)}</strong>
                   </span>

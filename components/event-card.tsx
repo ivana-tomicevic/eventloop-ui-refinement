@@ -3,18 +3,17 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { Bookmark } from "lucide-react";
 import {
-  eventDate,
   eventImage,
   eventImageAlt,
   eventPrice,
-  soonChip,
+  timePill,
   type EventRecord,
 } from "./event-data";
 import Going from "./going";
 import LanguageCode from "./language-code";
 
 /**
- * Event card: photo with the language over its darkened bottom edge, then title, time and venue, and a row with
+ * Event card: photo with the time pill and the language over its darkened bottom edge, then title, venue, and a row with
  * who is going and the price.
  * No box around it: the photo is the card. The whole card is one link; the save bookmark is a separate button laid over the image
  * (a button can't live inside a link).
@@ -42,13 +41,9 @@ export default function EventCard({
   timeOnly?: boolean;
 }) {
   const price = eventPrice(event);
-  /** Rose "In 20 min" in the last hour before the start; a plain chip once it has started. */
-  const chip = soonChip(event);
-  const [day, time] = eventDate(event).split(" · ");
-  const when = time ? (timeOnly ? time : `${day} ${time}`) : day;
+  /** When it is, always on the photo: rose while it is still coming, white once it has started. */
+  const pill = timePill(event, timeOnly);
   const place = event.online ? "Online" : event.venue || event.location || event.neighbourhood;
-  /** "Started 25 min ago" is cut to "Started" on the small phone cards. */
-  const [chipStart, chipRest] = chip?.label.match(/^(Started)( .+)$/)?.slice(1) || [chip?.label];
   const Wrapper = href === null ? "div" : "a";
   const link = href === null ? {} : { href: href ?? `/events/${event.id}` };
   return (
@@ -65,17 +60,16 @@ export default function EventCard({
               e.currentTarget.style.visibility = "hidden";
             }}
           />
-          {chip && (
-            <span className={"el-card__chip" + (chip.soon ? " el-card__chip--live" : "")}>
-              {chipStart}
-              {chipRest && <span className="el-card__chip-rest">{chipRest}</span>}
-            </span>
-          )}
+          <span className={"el-card__chip" + (pill.ahead ? " el-card__chip--live" : "")}>
+            {pill.lead && <span className="el-card__chip-rest">{pill.lead}</span>}
+            {pill.main}
+            {pill.rest && <span className="el-card__chip-rest">{pill.rest}</span>}
+          </span>
           {event.language && <LanguageCode className="el-card__lang" language={event.language} />}
         </div>
         <div className="el-card__body">
           <h3 className="el-card__title">{event.title}</h3>
-          <p className="el-card__meta">{[when, place].filter(Boolean).join(" · ")}</p>
+          <p className="el-card__meta">{place}</p>
           <div className="el-card__footer">
             <Going event={event} />
             {/* "Free" or "€18": the same bold ink price either way */}

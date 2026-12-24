@@ -58,6 +58,21 @@ export function liveChipLabel(event:EventRecord,now=new Date()){const started=st
 export function startedLabel(event:EventRecord,now=new Date()){const t=eventTiming(event,now);return t.state==='started'&&t.minutes<STARTED_WINDOW_MIN?`Started ${Math.max(1,t.minutes)} min ago`:''}
 /** The chip on a card photo: "In 20 min" (soon) in the last hour, "Started 12 min ago" after the start, otherwise nothing. */
 export function soonChip(event:EventRecord,now=new Date()):{label:string;soon:boolean}|null{const started=startedLabel(event,now);if(started)return{label:started,soon:false};if(!event.start)return null;const m=(new Date(event.start).getTime()-now.getTime())/60000;return m>=0&&m<=60?{label:liveChipLabel(event,now),soon:true}:null}
+/**
+ * The time pill on every photo: "21:30", "Tomorrow 18:00", "Sat 29 Nov 21:00", "19:00 · In 20 min" in the last
+ * hour, "Started 12 min ago" after the start. `lead` and `rest` are left out on small phone cards.
+ * `ahead` is false once the event has started: rose means it is still coming.
+ */
+export function timePill(event:EventRecord,timeOnly=false,now=new Date()):{lead:string;main:string;rest:string;ahead:boolean}{
+  const [day,time]=eventDate(event).split(' · ')
+  const chip=soonChip(event,now)
+  if(chip?.soon)return{lead:`${time} · `,main:chip.label,rest:'',ahead:true}
+  if(chip)return{lead:'',main:'Started',rest:chip.label.slice('Started'.length),ahead:false}
+  const ahead=eventTiming(event,now).state==='upcoming'
+  if(!time||timeOnly)return{lead:'',main:time||day,rest:'',ahead}
+  const [,weekday,date]=day.match(/^(\w{3} )(\d.*)$/)||['','',day]
+  return{lead:weekday,main:`${date} ${time}`,rest:'',ahead}
+}
 /** Short English category names, shared by the category grid and event cards. */
 export const CATEGORY_LABELS:Record<string,string>={music:'Music',culture:'Arts',sports:'Sports',nature:'Outdoors',workshops:'Workshops',learning:'Learning',social:'Social',food:'Food & Drink'}
 export function eventCategory(event:EventRecord){return (event.category&&CATEGORY_LABELS[event.category])||event.category||'Event'}
