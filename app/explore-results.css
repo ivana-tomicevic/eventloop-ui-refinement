@@ -304,7 +304,7 @@
   background: var(--color-text-muted);
   box-shadow: 0 0 0 var(--space-1) var(--color-page); /* a gap in the line around the dot */
 }
-/* "Now": a yellow dot on the line, a yellow line across, and the time on a yellow label */
+/* "Now": a pale pink dot on the line, a pale pink line across, and the time on a pale pink label */
 .el-tl__now {
   min-height: var(--space-5);
 }
@@ -405,7 +405,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-/* The yellow "In 40 min" / "Started 12 min ago" chip, in the text instead of on a photo */
+/* The pale pink "In 40 min" / "Started 12 min ago" chip, in the text instead of on a photo */
 .el-card__chip.el-tl-card__chip {
   position: static;
   justify-self: start;

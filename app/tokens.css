@@ -6,20 +6,20 @@
  * and also generates utilities (bg-brand, text-text-muted, rounded-card, text-page-title, ...).
  *
  * Contrast (WCAG AA, 4.5:1 for text), checked:
- *   text        on page 16.4:1, on surface 16.8:1, on brand-soft 14.1:1, on solo-soft 14.9:1
+ *   text        on page 16.4:1, on surface 16.8:1, on brand-soft 14.1:1, on solo-soft 13.6:1
  *   text-muted  on page 6.5:1, on surface 6.7:1, on chip-fill and field 6:1, on brand-soft 4.8:1, not on live, solo or solo-soft
- *   on-brand    on brand (ink) 16.8:1, on brand-hover 11.3:1
- *   cup-ink     on selected and reminder (peach) 9.3:1, on solo (pale peach) 12.2:1, on live 11.2:1
+ *   on-brand    on brand (navy) 13.7:1, on brand-hover 9.6:1
+ *   cup-ink     (navy) on reminder and solo (lilac) 11:1, on live (pale pink) 12:1; white on selected (navy) 13.7:1
  *   free        on free-soft 5.6:1
  *   error       on surface 5.7:1, on page 5.5:1
  */
 @theme static {
   /* Surfaces */
-  --color-page: #fffbf9; /* white with a hint of peach, never pure white: every screen */
+  --color-page: #fefbfc; /* white with a hint of rose, never pure white: every screen */
   --color-surface: #ffffff; /* cards, buttons, windows, focused inputs */
-  --color-chip-fill: #f8f2ef; /* what lies on the page: search, Sign up, the reminder and the event bar */
-  --color-selected: #ffc8ae; /* the picked day, a pressed vibe or filter: peach */
-  --color-on-selected: var(--color-cup-ink);
+  --color-chip-fill: #f7f2f4; /* what lies on the page: Sign up, the reminder and the event bar */
+  --color-selected: var(--color-brand); /* the picked day, a pressed vibe or filter: navy */
+  --color-on-selected: var(--color-on-brand);
   /* Every screen, the Explore hero included: one flat colour, no gradient. */
   --page-background: var(--color-page);
 
@@ -68,32 +68,32 @@
   --color-border: #e6e6e6; /* hairlines: dividers, card and section lines */
   --color-border-strong: #d4d4d4; /* inputs, secondary buttons */
 
-  /* Brand = ink: primary buttons, active items outside Explore */
-  --color-brand: #1d1d1f;
-  --color-brand-hover: #3a3a3d;
-  --color-brand-soft: #e6e6ea; /* selected chips/hover; pair with an ink border when selected */
+  /* Brand = navy: every primary button, active items outside Explore. Text stays black (--color-text) */
+  --color-brand: #2c2a4a;
+  --color-brand-hover: #423f69;
+  --color-brand-soft: #e6e6ea; /* selected chips/hover; pair with a navy border when selected */
   --color-hover-warm: #e6e6ea; /* hover fill for ghost buttons */
   --color-on-brand: #ffffff;
   --color-on-photo: #ffffff; /* text over a darkened photo */
 
-  /* Older uses of an accent resolve to ink */
+  /* Older uses of an accent resolve to navy */
   --color-accent: var(--color-brand);
   --color-on-accent: #ffffff;
   /* Logo: the wordmark and the "e" mark, in ink */
   --color-logo: var(--color-text);
 
-  /* Brown-red: switches, the dot on Saved. Never a normal button */
-  --color-picked: #8a4534;
-  --color-on-picked: #ffffff; /* 7:1 */
+  /* Navy: switches, the dot on Saved */
+  --color-picked: var(--color-brand);
+  --color-on-picked: #ffffff; /* 13.7:1 */
 
   /* Form errors (text, 5.1:1 on surface) */
   --color-error: #c4282d;
   --color-error-border: #e5484d; /* input border in the error state (non-text) */
 
   /* Input fields: filled at rest, white with a muted border on focus */
-  --color-field: #f8f2ef;
-  --color-field-sheet: #f8f2ef; /* the same, where a screen changes --color-field */
-  --color-field-hover: #f2ebe7;
+  --color-field: #f7f2f4;
+  --color-field-sheet: #f7f2f4; /* the same, where a screen changes --color-field */
+  --color-field-hover: #f0eaed;
 
   /* Modal backdrop */
   --color-scrim: rgb(29 29 31 / 0.4);
@@ -102,23 +102,23 @@
   --color-focus: var(--color-text);
 
   /* "Hot": the "Tonight · 19:00" date chip on cards. Quiet paper chip with ink text;
-     creamy yellow is kept for events that start soon. */
+     pale pink is kept for the time pill. */
   --color-chip-time: var(--color-surface);
   --color-hot: var(--color-chip-time);
-  /* Plum letters on peach, pale peach and creamy yellow. Never on the page itself */
-  --color-cup-ink: #4a1f2b;
-  --color-reminder: #ffc8ae; /* the "Reminder" pill: peach */
-  /* Creamy yellow: ONLY time, i.e. "In 20 min" */
-  --color-live: #f8e7b3;
-  --color-on-live: var(--color-cup-ink); /* white would be 1.3:1 */
-  /* Pale peach: people, i.e. the "Host introduces you" tag and the "Coming alone?" box */
-  --color-solo: #ffeee6;
+  /* Navy letters on lilac and pale pink. Never on the page itself */
+  --color-cup-ink: #2c2a4a;
+  --color-reminder: #f0e2fb; /* the "Reminder" pill: lilac */
+  /* Pale pink: ONLY time, i.e. the pill with "Tomorrow 18:00" or "In 20 min" */
+  --color-live: #ffeee6;
+  --color-on-live: var(--color-cup-ink); /* white would be 1.1:1 */
+  /* Lilac: people, i.e. the "Host introduces you" tag and the "Coming alone?" box */
+  --color-solo: #f0e2fb;
   --color-on-solo: var(--color-cup-ink);
-  /* The three "17 going" circles */
-  --going-face-1: #ffc8ae;
-  --going-face-2: #ffeee6;
-  --going-face-3: #ffdccd;
-  --color-solo-soft: #ffeee6; /* the "Coming alone?" box */
+  /* The three "17 going" circles: three tones of lilac */
+  --going-face-1: #dcd3f2;
+  --going-face-2: #f0e2fb;
+  --going-face-3: #e6e5ef;
+  --color-solo-soft: #f0e2fb; /* the "Coming alone?" box */
   --color-switch-off: #8b8a8e;
 
   /* Explore header tints (135deg gradient a -> b): neutral for "any vibe", then one pair per vibe.
@@ -156,10 +156,10 @@
   --tint-try-new-b: #ecf3fc;
   --color-on-hot: var(--color-text);
 
-  /* Success green: organizer "Published" status and notice icon, ticket "Confirmed" (5.6:1 on free-soft).
+  /* "It worked": organizer "Published" status and notice, ticket "Confirmed". Navy on lilac (11:1), no green.
      Not used for prices: "Free" is shown as bold ink text like every other price. */
-  --color-free: #0b6b43;
-  --color-free-soft: #ddf3e7;
+  --color-free: var(--color-cup-ink);
+  --color-free-soft: var(--color-solo);
 
   /* Radii */
   --radius-card: 16px;
@@ -194,6 +194,7 @@
   --text-meta: 15px;
   --text-category: 13px;
   --text-chip: 13px;
+  --text-chip-small: 12px; /* time pill on phone cards */
   --text-pill: 13px;
   --text-price: 17px;
   --text-feat-title: 20px; /* featured card */
@@ -322,6 +323,8 @@
   --card-photo-gap: 12px; /* photo -> title */
   /* Darkens the bottom of a photo so white text on it stays readable */
   --photo-shade-card: linear-gradient(to bottom, transparent 40%, rgb(0 0 0 / 0.8));
+  /* On a phone the photo is low, so the language sits higher on it: the shade starts earlier (white on it at least 4.5:1) */
+  --photo-shade-card-small: linear-gradient(to bottom, transparent 30%, rgb(0 0 0 / 0.62) 72%, rgb(0 0 0 / 0.8));
   --photo-button-hover: rgb(255 255 255 / 0.16); /* a bare button on a photo */
   --photo-shade-large: linear-gradient(to bottom, transparent 30%, rgb(0 0 0 / 0.62) 68%, rgb(0 0 0 / 0.82));
   --card-media-ratio: 1; /* square thumbnails: tickets, booking */
@@ -332,6 +335,7 @@
   --card-line-gap: 3px; /* category -> title -> location */
   --card-meta-gap: 14px; /* location -> price row */
   --chip-padding: 4px 10px;
+  --chip-padding-small: 4px 8px; /* time pill on phone cards */
   --pill-padding: 3px 10px;
   --card-hover-lift: -2px;
 

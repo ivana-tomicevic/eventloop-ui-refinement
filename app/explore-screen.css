@@ -9,7 +9,7 @@
   gap: var(--space-4);
   margin-bottom: var(--space-6);
 }
-/* The days are one outlined pill with four choices; the picked one is peach */
+/* The days are one outlined pill with four choices; the picked one is navy */
 .ex-when {
   display: flex;
   flex: none;
@@ -155,8 +155,9 @@
   gap: var(--space-2);
   height: var(--nav-control-height);
   padding: 0 var(--space-4) 0 var(--space-3);
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-pill);
-  background: var(--color-chip-fill);
+  background: var(--color-surface);
   cursor: text;
 }
 .ex-search:focus-within label {
@@ -329,7 +330,7 @@
   letter-spacing: var(--tracking-title);
   line-height: 1.1;
 }
-/* The same pale peach as "Coming alone?" on the event page. Closed: one row with the question */
+/* The same lilac as "Coming alone?" on the event page. Closed: one row with the question */
 .ex-plus-info__card {
   max-width: var(--plus-info-width);
   border-radius: var(--radius-card);
@@ -399,6 +400,9 @@
 .ex-plus__show {
   position: relative;
   min-width: 0;
+  /* Under the photos: white text on them stays on a dark base, also while they load */
+  border-radius: var(--radius-plus);
+  background: var(--color-brand);
 }
 .ex-plus__track {
   display: flex;
@@ -474,8 +478,14 @@
   background: var(--color-solo);
   color: var(--color-on-solo);
 }
-.ex-plus__tags .ex-plus__lang {
-  margin-left: auto;
+/* The language next to the venue, in plain letters like on the small cards: one badge less */
+.ex-plus__place {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+}
+.ex-plus__lang {
+  font-weight: var(--font-weight-semibold);
 }
 .ex-plus__facts {
   display: grid;
@@ -842,7 +852,7 @@
     justify-content: flex-start;
     gap: var(--space-2);
     padding: 0 var(--space-4) 0 var(--space-3);
-    background: var(--color-chip-fill);
+    background: var(--color-surface);
     cursor: text;
   }
   .ex-search:focus-within input {
@@ -909,9 +919,6 @@
 }
 @media (max-width: 360px) {
   /* No room for three tags; the language is on the event page */
-  .ex-plus__tags .ex-plus__lang {
-    display: none;
-  }
   .ex-when__day {
     padding: 0 var(--space-1);
     font-size: var(--text-pill);
