@@ -79,9 +79,9 @@
   /* Older uses of an accent resolve to navy */
   --color-accent: var(--color-brand);
   --color-on-accent: #ffffff;
-  /* Logo: the wordmark and the "e" mark, in ink */
-  --color-logo: var(--color-brand); /* "loop", and the "e" on phones */
-  --color-logo-event: #bd98e6; /* "event": the lilac of the tags, one step stronger. Logo only: 2.3:1 on the page is fine for a logo (WCAG exempts it), never for text */
+  /* Logo */
+  --color-logo: var(--color-brand); /* the wordmark, and the "e" on phones */
+  --color-logo-mark: var(--color-solo); /* the square behind the "e": the lilac of the tags */
 
   /* Navy: switches, the dot on Saved */
   --color-picked: var(--color-brand);

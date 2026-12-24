@@ -2,7 +2,6 @@
 import { useEffect, useState } from "react";
 import { authUrl, isSignedIn, startHosting } from "./auth";
 import { readHostProfile } from "./host";
-import Wordmark from "./wordmark";
 
 /** The end of every guest page: what Eventloop is, where to go, and that it is a demo. Styles: .el-foot in app/explore-header.css. */
 export default function SiteFooter() {
@@ -14,9 +13,7 @@ export default function SiteFooter() {
     <footer className="el-foot">
       <div className="el-foot__in">
         <div className="el-foot__about">
-          <a href="/">
-            <Wordmark />
-          </a>
+          <a href="/">eventloop</a>
           <p>Small events in Madrid. Come with friends or on your own.</p>
         </div>
         <nav aria-label="Footer">

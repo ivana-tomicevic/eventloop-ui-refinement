@@ -25,7 +25,6 @@ import {
   TICKETS_KEY,
   type EventRecord,
 } from "./event-data";
-import Wordmark from "./wordmark";
 
 /**
  * Booking flow (demo, no backend): free "Grab a spot", paid checkout -> payment, confirmation.
@@ -198,9 +197,7 @@ function FlowHeader() {
         <span className="el-nav__mark" aria-hidden="true">
           e
         </span>
-        <span className="el-nav__wordmark">
-          <Wordmark />
-        </span>
+        <span className="el-nav__wordmark">eventloop</span>
       </a>
       <span className="el-nav__spacer" />
       <a className="el-nav__link el-nav__back" href={back}>
