@@ -34,6 +34,6 @@ export function refundLine(event: EventRecord, now = new Date()) {
   return `Free cancellation until ${day === "Tomorrow" ? "tomorrow" : day} at ${time}`;
 }
 
-/** What a cancelled booking gave back: "€12 refunded", "No refund", "" for a free one. */
+/** What a cancelled booking gave back: "€12 refund on its way", "No refund", "" for a free one. */
 export const refundedLabel = (total: number, refund: number) =>
-  total === 0 ? "" : refund ? `${formatPrice(refund)} refunded` : "No refund";
+  total === 0 ? "" : refund ? `${formatPrice(refund)} refund on its way` : "No refund";

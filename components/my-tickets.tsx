@@ -45,18 +45,16 @@ export default function MyTickets() {
   }, []);
 
   const confirmCancel = ({ booking, event, refund }: Item & { refund: number }) => {
+    let worked = false;
     if (!canCancel(event)) setNotice("It has started, so it can't be cancelled any more.");
     else if (!cancelBooking(booking.id, refund))
       setNotice("Couldn't cancel. Your browser refused to save it.");
     else {
       cancelledId.current = booking.id;
-      setNotice(
-        [`${booking.tickets > 1 ? "Tickets" : "Ticket"} cancelled.`, refund && `${formatPrice(refund)} goes back to your card.`]
-          .filter(Boolean)
-          .join(" "),
-      );
+      worked = true;
     }
     setItems(readItems());
+    return worked;
   };
   /** The button that opened the window is gone after cancelling, so focus moves to that ticket. */
   const closeAsk = () => {
