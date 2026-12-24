@@ -274,7 +274,8 @@
   .el-card__meta {
     font-size: var(--text-meta);
   }
-  .el-card__lang {
+  .el-card .el-card__lang {
+    background: var(--photo-shade-card-small);
     font-size: var(--text-pill);
   }
   .el-card__chip-rest {

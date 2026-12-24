@@ -123,11 +123,13 @@ export default function PlusOne({
                       {pill.rest}
                     </span>
                     <span className="ex-plus__why">Host introduces you</span>
-                    {event.language && <LanguageCode className="ex-plus__lang" language={event.language} />}
                   </span>
                   <span className="ex-plus__facts">
                     <strong className="ex-plus__title">{event.title}</strong>
-                    <span>{place}</span>
+                    <span className="ex-plus__place">
+                      <span>{place}</span>
+                      {event.language && <LanguageCode className="ex-plus__lang" language={event.language} />}
+                    </span>
                     <Going event={event} />
                     <strong className="ex-plus__price">{eventPrice(event)}</strong>
                   </span>

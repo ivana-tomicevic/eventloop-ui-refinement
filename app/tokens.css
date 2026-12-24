@@ -18,6 +18,7 @@
   --color-page: #fffbf9; /* white with a hint of peach, never pure white: every screen */
   --color-surface: #ffffff; /* cards, buttons, windows, focused inputs */
   --color-chip-fill: #f8f2ef; /* what lies on the page: search, Sign up, the reminder and the event bar */
+  --color-chip-line: #e8deda; /* the thin warm line that sets the search apart from the page */
   --color-selected: var(--color-brand); /* the picked day, a pressed vibe or filter: navy */
   --color-on-selected: var(--color-on-brand);
   /* Every screen, the Explore hero included: one flat colour, no gradient. */
@@ -323,6 +324,8 @@
   --card-photo-gap: 12px; /* photo -> title */
   /* Darkens the bottom of a photo so white text on it stays readable */
   --photo-shade-card: linear-gradient(to bottom, transparent 40%, rgb(0 0 0 / 0.8));
+  /* On a phone the photo is low, so the language sits higher on it: the shade starts earlier (white on it at least 4.5:1) */
+  --photo-shade-card-small: linear-gradient(to bottom, transparent 30%, rgb(0 0 0 / 0.62) 72%, rgb(0 0 0 / 0.8));
   --photo-button-hover: rgb(255 255 255 / 0.16); /* a bare button on a photo */
   --photo-shade-large: linear-gradient(to bottom, transparent 30%, rgb(0 0 0 / 0.62) 68%, rgb(0 0 0 / 0.82));
   --card-media-ratio: 1; /* square thumbnails: tickets, booking */

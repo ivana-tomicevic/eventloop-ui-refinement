@@ -155,6 +155,7 @@
   gap: var(--space-2);
   height: var(--nav-control-height);
   padding: 0 var(--space-4) 0 var(--space-3);
+  border: 1px solid var(--color-chip-line);
   border-radius: var(--radius-pill);
   background: var(--color-chip-fill);
   cursor: text;
@@ -477,8 +478,14 @@
   background: var(--color-solo);
   color: var(--color-on-solo);
 }
-.ex-plus__tags .ex-plus__lang {
-  margin-left: auto;
+/* The language next to the venue, in plain letters like on the small cards: one badge less */
+.ex-plus__place {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+}
+.ex-plus__lang {
+  font-weight: var(--font-weight-semibold);
 }
 .ex-plus__facts {
   display: grid;
@@ -912,9 +919,6 @@
 }
 @media (max-width: 360px) {
   /* No room for three tags; the language is on the event page */
-  .ex-plus__tags .ex-plus__lang {
-    display: none;
-  }
   .ex-when__day {
     padding: 0 var(--space-1);
     font-size: var(--text-pill);
