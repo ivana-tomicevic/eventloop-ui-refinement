@@ -111,6 +111,9 @@
   font-size: var(--text-meta);
   font-weight: var(--font-weight-medium);
 }
+.el-nav__avatar::before {
+  content: attr(data-initials);
+}
 .el-nav__menu {
   position: absolute;
   top: calc(100% + var(--space-2));
@@ -878,6 +881,11 @@
   border-radius: var(--radius-card);
   background: var(--color-surface);
   text-align: center;
+}
+/* Alone in the centred card (page not found, nothing to pay for): no box inside the box */
+.el-shell__card > .el-empty {
+  padding-inline: 0;
+  border: 0;
 }
 .el-empty h1,
 .el-empty h2 {

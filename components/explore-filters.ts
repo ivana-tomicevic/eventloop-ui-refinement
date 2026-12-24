@@ -1,5 +1,5 @@
 import { eventPriceValue, eventTiming, type EventRecord } from "./event-data";
-import { NEIGHBOURHOODS } from "./vibes";
+import { CATEGORIES, NEIGHBOURHOODS } from "./vibes";
 
 /** Everything that narrows Explore. Pure functions, so the count in the Filters panel and the list always agree. */
 /** A named time, or one picked day as YYYY-MM-DD. */
@@ -252,7 +252,7 @@ export function readFilters(search: string): Partial<ExploreFilters> {
     when: isDay(when) ? when : pick(when, ["tonight", "tomorrow", "weekend", "all"] as const),
     query: p.get("q") || "",
     vibe: pick(p.get("vibe"), EXPLORE_VIBES.map((v) => v.id)) || "",
-    what: list("what"),
+    what: list("what").filter((id) => CATEGORIES.some((c) => c.id === id)),
     where: list("where"),
     solo: p.get("solo") === "1",
     price: pick(p.get("price"), ["free", "low"] as const) || "",

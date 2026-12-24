@@ -4,8 +4,25 @@ import { ChevronDown, ImagePlus } from "lucide-react";
 import OrganizerNav from "./organizer-nav";
 import EventCard from "./event-card";
 import { CATEGORIES, NEIGHBOURHOODS } from "./vibes";
-import { MEET_EARLY_MIN, MEET_MAX_PEOPLE, findEvent, saveEvent, type EventRecord } from "./event-data";
-import { currentUserId } from "./auth";
+import {
+  MEET_EARLY_MIN,
+  MEET_MAX_PEOPLE,
+  findEvent,
+  hasUpcomingTickets,
+  saveEvent,
+  type EventRecord,
+} from "./event-data";
+import {
+  EMPTY_FORM,
+  priceNumber,
+  toEvent,
+  toForm,
+  today,
+  validate,
+  type Errors,
+  type Field,
+  type Form,
+} from "./event-form";
 import { isMine } from "./host";
 import FieldError from "./field-error";
 
@@ -13,39 +30,6 @@ const MAX_PHOTO_BYTES = 1_500_000;
 /** Same values the demo events use; shown on the card and on the event page. */
 const LANGUAGES = ["English", "Spanish", "Spanish & English"];
 
-type Form = {
-  title: string;
-  category: string;
-  language: string;
-  date: string; // YYYY-MM-DD
-  time: string; // HH:mm, 24h
-  venue: string;
-  neighbourhood: string;
-  price: string; // euros, "0" = Free
-  description: string;
-  image: string; // data URL or /path
-  soloFriendly: boolean;
-  meetSpot: string; // where the host meets the people who come alone
-  capacity: string; // how many people fit; asked only with soloFriendly
-};
-type Field = keyof Form;
-type Errors = Partial<Record<Field, string>>;
-
-const empty: Form = {
-  title: "",
-  category: "",
-  language: "",
-  date: "",
-  time: "",
-  venue: "",
-  neighbourhood: "",
-  price: "",
-  description: "",
-  image: "",
-  soloFriendly: false,
-  meetSpot: "",
-  capacity: "",
-};
 const ORDER: Field[] = [
   "image",
   "title",
@@ -61,74 +45,8 @@ const ORDER: Field[] = [
   "meetSpot",
 ];
 
-const pad = (n: number) => String(n).padStart(2, "0");
-const today = () => {
-  const d = new Date();
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-};
-const priceNumber = (v: string) => Number(v.trim().replace(",", "."));
-
-function validate(f: Form, publishing: boolean): Errors {
-  const e: Errors = {};
-  if (!f.title.trim()) e.title = "Give it a name.";
-  if (!publishing) return e;
-  if (!f.category) e.category = "Pick a category.";
-  if (!f.language) e.language = "Pick the language people will hear.";
-  if (!f.date) e.date = "Pick a date.";
-  else if (f.date < today()) e.date = "Pick today or a later date.";
-  if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(f.time))
-    e.time = "Use 24h time, like 20:30.";
-  else if (!e.date && new Date(`${f.date}T${f.time}`) <= new Date())
-    e.time = "That time has passed. Pick a later one.";
-  if (!f.venue.trim()) e.venue = "Where is it happening?";
-  if (!f.neighbourhood) e.neighbourhood = "Pick a neighbourhood.";
-  if (!/^\d+([.,]\d{1,2})?$/.test(f.price.trim()))
-    e.price = "Enter a price in euros. 0 means Free.";
-  if (f.description.trim().length < 20)
-    e.description = "Tell people what to expect (20+ characters).";
-  if (!f.image) e.image = "Add a cover photo.";
-  if (f.soloFriendly) {
-    const people = Number(f.capacity);
-    if (!Number.isInteger(people) || people < 2) e.capacity = "How many people fit?";
-    else if (people > MEET_MAX_PEOPLE)
-      e.capacity = `Introductions work for up to ${MEET_MAX_PEOPLE} people. Switch this off for a bigger event.`;
-    if (!f.meetSpot.trim()) e.meetSpot = "Where do you meet them?";
-  }
-  return e;
-}
-
-/** Turns the form into the same record Explore, details and checkout read. */
-function toEvent(
-  f: Form,
-  id: string,
-  status: "Published" | "Draft",
-  base?: EventRecord,
-): EventRecord {
-  const price = f.price.trim() ? String(priceNumber(f.price)) : base?.price;
-  return {
-    ...base,
-    id,
-    title: f.title.trim() || "Untitled event",
-    category: f.category || base?.category,
-    language: f.language || base?.language,
-    start: f.date && f.time ? `${f.date}T${f.time}` : base?.start,
-    venue: f.venue.trim() || undefined,
-    neighbourhood: f.neighbourhood || undefined,
-    price: price && Number.isFinite(Number(price)) ? price : undefined,
-    summary: f.description.trim().split(/(?<=[.!?])\s/)[0] || undefined,
-    description: f.description.trim() || undefined,
-    image: f.image || undefined,
-    soloFriendly: f.soloFriendly || undefined,
-    meetSpot: (f.soloFriendly && f.meetSpot.trim()) || undefined,
-    capacity: f.soloFriendly ? Number(f.capacity) || undefined : base?.capacity,
-    status,
-    ownerId: base?.ownerId || currentUserId(),
-    deleted: false,
-  };
-}
-
 export default function CreateEventPage() {
-  const [form, setForm] = useState<Form>(empty);
+  const [form, setForm] = useState<Form>(EMPTY_FORM);
   const [errors, setErrors] = useState<Errors>({});
   const [saveFailed, setSaveFailed] = useState(false);
   const [editing, setEditing] = useState<EventRecord | null>(null);
@@ -146,22 +64,10 @@ export default function CreateEventPage() {
     if (!existing) return;
     idRef.current = String(existing.id);
     setEditing(existing);
-    const [date = "", time = ""] = (existing.start || "").split("T");
-    setForm({
-      title: existing.title || "",
-      category: existing.category || "",
-      language: existing.language || "",
-      date,
-      time: time.slice(0, 5),
-      venue: existing.venue || existing.location || "",
-      neighbourhood: existing.neighbourhood || "",
-      price: existing.price ?? "",
-      description: existing.description || existing.summary || "",
-      image: existing.image || "",
-      soloFriendly: Boolean(existing.soloFriendly),
-      meetSpot: existing.meetSpot || "",
-      capacity: existing.capacity ? String(existing.capacity) : "",
-    });
+    const filled = toForm(existing);
+    setForm(filled);
+    // "Publish" on a draft that isn't finished opens it here, with what is still missing.
+    if (q.get("publish") === "1") setErrors(validate(filled, true));
   }, []);
 
   const set = <K extends Field>(key: K, value: Form[K]) => {
@@ -480,13 +386,16 @@ export default function CreateEventPage() {
               )}
             </div>
             <div className="el-create__actions">
-              <button
-                type="button"
-                className="ex-text-button"
-                onClick={submit("Draft")}
-              >
-                Save draft
-              </button>
+              {/* Not once tickets are sold: a draft would leave those guests with a ticket to nowhere. */}
+              {!(editing && hasUpcomingTickets(editing)) && (
+                <button
+                  type="button"
+                  className="ex-text-button"
+                  onClick={submit("Draft")}
+                >
+                  Save draft
+                </button>
+              )}
               <button type="submit" className="el-details__cta el-create__publish">
                 Publish
               </button>

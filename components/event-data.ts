@@ -55,7 +55,7 @@ export const SOON_WINDOW_MIN=120
 export function isStartingSoon(event:EventRecord,now=new Date()){if(eventTiming(event,now).state!=='upcoming'||!event.start)return false;const m=(new Date(event.start).getTime()-now.getTime())/60000;return m>=0&&m<SOON_WINDOW_MIN}
 /** Lime chip text for live / soon events: "Starting now", "In 40 min", "In 1 h 15 min" (5-minute steps) or "Started 12 min ago"; "" for every other event. */
 export function liveChipLabel(event:EventRecord,now=new Date()){const started=startedLabel(event,now);if(started)return started;if(!isStartingSoon(event,now))return '';const m=(new Date(event.start as string).getTime()-now.getTime())/60000;if(m<5)return 'Starting now';const r=Math.round(m/5)*5;return r<60?`In ${r} min`:`In ${Math.floor(r/60)} h${r%60?` ${r%60} min`:''}`}
-export function startedLabel(event:EventRecord,now=new Date()){const t=eventTiming(event,now);return t.state==='started'&&t.minutes<STARTED_WINDOW_MIN?`Started ${Math.max(1,t.minutes)} min ago`:''}
+export function startedLabel(event:EventRecord,now=new Date()){const t=eventTiming(event,now);return t.state==='started'&&t.minutes<STARTED_WINDOW_MIN?`Started ${formatDuration(Math.max(1,t.minutes))} ago`:''}
 /** The chip on a card photo: "In 20 min" (soon) in the last hour, "Started 12 min ago" after the start, otherwise nothing. */
 export function soonChip(event:EventRecord,now=new Date()):{label:string;soon:boolean}|null{const started=startedLabel(event,now);if(started)return{label:started,soon:false};if(!event.start)return null;const m=(new Date(event.start).getTime()-now.getTime())/60000;return m>=0&&m<=60?{label:liveChipLabel(event,now),soon:true}:null}
 /**
@@ -103,12 +103,14 @@ export const TICKETS_KEY='eventloop-demo-tickets'
 function bookedHere(event:EventRecord){try{const list=JSON.parse(localStorage.getItem(TICKETS_KEY)||'[]');return Array.isArray(list)?list.filter(b=>String(b?.eventId)===String(event.id)&&!b.cancelled).reduce((n,b)=>n+(Number(b.tickets)||1),0):0}catch{return 0}}
 /** How many people go, or 0 when nobody is counted. */
 export const goingCount=(event:EventRecord)=>event.sold?event.sold+bookedHere(event):0;
-/** Spots left, only when the event has a limit and we know how many are gone. */
-export const spotsLeft=(event:EventRecord)=>event.capacity&&event.sold!==undefined?Math.max(0,event.capacity-event.sold-bookedHere(event)):null;
+/** Spots left, only when the event has a limit. */
+export const spotsLeft=(event:EventRecord)=>event.capacity?Math.max(0,event.capacity-(event.sold??0)-bookedHere(event)):null;
+/** Guests hold tickets for it and it hasn't started: it can be deleted (they get a refund), but not go back to a draft. */
+export const hasUpcomingTickets=(event:EventRecord)=>event.status!=='Draft'&&eventTiming(event).state==='upcoming'&&bookedHere(event)>0;
 /** Published, not started and not full: the only events that can be booked. A shared or old link gets the same answer as the event page. */
 export const canBook=(event:EventRecord)=>event.status!=='Draft'&&eventTiming(event).state==='upcoming'&&spotsLeft(event)!==0;
 export const bookingLabel=(event:EventRecord)=>spotsLeft(event)===0?'Sold out':'Grab a spot';
-export function eventPrice(event:EventRecord){if(event.tickets?.length){const min=Math.min(...event.tickets.map(t=>Number(t.price)||0));return min===0?'Free':`From ${formatPrice(min)}`}if(!event.price)return 'See details';const n=Number(event.price);return Number.isFinite(n)?formatPrice(n):event.price}
+export function eventPrice(event:EventRecord){if(event.tickets?.length){const min=Math.min(...event.tickets.map(t=>Number(t.price)||0));return min===0?'Free':`From ${formatPrice(min)}`}if(!event.price)return 'Price TBA';const n=Number(event.price);return Number.isFinite(n)?formatPrice(n):event.price}
 export function getEvents(){if(typeof window==='undefined')return demoEvents;let saved:EventRecord[]=[];try{const data=JSON.parse(localStorage.getItem('eventloop-events')||'[]');if(Array.isArray(data))saved=data}catch{}
 // Demo events belong to the demo host and are always published: ignore older local copies of them.
 const demoIds=new Set(demoEvents.map(d=>String(d.id)));saved=saved.filter(e=>!demoIds.has(String(e.id)))

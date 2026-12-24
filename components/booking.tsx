@@ -101,7 +101,8 @@ export function confirmBooking(
       localStorage.setItem(TICKETS_KEY, JSON.stringify([booking, ...saved]));
     localStorage.setItem(ORDER_KEY, JSON.stringify(booking));
   } catch {}
-  window.location.assign(
+  // replace: Back from the confirmation must not open the form that was just sent.
+  window.location.replace(
     `/booking/success?event=${encodeURIComponent(booking.eventId)}`,
   );
 }
@@ -627,7 +628,7 @@ export function BookingEmpty({
   return (
     <BookingPage>
       <div className="el-empty">
-        <h2>{title}</h2>
+        <h1>{title}</h1>
         <p>{text}</p>
         <a className="el-empty__cta" href={href}>
           {label}

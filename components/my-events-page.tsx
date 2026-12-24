@@ -4,12 +4,14 @@ import { MoreHorizontal, Pencil, X } from "lucide-react";
 import OrganizerNav from "./organizer-nav";
 import EventCard from "./event-card";
 import { cancelEventBookings, readBookings } from "./booking";
+import { readyToPublish } from "./event-form";
 import { isMine } from "./host";
 import { useDismiss } from "./use-dismiss";
 import {
   eventTiming,
   formatPrice,
   getEvents,
+  hasUpcomingTickets,
   saveEvent,
   type EventRecord,
 } from "./event-data";
@@ -25,7 +27,8 @@ function MoreMenu({
   onDelete,
 }: {
   event: EventRecord;
-  onDraft: () => void;
+  /** Left out once tickets are sold: only deleting refunds the guests. */
+  onDraft?: () => void;
   onDelete: () => void;
 }) {
   const [open, setOpen] = useState(false);
@@ -49,15 +52,17 @@ function MoreMenu({
       </button>
       {open && (
         <div className="el-nav__menu" id={id}>
-          <button
-            type="button"
-            onClick={() => {
-              setOpen(false);
-              onDraft();
-            }}
-          >
-            Move to drafts
-          </button>
+          {onDraft && (
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                onDraft();
+              }}
+            >
+              Move to drafts
+            </button>
+          )}
           <button
             type="button"
             onClick={() => {
@@ -111,6 +116,11 @@ export default function MyEventsPage() {
   }, [notice]);
 
   const setStatus = (event: EventRecord, status: "Published" | "Draft") => {
+    // A draft without a date or a price can't go live: the form opens and says what is missing.
+    if (status === "Published" && !readyToPublish(event)) {
+      window.location.assign(`/organizer/create?edit=${encodeURIComponent(String(event.id))}&publish=1`);
+      return;
+    }
     if (!saveEvent({ ...event, status })) {
       setNotice(STORAGE_FULL);
       return;
@@ -284,7 +294,7 @@ export default function MyEventsPage() {
                               {editLink}
                               <MoreMenu
                                 event={event}
-                                onDraft={() => setStatus(event, "Draft")}
+                                onDraft={hasUpcomingTickets(event) ? undefined : () => setStatus(event, "Draft")}
                                 onDelete={() => setConfirmDelete(id)}
                               />
                             </div>

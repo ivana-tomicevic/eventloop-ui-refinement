@@ -30,7 +30,7 @@ export default function PaymentPage() {
     );
   const { event, tickets, alone } = state;
   const price = event ? eventPriceValue(event) : null;
-  if (!event || !price || !canBook(event) || tickets < 1 || tickets > maxTickets(event))
+  if (!event || !price || !canBook(event) || !Number.isInteger(tickets) || tickets < 1 || tickets > maxTickets(event))
     return (
       <BookingEmpty
         title="Nothing to pay for yet."

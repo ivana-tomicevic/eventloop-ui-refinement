@@ -47,9 +47,8 @@ export default function AccountMenu({
         aria-label={`Account menu for ${name}`}
         onClick={() => setOpen((v) => !v)}
       >
-        <span className="el-nav__avatar" aria-hidden="true">
-          {initials(name)}
-        </span>
+        {/* Drawn by the CSS: the button's name is the full one, not two letters */}
+        <span className="el-nav__avatar" data-initials={initials(name)} aria-hidden="true" />
         <ChevronDown size={15} aria-hidden="true" />
       </button>
       {open && (
