@@ -121,6 +121,13 @@
   }
 }
 
+/* "That didn't load" (app/error.tsx): the button, and the link under it */
+.el-error__actions {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+}
+
 /* ---------- Auth ---------- */
 .el-auth__switch {
   display: flex;

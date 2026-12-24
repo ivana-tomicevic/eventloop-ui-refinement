@@ -1,8 +1,9 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { CATEGORIES } from "./vibes";
 import {
+  EXPLORE_VIBES,
   LANGUAGES,
   PRICES,
   type ExploreFilters,
@@ -29,7 +30,9 @@ const flip = (list: string[], id: string) =>
 /**
  * Explore's filters: a side panel on desktop, a bottom sheet on phones (app/explore-screen.css).
  * A native modal <dialog>, so focus stays inside, Escape closes it and focus returns to the button.
- * Every choice applies at once; the button at the bottom shows how many events are left.
+ * Every choice applies at once; the button at the bottom shows how many events are left. With none
+ * left it says why and does the one thing that brings events back, like the empty state on Explore.
+ * The vibes live on the screen; a picked one also shows here, because it narrows the count too.
  */
 export default function FilterPanel({
   open,
@@ -39,6 +42,7 @@ export default function FilterPanel({
   onClear,
   places,
   count,
+  wayOut,
 }: {
   open: boolean;
   onClose: () => void;
@@ -47,6 +51,8 @@ export default function FilterPanel({
   onClear: () => void;
   places: { name: string; count: number }[];
   count: number;
+  /** Nothing left: why, and one tap that helps ("Try any price"). Null while there are events. */
+  wayOut: { title: string; label?: string; go?: () => void } | null;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -55,6 +61,13 @@ export default function FilterPanel({
     if (open && !el.open) el.showModal();
     if (!open && el.open) el.close();
   }, [open]);
+  /** The vibe that was on when the panel opened. It stays in view after a tap, so it can go back on. */
+  const [vibeId, setVibeId] = useState("");
+  useEffect(() => {
+    if (open) setVibeId(filters.vibe);
+    // Only the moment of opening counts.
+  }, [open]);
+  const vibe = EXPLORE_VIBES.find((v) => v.id === vibeId);
   return (
     <dialog
       ref={dialog}
@@ -74,6 +87,17 @@ export default function FilterPanel({
           </button>
         </div>
         <div className="ex-panel__body">
+          {vibe && (
+            <fieldset>
+              <legend>Your vibe</legend>
+              <Choice
+                pressed={filters.vibe === vibe.id}
+                onClick={() => onChange({ vibe: filters.vibe ? "" : vibe.id })}
+              >
+                {vibe.label}
+              </Choice>
+            </fieldset>
+          )}
           <fieldset>
             <legend>What are you into?</legend>
             {CATEGORIES.map((c) => (
@@ -141,11 +165,14 @@ export default function FilterPanel({
           </fieldset>
         </div>
         <div className="ex-panel__foot">
+          <p className="ex-panel__none" role="status">
+            {wayOut?.title}
+          </p>
           <button type="button" className="ex-text-button" onClick={onClear}>
             Clear all
           </button>
-          <button type="button" className="ex-panel__show" aria-live="polite" onClick={onClose}>
-            {count ? `Show ${count} ${count === 1 ? "event" : "events"}` : "No events. Loosen up a bit."}
+          <button type="button" className="ex-panel__show" aria-live="polite" onClick={wayOut?.go || onClose}>
+            {wayOut ? wayOut.label || "Close" : `Show ${count} ${count === 1 ? "event" : "events"}`}
           </button>
         </div>
       </div>
