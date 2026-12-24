@@ -41,7 +41,7 @@ export default function EventCard({
   timeOnly?: boolean;
 }) {
   const price = eventPrice(event);
-  /** When it is, always on the photo: rose while it is still coming, white once it has started. */
+  /** When it is, always on the photo: pale pink while it is still coming, white once it has started. */
   const pill = timePill(event, timeOnly);
   const place = event.online ? "Online" : event.venue || event.location || event.neighbourhood;
   const Wrapper = href === null ? "div" : "a";

@@ -9,7 +9,7 @@
   gap: var(--space-4);
   margin-bottom: var(--space-6);
 }
-/* The days are one outlined pill with four choices; the picked one is coral */
+/* The days are one outlined pill with four choices; the picked one is navy */
 .ex-when {
   display: flex;
   flex: none;

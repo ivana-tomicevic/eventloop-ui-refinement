@@ -9,7 +9,7 @@
  *   text        on page 16.4:1, on surface 16.8:1, on brand-soft 14.1:1, on solo-soft 13.6:1
  *   text-muted  on page 6.5:1, on surface 6.7:1, on chip-fill and field 6:1, on brand-soft 4.8:1, not on live, solo or solo-soft
  *   on-brand    on brand (navy) 13.7:1, on brand-hover 9.6:1
- *   cup-ink     (navy) on selected and reminder (coral) 5.3:1, on solo (lilac) 11:1, on live (rose) 9.9:1
+ *   cup-ink     (navy) on reminder and solo (lilac) 11:1, on live (pale pink) 12:1; white on selected (navy) 13.7:1
  *   free        on free-soft 5.6:1
  *   error       on surface 5.7:1, on page 5.5:1
  */
@@ -18,8 +18,8 @@
   --color-page: #fffbf9; /* white with a hint of peach, never pure white: every screen */
   --color-surface: #ffffff; /* cards, buttons, windows, focused inputs */
   --color-chip-fill: #f8f2ef; /* what lies on the page: search, Sign up, the reminder and the event bar */
-  --color-selected: #f08080; /* the picked day, a pressed vibe or filter: coral */
-  --color-on-selected: var(--color-cup-ink);
+  --color-selected: var(--color-brand); /* the picked day, a pressed vibe or filter: navy */
+  --color-on-selected: var(--color-on-brand);
   /* Every screen, the Explore hero included: one flat colour, no gradient. */
   --page-background: var(--color-page);
 
@@ -102,22 +102,22 @@
   --color-focus: var(--color-text);
 
   /* "Hot": the "Tonight · 19:00" date chip on cards. Quiet paper chip with ink text;
-     rose is kept for events that start soon. */
+     pale pink is kept for the time pill. */
   --color-chip-time: var(--color-surface);
   --color-hot: var(--color-chip-time);
-  /* Navy letters on coral, lilac and rose. Never on the page itself */
+  /* Navy letters on lilac and pale pink. Never on the page itself */
   --color-cup-ink: #2c2a4a;
-  --color-reminder: #f08080; /* the "Reminder" pill: coral */
-  /* Rose: ONLY time, i.e. "In 20 min" */
-  --color-live: #ffd0d5;
-  --color-on-live: var(--color-cup-ink); /* white would be 1.4:1 */
+  --color-reminder: #f0e2fb; /* the "Reminder" pill: lilac */
+  /* Pale pink: ONLY time, i.e. the pill with "Tomorrow 18:00" or "In 20 min" */
+  --color-live: #ffeee6;
+  --color-on-live: var(--color-cup-ink); /* white would be 1.1:1 */
   /* Lilac: people, i.e. the "Host introduces you" tag and the "Coming alone?" box */
   --color-solo: #f0e2fb;
   --color-on-solo: var(--color-cup-ink);
-  /* The three "17 going" circles: peach, lilac, rose */
-  --going-face-1: #ffc8ae;
+  /* The three "17 going" circles: three tones of lilac */
+  --going-face-1: #dcd3f2;
   --going-face-2: #f0e2fb;
-  --going-face-3: #ffd0d5;
+  --going-face-3: #e6e5ef;
   --color-solo-soft: #f0e2fb; /* the "Coming alone?" box */
   --color-switch-off: #8b8a8e;
 
