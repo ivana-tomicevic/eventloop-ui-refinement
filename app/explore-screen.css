@@ -9,7 +9,7 @@
   gap: var(--space-4);
   margin-bottom: var(--space-6);
 }
-/* The days are one outlined pill with four choices; the picked one is salmon */
+/* The days are one outlined pill with four choices; the picked one is peach */
 .ex-when {
   display: flex;
   flex: none;
@@ -329,7 +329,7 @@
   letter-spacing: var(--tracking-title);
   line-height: 1.1;
 }
-/* The same pale salmon as "Coming alone?" on the event page. Closed: one row with the question */
+/* The same pale peach as "Coming alone?" on the event page. Closed: one row with the question */
 .ex-plus-info__card {
   max-width: var(--plus-info-width);
   border-radius: var(--radius-card);
