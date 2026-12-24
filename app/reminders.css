@@ -138,4 +138,10 @@
   .el-nav__links {
     gap: var(--space-2);
   }
+  /* Over the corner of the word: next to it the header would be wider than the screen */
+  .el-nav__link .el-nav__dot {
+    position: absolute;
+    top: 0;
+    right: calc(var(--space-2) * -1);
+  }
 }

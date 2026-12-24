@@ -23,7 +23,7 @@ export default function CheckoutPage() {
     const params = new URLSearchParams(window.location.search);
     setState({
       event: findEvent(params.get("event") || "") ?? null,
-      tickets: Number(params.get("tickets")) || 1,
+      tickets: Math.floor(Number(params.get("tickets"))) || 1,
       alone: params.get("alone") === "1",
     });
   }, []);

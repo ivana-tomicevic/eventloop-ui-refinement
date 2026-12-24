@@ -11,7 +11,7 @@ const urbanist = Urbanist({
 })
 
 export const metadata: Metadata = {
-  title: "Eventloop — what's on in Madrid tonight",
+  title: { default: "Eventloop — what's on in Madrid tonight", template: '%s · Eventloop' },
   description:
     'Find small events in Madrid by vibe: tonight, tomorrow or this weekend.',
   icons: {

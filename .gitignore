@@ -35,3 +35,7 @@ out/
 
 # original, full-size photos (kept locally, not in git)
 assets/photo-originals/
+
+# tests
+/test-results/
+/playwright-report/

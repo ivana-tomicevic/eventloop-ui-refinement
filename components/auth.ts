@@ -81,10 +81,11 @@ export function authUrl(
 }
 const here = () => window.location.pathname + window.location.search;
 
-/** Sends a signed-out visitor to /auth (coming back to `next`). Returns true when already signed in. */
+/** Sends a signed-out visitor to /auth (coming back to `next`). Returns true when already signed in.
+    replace: Back from /auth would otherwise open this page, which sends them to /auth again. */
 export function requireAccount(next = here()) {
   if (isSignedIn()) return true;
-  window.location.assign(authUrl(next));
+  window.location.replace(authUrl(next));
   return false;
 }
 

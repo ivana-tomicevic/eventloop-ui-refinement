@@ -7,7 +7,7 @@ export default function OrganizerPlaceholder() {
       <OrganizerNav />
       <div className="el-org">
         <div className="el-empty">
-          <h2>Not built yet.</h2>
+          <h1>Not built yet.</h1>
           <p>This part of the organizer space is coming soon.</p>
           <a className="el-empty__cta" href="/organizer/events">
             Back to my events
