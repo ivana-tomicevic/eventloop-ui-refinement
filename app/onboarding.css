@@ -95,9 +95,6 @@
   margin: 0;
   padding: 0;
 }
-.el-vibe--area {
-  --vibe-accent: var(--color-text);
-}
 .el-shell__skip {
   display: inline-flex;
   align-items: center;

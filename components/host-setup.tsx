@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useState, type FormEvent } from "react";
-import { MapPin } from "lucide-react";
 import { NEIGHBOURHOODS } from "./vibes";
 import { readHostProfile, saveHostProfile } from "./host";
 import { authUrl, isHosting, isSignedIn, startHosting } from "./auth";
@@ -105,14 +104,13 @@ export default function HostSetup() {
                 type="button"
                 key={n}
                 id={i === 0 ? "host-area" : undefined}
-                className="el-vibe el-vibe--area"
+                className="ex-chip ex-chip--box"
                 aria-pressed={area === n}
                 onClick={() => {
                   setArea(n);
                   setErrors((x) => ({ ...x, area: undefined }));
                 }}
               >
-                <MapPin aria-hidden="true" />
                 {n}
               </button>
             ))}

@@ -156,10 +156,10 @@
   --tint-try-new-b: #ecf3fc;
   --color-on-hot: var(--color-text);
 
-  /* Success green: organizer "Published" status and notice icon, ticket "Confirmed" (5.6:1 on free-soft).
+  /* "It worked": organizer "Published" status and notice, ticket "Confirmed". Navy on lilac (11:1), no green.
      Not used for prices: "Free" is shown as bold ink text like every other price. */
-  --color-free: #0b6b43;
-  --color-free-soft: #ddf3e7;
+  --color-free: var(--color-cup-ink);
+  --color-free-soft: var(--color-solo);
 
   /* Radii */
   --radius-card: 16px;
