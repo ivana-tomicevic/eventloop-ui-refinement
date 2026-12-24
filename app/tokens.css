@@ -80,7 +80,8 @@
   --color-accent: var(--color-brand);
   --color-on-accent: #ffffff;
   /* Logo: the wordmark and the "e" mark, in ink */
-  --color-logo: var(--color-text);
+  --color-logo: var(--color-brand); /* "loop", and the "e" on phones */
+  --color-logo-event: #8462ad; /* "event": the lilac deep enough to read as letters (4.7:1 on the page). Logo only */
 
   /* Navy: switches, the dot on Saved */
   --color-picked: var(--color-brand);
@@ -354,6 +355,8 @@
   --event-aside-width: 440px; /* "Coming alone?" next to the text */
   --event-text-width: 620px;
   --text-event-section: 24px;
+  --text-event-about: 28px; /* the first line of the description */
+  --text-event-about-mobile: 22px;
   --text-event-title: 52px;
   --text-event-title-mobile: 34px;
   --text-saved-title: 40px;
