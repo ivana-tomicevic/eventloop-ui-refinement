@@ -233,6 +233,16 @@
   letter-spacing: var(--tracking-title);
   line-height: 1.2;
 }
+.el-cancel__box--done {
+  justify-items: center;
+  text-align: center;
+  text-wrap: balance;
+}
+.el-cancel__check {
+  width: var(--space-7);
+  height: var(--space-7);
+  color: var(--color-brand);
+}
 .el-cancel__event {
   display: grid;
   font-weight: var(--font-weight-semibold);
@@ -247,6 +257,10 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-3);
   margin-top: var(--space-2);
+}
+.el-cancel__box > .el-details__cta {
+  width: 100%;
+  max-width: none;
 }
 .el-cancel__actions button {
   max-width: none;
