@@ -314,6 +314,71 @@
   line-height: 1.4;
   text-wrap: balance;
 }
+/* On the page with only those events: why they exist and how it works (components/plus-one-info.tsx) */
+.ex-plus-info {
+  display: grid;
+  gap: var(--space-4);
+  margin-bottom: var(--space-7);
+}
+.ex-plus-info :is(h2, p) {
+  margin: 0;
+}
+.ex-plus-info h2 {
+  font-size: var(--text-saved-title);
+  font-weight: var(--font-weight-heavy);
+  letter-spacing: var(--tracking-title);
+  line-height: 1.1;
+}
+/* The same pale salmon as "Coming alone?" on the event page. Closed: one row with the question */
+.ex-plus-info__card {
+  max-width: var(--plus-info-width);
+  border-radius: var(--radius-card);
+  background: var(--color-solo-soft);
+  color: var(--color-cup-ink);
+}
+.ex-plus-info__card summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  font-size: var(--text-plus-lead);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.4;
+  list-style: none;
+  cursor: pointer;
+}
+.ex-plus-info__card summary::-webkit-details-marker {
+  display: none;
+}
+.ex-plus-info__card summary:hover span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ex-plus-info__card summary:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 2px;
+}
+.ex-plus-info__card svg {
+  flex: none;
+  width: var(--space-5);
+  height: var(--space-5);
+}
+.ex-plus-info__card .ex-plus-info__arrow {
+  margin-left: auto;
+}
+.ex-plus-info__card[open] .ex-plus-info__arrow {
+  transform: rotate(180deg);
+}
+/* Starts under the question, not under the light bulb */
+.ex-plus-info__text {
+  display: grid;
+  gap: var(--space-3);
+  padding: 0 var(--space-5) var(--space-5) calc(var(--space-4) + var(--space-5) + var(--space-3));
+  font-size: var(--text-filter);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
 /* A quiet link, so that Filters is the only button on the right. The tap area is taller than the text */
 .ex-plus__all {
   position: relative;
@@ -708,6 +773,13 @@
   }
   .ex-plus {
     margin-bottom: var(--space-6);
+  }
+  .ex-plus-info {
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+  }
+  .ex-plus-info h2 {
+    font-size: var(--text-plus-info-mobile);
   }
   .ex-plus__slide {
     height: var(--plus-height-mobile);

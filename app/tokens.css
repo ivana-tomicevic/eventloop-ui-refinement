@@ -397,6 +397,8 @@
   --tracking-plus-title: -0.03em;
   --plus-height: 440px;
   --plus-height-mobile: 360px;
+  --plus-info-width: 686px; /* the card on the list of those events: as wide as two event cards on a laptop */
+  --text-plus-info-mobile: 28px; /* "No plus-one needed" on the list of those events */
   --radius-plus: 28px;
   --plus-inset: 28px;
   --plus-inset-mobile: 18px;
