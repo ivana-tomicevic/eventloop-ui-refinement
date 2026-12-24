@@ -717,10 +717,21 @@
 }
 .ex-panel__foot {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-4);
   padding: var(--space-4) var(--space-5);
   border-top: 1px solid var(--color-border);
+}
+/* Nothing left: why, on its own line over the buttons */
+.ex-panel__none {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: var(--text-filter);
+  font-weight: var(--font-weight-semibold);
+}
+.ex-panel__none:empty {
+  position: absolute;
 }
 .ex-panel__show {
   flex: 1;

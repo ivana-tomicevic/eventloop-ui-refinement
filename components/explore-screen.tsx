@@ -40,7 +40,9 @@ const WHEN: { id: When; label: string; title: string; phrase: string }[] = [
   { id: "tomorrow", label: "Tomorrow", title: "Tomorrow", phrase: "tomorrow" },
   { id: "weekend", label: "Weekend", title: "This weekend", phrase: "this weekend" },
 ];
+/** What "Clear all" in the panel takes off: all it shows, the picked vibe too. */
 const PANEL_OFF = {
+  vibe: "",
   what: [],
   where: [],
   solo: false,
@@ -155,14 +157,17 @@ export default function ExploreScreen() {
   /** The empty state names one thing to drop that brings events back; then it tries another day. */
   const wayOut = () => {
     const what = CATEGORIES.filter((c) => filters.what.includes(c.id)).map((c) => c.label.toLowerCase());
+    // With more than one filter on, "No sports tonight" could be untrue: there are none that also fit the rest.
+    const on = [filters.where.length, filters.language, filters.price, filters.solo, what.length, vibe, query];
+    const like = on.filter(Boolean).length > 1 ? " like that" : "";
     const drops: { on: boolean; title: string; label: string; next: Partial<ExploreFilters> }[] = [
-      { on: !!filters.where.length, title: `Nothing in ${names(filters.where)} ${phrase}.`, label: "Try all Madrid", next: { where: [] } },
-      { on: !!filters.language, title: `Nothing in ${filters.language === "english" ? "English" : "Spanish"} ${phrase}.`, label: "Try any language", next: { language: "" } },
-      { on: !!filters.price, title: `Nothing at that price ${phrase}.`, label: "Try any price", next: { price: "" } },
-      { on: filters.solo, title: `No host introductions ${phrase}.`, label: "Show everything else", next: { solo: false } },
-      { on: !!filters.what.length, title: `No ${names(what)} ${phrase}.`, label: "Try anything", next: { what: [] } },
-      { on: !!vibe, title: `Nothing for “${vibe?.label}” ${phrase}.`, label: "Try any vibe", next: { vibe: "" } },
-      { on: !!query, title: `Nothing for “${query}” ${phrase}.`, label: "Clear search", next: { query: "" } },
+      { on: !!filters.where.length, title: `Nothing${like} in ${names(filters.where)} ${phrase}.`, label: "Try all Madrid", next: { where: [] } },
+      { on: !!filters.language, title: `Nothing${like} in ${filters.language === "english" ? "English" : "Spanish"} ${phrase}.`, label: "Try any language", next: { language: "" } },
+      { on: !!filters.price, title: `Nothing${like} at this price ${phrase}.`, label: "Try any price", next: { price: "" } },
+      { on: filters.solo, title: `No host introductions${like} ${phrase}.`, label: "Show everything else", next: { solo: false } },
+      { on: !!filters.what.length, title: `No ${names(what)}${like} ${phrase}.`, label: "Try any category", next: { what: [] } },
+      { on: !!vibe, title: `Nothing${like} for “${vibe?.label}” ${phrase}.`, label: "Try any vibe", next: { vibe: "" } },
+      { on: !!query, title: `Nothing${like} for “${query}” ${phrase}.`, label: "Clear search", next: { query: "" } },
     ];
     const days = [
       { when: "tomorrow" as const, label: "See tomorrow" },
@@ -332,6 +337,7 @@ export default function ExploreScreen() {
         onClear={() => change(PANEL_OFF)}
         places={places}
         count={results.length + others.length}
+        wayOut={empty}
       />
       <SiteFooter />
     </main>
