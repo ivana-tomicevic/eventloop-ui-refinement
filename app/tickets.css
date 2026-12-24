@@ -184,14 +184,15 @@
   font-size: var(--text-meta);
   font-weight: var(--font-weight-medium);
 }
-/* "Add to calendar" and "Cancel ticket": one row of the same quiet text (.el-cal__link), above the card's link */
+/* "Add to calendar" (small button) and "Cancel ticket" (quiet text) in one row, above the card's link */
 .el-ticket__actions {
   position: relative;
   z-index: 1;
   display: flex;
+  align-items: center;
   gap: var(--space-4);
 }
-.el-ticket__actions .el-cal--quiet .el-cal__menu {
+.el-ticket__actions .el-cal--small .el-cal__menu {
   min-width: 180px;
 }
 .el-ticket--cancelled .el-ticket__thumb img {
@@ -267,11 +268,53 @@
 .el-cal__menu {
   z-index: 20;
 }
-/* Quiet text: on Saved under the card (components/saved-screen.tsx), in My tickets next to "Cancel ticket" */
-.el-cal--quiet:has(.el-cal__menu) {
+/* Small: on Saved under the card (components/saved-screen.tsx), in My tickets next to "Cancel ticket" */
+.el-cal--small:has(.el-cal__menu) {
   z-index: 2; /* above the next row */
 }
-.el-cal__link {
+/* Thin outline and an icon, 36px tall; the tap area is still 44px */
+.el-cal__small {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--ghost-button-height);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-meta);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.el-cal__small::after {
+  content: "";
+  position: absolute;
+  inset: calc((var(--ghost-button-height) - var(--tap-min)) / 2) 0;
+}
+.el-cal__small svg {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+}
+.el-cal__small:hover {
+  background: var(--color-chip-fill);
+}
+.el-cal__small:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+/* Two columns on Saved are narrower than the button here (136px on a 320px phone) */
+@media (max-width: 380px) {
+  .sv__item .el-cal__small {
+    gap: var(--space-1);
+    padding: 0 var(--space-2);
+    font-size: var(--text-chip);
+  }
+}
+/* "Cancel ticket" in My tickets */
+.el-ticket__cancel {
   min-height: var(--tap-min);
   padding: 0;
   border: 0;
@@ -284,15 +327,15 @@
   text-underline-offset: 3px;
   cursor: pointer;
 }
-.el-cal__link:hover {
+.el-ticket__cancel:hover {
   color: var(--color-text);
 }
-.el-cal__link:focus-visible {
+.el-ticket__cancel:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
-.el-cal--quiet .el-cal__menu {
-  top: 100%;
+.el-cal--small .el-cal__menu {
+  top: calc(100% + var(--space-1));
   right: auto;
   left: 0;
   min-width: min(180px, 100%);

@@ -155,11 +155,11 @@ export default function MyTickets() {
                           {booking.free ? "Free" : formatPrice(booking.total)}
                         </span>
                         <div className="el-ticket__actions">
-                          <AddToCalendar event={event} quiet />
+                          <AddToCalendar event={event} small />
                           {canCancel(event) && (
                             <button
                               type="button"
-                              className="el-cal__link"
+                              className="el-ticket__cancel"
                               aria-label={`Cancel ${booking.tickets > 1 ? "tickets" : "ticket"} for ${event.title}`}
                               onClick={() => {
                                 setNotice("");
