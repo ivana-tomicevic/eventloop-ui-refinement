@@ -15,10 +15,9 @@
  */
 @theme static {
   /* Surfaces */
-  --color-page: #fffbf9; /* white with a hint of peach, never pure white: every screen */
+  --color-page: #fefbfc; /* white with a hint of rose, never pure white: every screen */
   --color-surface: #ffffff; /* cards, buttons, windows, focused inputs */
-  --color-chip-fill: #f8f2ef; /* what lies on the page: search, Sign up, the reminder and the event bar */
-  --color-chip-line: #e8deda; /* the thin warm line that sets the search apart from the page */
+  --color-chip-fill: #f7f2f4; /* what lies on the page: Sign up, the reminder and the event bar */
   --color-selected: var(--color-brand); /* the picked day, a pressed vibe or filter: navy */
   --color-on-selected: var(--color-on-brand);
   /* Every screen, the Explore hero included: one flat colour, no gradient. */
@@ -92,9 +91,9 @@
   --color-error-border: #e5484d; /* input border in the error state (non-text) */
 
   /* Input fields: filled at rest, white with a muted border on focus */
-  --color-field: #f8f2ef;
-  --color-field-sheet: #f8f2ef; /* the same, where a screen changes --color-field */
-  --color-field-hover: #f2ebe7;
+  --color-field: #f7f2f4;
+  --color-field-sheet: #f7f2f4; /* the same, where a screen changes --color-field */
+  --color-field-hover: #f0eaed;
 
   /* Modal backdrop */
   --color-scrim: rgb(29 29 31 / 0.4);
