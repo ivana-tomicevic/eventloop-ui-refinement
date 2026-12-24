@@ -29,17 +29,14 @@
   font-size: var(--text-logo);
   font-weight: var(--font-weight-bold);
 }
-.el-wordmark__event {
-  color: var(--color-logo-event);
-}
 .el-nav__mark {
   display: none; /* the "e" mark replaces the wordmark on narrow phones only */
   place-items: center;
   width: var(--nav-mark-size);
   height: var(--nav-mark-size);
   border-radius: var(--nav-mark-radius);
-  background: var(--color-logo);
-  color: var(--color-on-accent);
+  background: var(--color-logo-mark);
+  color: var(--color-logo);
   font-size: var(--text-mark);
   line-height: 1;
 }

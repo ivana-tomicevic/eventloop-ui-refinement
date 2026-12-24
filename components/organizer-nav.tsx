@@ -12,7 +12,6 @@ import {
   userName,
 } from "./auth";
 import { readHostProfile } from "./host";
-import Wordmark from "./wordmark";
 
 /**
  * Organizer header: logo, "My events", account menu. Same look as the attendee header
@@ -42,9 +41,7 @@ export default function OrganizerNav() {
         <span className="el-nav__mark" aria-hidden="true">
           e
         </span>
-        <span className="el-nav__wordmark">
-          <Wordmark />
-        </span>
+        <span className="el-nav__wordmark">eventloop</span>
         <span className="sr-only"> organizer</span>
       </a>
       <nav className="el-nav__links" aria-label="Organizer">
