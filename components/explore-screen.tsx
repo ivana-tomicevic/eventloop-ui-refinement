@@ -5,6 +5,7 @@ import SiteNav from "./site-nav";
 import SiteFooter from "./site-footer";
 import EventCard from "./event-card";
 import PlusOne from "./plus-one";
+import PlusOneInfo from "./plus-one-info";
 import { ReminderStrip } from "./reminders";
 import DatePicker from "./date-picker";
 import FilterPanel from "./filter-panel";
@@ -147,6 +148,8 @@ export default function ExploreScreen() {
   const rest = results.filter((e) => !alone.includes(e));
   /** What "See all" opens: every such event on any date */
   const aloneTotal = filterEvents(events, { ...NO_FILTERS, when: "all", solo: true }, clock).length;
+  /** Only those events and nothing else filtered: the page opens with what "No plus-one needed" is. */
+  const onlyMeet = filters.solo && active.length === 1;
   const clearAll = () => change(NO_FILTERS);
 
   /** The empty state names one thing to drop that brings events back; then it tries another day. */
@@ -271,6 +274,8 @@ export default function ExploreScreen() {
           <PlusOne key={alone.map((e) => e.id).join()} events={alone} total={aloneTotal} timeOnly={oneDay} />
         )}
 
+        {loaded && onlyMeet && <PlusOneInfo />}
+
         {loaded && (
           <section aria-labelledby="results-title">
             {(rest.length > 0 || others.length > 0) && (
@@ -281,7 +286,7 @@ export default function ExploreScreen() {
                     : rest.length > 0
                       ? `${rest.length} ${rest.length === 1 ? "event" : "events"} ${phrase}`
                       : `Nothing ${phrase}`}
-                  {active.length > 0 && <span> · {active.join(" · ")}</span>}
+                  {active.length > 0 && !onlyMeet && <span> · {active.join(" · ")}</span>}
                 </h2>
                 {active.length > 0 ? (
                   <button type="button" className="ex-text-button" onClick={clearAll}>
