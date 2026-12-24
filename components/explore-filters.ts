@@ -153,6 +153,9 @@ const MEANS: { words: string[]; match: (e: EventRecord) => boolean }[] = [
 /** Lower case and without accents: "malasana" finds Malasaña. */
 const plain = (text: string) =>
   text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+/** The words of a query (already `plain`) that say something about an event. */
+const meaningful = (text: string) =>
+  text.split(/[^\p{L}\p{N}]+/u).filter((word) => word.length > 1 && !FILLER.has(word));
 /** Every meaningful word of the query has to fit the event ("chill jazz" = chill AND jazz). */
 export function matchesQuery(e: EventRecord, query: string) {
   // The name of a vibe means that vibe, not its separate words.
@@ -177,14 +180,11 @@ export function matchesQuery(e: EventRecord, query: string) {
   ]
     .filter(Boolean)
     .join(" "));
-  return asked
-    .split(/[^\p{L}\p{N}]+/u)
-    .filter((word) => word.length > 1 && !FILLER.has(word))
-    .every(
-      (word) =>
-        text.includes(word) ||
-        MEANS.some((m) => m.words.includes(word) && m.match(e)),
-    );
+  return meaningful(asked).every(
+    (word) =>
+      text.includes(word) ||
+      MEANS.some((m) => m.words.includes(word) && m.match(e)),
+  );
 }
 
 /* ---------- All together ---------- */
@@ -215,6 +215,18 @@ export function filterEvents(events: EventRecord[], f: ExploreFilters, now: Date
       );
     })
     .sort((a, b) => started(a) - started(b) || startOf(a) - startOf(b));
+}
+/** A search also looks past the picked day: the same filters, on every other day. Empty without a real
+    search word ("a", "tonight"), so the day someone picked stays the day they see. */
+export function onOtherDays(events: EventRecord[], f: ExploreFilters, now: Date) {
+  const range = whenRange(f.when, now);
+  if (!range || !meaningful(plain(f.query)).length) return [];
+  // From midnight: something from this afternoon is not "another day" when "Tonight" is picked.
+  const from = dayStart(range[0]);
+  return filterEvents(events, { ...f, when: "all" }, now).filter((e) => {
+    const start = e.start ? new Date(e.start) : null;
+    return !!start && !Number.isNaN(start.getTime()) && (start < from || start >= range[1]);
+  });
 }
 /** How many choices are on in the panel (time, vibe and search have their own place on the screen). */
 export const panelCount = (f: ExploreFilters) =>
