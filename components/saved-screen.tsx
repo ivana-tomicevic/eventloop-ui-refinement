@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import SiteNav from "./site-nav";
 import SiteFooter from "./site-footer";
 import EventCard from "./event-card";
+import AddToCalendar from "./add-to-calendar";
 import { toggleSave } from "./auth";
 import { eventTiming, getEvents, getSavedIds, type EventRecord } from "./event-data";
 
@@ -47,7 +48,8 @@ export default function SavedScreen() {
     read();
   };
 
-  const groups = events ? groupSaved(events, new Date()) : [];
+  const now = new Date();
+  const groups = events ? groupSaved(events, now) : [];
   return (
     <main className="eventloop-shell">
       <SiteNav showSearch={false} />
@@ -63,7 +65,11 @@ export default function SavedScreen() {
             </div>
             <div className="el-grid">
               {g.events.map((e) => (
-                <EventCard key={e.id} event={e} saved onSave={() => remove(e)} timeOnly={g.timeOnly} />
+                <div key={e.id} className="sv__item">
+                  <EventCard event={e} saved onSave={() => remove(e)} timeOnly={g.timeOnly} />
+                  {/* Saving is enough, no ticket needed. Too late once it has started. */}
+                  {eventTiming(e, now).state === "upcoming" && <AddToCalendar event={e} quiet />}
+                </div>
               ))}
             </div>
           </section>

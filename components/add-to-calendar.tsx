@@ -18,10 +18,13 @@ import {
 export default function AddToCalendar({
   event,
   wide = false,
+  quiet = false,
 }: {
   event: EventRecord;
   /** Full width, e.g. under the confirmation's main button. */
   wide?: boolean;
+  /** Underlined text instead of a button, under each card on Saved; the title tells screen readers which one. */
+  quiet?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -33,19 +36,23 @@ export default function AddToCalendar({
   if (!canAddToCalendar(event)) return null;
 
   return (
-    <div className={"el-cal" + (wide ? " el-cal--wide" : "")} ref={ref}>
+    <div className={"el-cal" + (wide ? " el-cal--wide" : "") + (quiet ? " el-cal--quiet" : "")} ref={ref}>
       <button
         ref={buttonRef}
         type="button"
-        className="el-org__btn el-cal__button"
+        className={quiet ? "el-cal__link" : "el-org__btn el-cal__button"}
         aria-haspopup="true"
         aria-expanded={open}
         aria-controls={open ? menuId : undefined}
         onClick={() => setOpen((v) => !v)}
       >
-        <CalendarPlus aria-hidden="true" />
+        {!quiet && <CalendarPlus aria-hidden="true" />}
         Add to calendar
-        <ChevronDown aria-hidden="true" />
+        {quiet ? (
+          <span className="sr-only">: {event.title}</span>
+        ) : (
+          <ChevronDown aria-hidden="true" />
+        )}
       </button>
       {open && (
         <div className="el-nav__menu el-cal__menu" id={menuId}>

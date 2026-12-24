@@ -284,6 +284,36 @@
 .el-cal__menu {
   z-index: 20;
 }
+/* On Saved, under the card (components/saved-screen.tsx) */
+.el-cal--quiet:has(.el-cal__menu) {
+  z-index: 2; /* above the next row */
+}
+.el-cal__link {
+  min-height: var(--tap-min);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--text-meta);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.el-cal__link:hover {
+  color: var(--color-text);
+}
+.el-cal__link:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.el-cal--quiet .el-cal__menu {
+  top: 100%;
+  right: auto;
+  left: 0;
+  min-width: min(180px, 100%);
+}
 .el-cal--wide .el-cal__menu {
   left: 0;
 }

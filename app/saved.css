@@ -16,6 +16,22 @@
   opacity: 0.6;
 }
 
+/* The card, and under it "Add to calendar" as quiet text; the texts line up across a row */
+.sv__item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.sv__item .el-card {
+  flex: 1;
+  height: auto;
+}
+
+/* Already started, so without the text: keeps its room, and the prices stay in one line */
+.el-grid:has(.el-cal) .sv__item > .el-card:only-child {
+  margin-bottom: var(--tap-min);
+}
+
 /* ---------- Nothing saved ---------- */
 .sv__empty {
   max-width: var(--saved-empty-width);
