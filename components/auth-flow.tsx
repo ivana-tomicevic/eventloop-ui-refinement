@@ -73,7 +73,7 @@ function validate(mode: Mode, v: Record<Field, string>): Errors {
 
 /**
  * /auth?mode=login|signup&next=/path[&host=1]: one card, Log in / Sign up. Demo only.
- * ?host=1 ("Sign up as a host"): the host profile comes before the welcome screen.
+ * ?host=1 ("Sign up as a host"): the host profile comes next.
  * Switching modes keeps the card in place: the name field, the password hint and the host link
  * open and close (height + opacity, 200 ms), the title and button text cross-fade, focus moves
  * to the first field.
@@ -131,7 +131,8 @@ export default function AuthFlow() {
   };
 
   const finish = (result: AuthResult) => {
-    if (result.ok) window.location.assign(result.go);
+    // replace: Back from the booking opens the event again, not this form.
+    if (result.ok) window.location.replace(result.go);
     else {
       setAccountIssue(result.error);
       document.getElementById("auth-email")?.focus();

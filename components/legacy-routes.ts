@@ -1,12 +1,12 @@
-/** Helpers for the old onboarding routes (/welcome, /onboarding, /onboarding/done) that now redirect. */
+/** The old onboarding routes (/welcome, /onboarding, /onboarding/done, /all-set) redirect to where sign up leads now. */
 import { safeNext } from "./auth";
 
-export type LegacyParams = {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-};
+type Query = Record<string, string | string[] | undefined>;
+export type LegacyParams = { searchParams: Promise<Query> };
 
-/** "?next=/path" with the same safety check as everywhere else ("" when there is none). */
-export function legacyQuery(next: string | string[] | undefined) {
-  const value = Array.isArray(next) ? next[0] : next;
-  return value ? `?${new URLSearchParams({ next: safeNext(value) })}` : "";
+/** ?host=1 -> the host profile, ?as=host -> the organizer's events, otherwise ?next=/path or Explore. */
+export function afterSignUp(q: Query) {
+  if (q.host === "1") return "/organizer/setup";
+  if (q.as === "host") return "/organizer";
+  return safeNext(Array.isArray(q.next) ? q.next[0] : q.next);
 }

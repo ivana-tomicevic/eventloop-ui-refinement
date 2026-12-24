@@ -6,6 +6,7 @@ import AccountMenu, { type MenuItem } from "./account-menu";
 import { authUrl, signOut, startHosting, userName } from "./auth";
 import { readHostProfile } from "./host";
 import { useSavedSoon } from "./reminders";
+import WelcomeNote from "./welcome-note";
 
 const links = [
   { href: "/", label: "Explore" },
@@ -171,6 +172,7 @@ export default function SiteNav({
           </a>
         </>
       )}
+      <WelcomeNote />
     </header>
   );
 }

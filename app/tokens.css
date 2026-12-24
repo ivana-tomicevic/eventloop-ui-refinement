@@ -101,7 +101,7 @@
   /* Focus ring: black, drawn with a 2px gap */
   --color-focus: var(--color-text);
 
-  /* "Hot": the "Tonight · 19:00" date chip on cards (and one confetti piece). Quiet paper chip with ink text;
+  /* "Hot": the "Tonight · 19:00" date chip on cards. Quiet paper chip with ink text;
      creamy yellow is kept for events that start soon. */
   --color-chip-time: var(--color-surface);
   --color-hot: var(--color-chip-time);
@@ -311,9 +311,7 @@
   --vibe-icon-gap: 6px;
   --vibe-border-selected: #d2d2d7; /* slightly darker border on a selected chip */
   --vibe-transition: 150ms ease;
-  /* Category chips: every icon uses --color-text-secondary (no per-category colours).
-     The blue below is kept only for one booking-success confetti piece (app/onboarding.css). */
-  --cat-sports-accent: #2f6bff;
+  /* Category chips: every icon uses --color-text-secondary (no per-category colours). */
 
   /* Event card (docs/explore-reference.html) */
   --card-photo-ratio: 7 / 5; /* lower than the big photo above, so that one stays the loudest */
@@ -377,8 +375,6 @@
   /* Auth + onboarding (OnboardingShell) */
   --shell-card-width: 480px;
   --allset-check-size: 64px;
-  --allset-photo-width: 180px; /* welcome screen photos (desktop) */
-  --allset-photo-out: 140px; /* how far a photo reaches past the card edge */
 
   /* Vibe in Explore's title ("for [any vibe]") and its panel ("What kind of night?") */
   /* Explore header: the title, and the tinted card it sits on once a vibe is picked */
