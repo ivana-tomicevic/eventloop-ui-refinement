@@ -81,7 +81,7 @@
   --color-on-accent: #ffffff;
   /* Logo: the wordmark and the "e" mark, in ink */
   --color-logo: var(--color-brand); /* "loop", and the "e" on phones */
-  --color-logo-event: #8462ad; /* "event": the lilac deep enough to read as letters (4.7:1 on the page). Logo only */
+  --color-logo-event: #bd98e6; /* "event": the lilac of the tags, one step stronger. Logo only: 2.3:1 on the page is fine for a logo (WCAG exempts it), never for text */
 
   /* Navy: switches, the dot on Saved */
   --color-picked: var(--color-brand);
