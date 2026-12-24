@@ -132,10 +132,14 @@ export default function CreateEventPage() {
   const [errors, setErrors] = useState<Errors>({});
   const [saveFailed, setSaveFailed] = useState(false);
   const [editing, setEditing] = useState<EventRecord | null>(null);
+  /** ?first=1: right after the host profile */
+  const [first, setFirst] = useState(false);
   const idRef = useRef(`ev-${Date.now().toString(36)}`);
 
   useEffect(() => {
-    const id = new URLSearchParams(window.location.search).get("edit");
+    const q = new URLSearchParams(window.location.search);
+    setFirst(q.get("first") === "1");
+    const id = q.get("edit");
     // Only your own events can be edited (not the demo host's).
     const found = id ? findEvent(id) : undefined;
     const existing = found && isMine(found) ? found : undefined;
@@ -251,10 +255,20 @@ export default function CreateEventPage() {
       <OrganizerNav />
       <div className="el-org">
         <a className="el-details__map el-create__back" href="/organizer">
-          <span aria-hidden="true">←</span> My events
+          {first ? (
+            "Skip for now"
+          ) : (
+            <>
+              <span aria-hidden="true">←</span> My events
+            </>
+          )}
         </a>
         <h1 className="el-create__title">
-          {editing ? "Edit your event" : "Create an event"}
+          {editing
+            ? "Edit your event"
+            : first
+              ? "Create your first event"
+              : "Create an event"}
         </h1>
         <form className="el-create" onSubmit={submit("Published")} noValidate>
           {/* The card people see on Explore. The photo is added right on it, the rest fills in while you type. */}

@@ -3,18 +3,19 @@
  * (saved events live in this browser); getting tickets does. That sends people to /auth and brings
  * them back afterwards.
  *
- * Every account keeps its own `onboardingDone` and `lastRole` (localStorage), so two people
- * using the same browser don't share them.
- * Until onboardingDone: sign up -> /all-set ("Welcome to Eventloop.")
- *                       sign up with ?host=1 -> /organizer/setup -> /all-set?as=host
+ * Every account keeps its own `lastRole` (localStorage), so two people using the same browser
+ * don't share it.
+ * There is no welcome screen. Sign up goes straight to where the person was going (Explore, the
+ * event, the booking), with a short "Welcome, Ana" (components/welcome-note.tsx).
+ * With ?host=1: /organizer/setup -> /organizer/create?first=1.
  */
 import { getSavedIds, toggleSaved } from "./event-data";
+import { readHostProfile } from "./host";
 
 type Role = "organizer" | null;
 type Account = {
   name: string; // "" for Google/Apple demo accounts
   provider?: Provider;
-  onboardingDone: boolean;
   lastRole: Role;
 };
 
@@ -23,6 +24,7 @@ const CURRENT_KEY = "eventloop-demo-current"; // email of the signed-in account
 const USER_KEY = "eventloop-demo-user"; // display name for the header
 const ROLE_KEY = "eventloop-demo-role"; // "organizer" while hosting
 const PENDING_SAVE_KEY = "eventloop-pending-save";
+const WELCOME_KEY = "eventloop-welcome"; // sessionStorage: the note waits for the next page
 
 const read = (key: string) => {
   try {
@@ -61,27 +63,11 @@ export const userName = () => (isSignedIn() ? read(USER_KEY) || "" : "");
 /** Full name of the account for tickets; Google/Apple demo accounts use their display name. */
 export const accountName = () =>
   (currentAccount()?.name || "").trim() || userName();
-/** First name given at sign up ("" for Google/Apple demo accounts). */
-export const firstName = () =>
-  (currentAccount()?.name || "").trim().split(/\s+/)[0] || "";
 export const isHosting = () => isSignedIn() && read(ROLE_KEY) === "organizer";
-export const isOnboarded = () => Boolean(currentAccount()?.onboardingDone);
-export function markOnboarded() {
-  const id = currentUserId();
-  const account = readAccounts()[id];
-  if (account) writeAccount(id, { ...account, onboardingDone: true });
-}
 
-/** Only same-site paths are allowed as a return address. */
+/** Only same-site paths are allowed as a return address (browsers read a backslash like "/" and skip tabs). */
 export function safeNext(next: string | null | undefined) {
-  return next && next.startsWith("/") && !next.startsWith("//") ? next : "/";
-}
-
-/** After a booking button ("Grab a spot") -> sign up -> onboarding, go back to the event they were looking at. */
-export function eventToReturnTo(next: string) {
-  const checkout = next.match(/^\/checkout\?event=([^&]+)/);
-  if (checkout) return `/events/${checkout[1]}`;
-  return /^\/events\/[^/]+$/.test(next) ? next : null;
+  return next && /^\/(?![/\\])[^\t\r\n]*$/.test(next) ? next : "/";
 }
 
 export function authUrl(
@@ -105,6 +91,22 @@ export function requireAccount(next = here()) {
 /** The bookmark: saves or unsaves right away, signed in or not (guests keep saves in this browser). */
 export function toggleSave(id: string | number): string[] {
   return toggleSaved(id);
+}
+
+/** The welcome for a new account, once: the next page with the guest header shows it. */
+function leaveWelcome(name: string) {
+  try {
+    sessionStorage.setItem(WELCOME_KEY, name ? `Welcome, ${name}` : "Welcome to Eventloop");
+  } catch {}
+}
+export function takeWelcome() {
+  try {
+    const text = sessionStorage.getItem(WELCOME_KEY) || "";
+    sessionStorage.removeItem(WELCOME_KEY);
+    return text;
+  } catch {
+    return "";
+  }
 }
 
 /** True while a heart tap waits for sign-in (the auth page says why the visitor is there). */
@@ -147,7 +149,6 @@ export function authenticate({
   const account: Account = existing || {
     name: provider ? "" : (name || "").trim(),
     provider,
-    onboardingDone: false,
     lastRole: null,
   };
   writeAccount(id, account);
@@ -164,28 +165,18 @@ export function authenticate({
   }
 
   const target = safeNext(next);
-  // Not onboarded yet (new or never finished): the welcome flow, every time.
-  // Everyone signs up as a visitor; ?host=1 ("Sign up as a host") sets up the host profile first.
-  if (!account.onboardingDone) {
-    if (host) {
-      write(ROLE_KEY, "organizer");
-      return { ok: true, go: "/organizer/setup" };
-    }
-    write(ROLE_KEY, null);
-    return {
-      ok: true,
-      go: `/all-set?${new URLSearchParams({ next: target })}`,
-    };
-  }
+  // "Sign up as a host": the host profile first. With a profile, that page opens their events.
   if (host) {
     write(ROLE_KEY, "organizer");
-    return { ok: true, go: "/organizer" };
+    return { ok: true, go: "/organizer/setup" };
   }
   // Back to the role this account had when it logged out.
-  if (account.lastRole === "organizer" && target === "/") {
+  if (account.lastRole === "organizer" && target === "/" && readHostProfile(id)) {
     write(ROLE_KEY, "organizer");
     return { ok: true, go: "/organizer" };
   }
+  // In the middle of a booking the ticket is the welcome.
+  if (!existing && !target.startsWith("/checkout")) leaveWelcome(account.name.split(/\s+/)[0]);
   write(ROLE_KEY, null);
   return { ok: true, go: target };
 }

@@ -14,7 +14,7 @@ type Errors = { name?: string; area?: string };
 
 /**
  * /organizer/setup — the host profile card: after "Sign up as a host", "Become a host" or
- * "Host an event" (first time), then the welcome screen. ?edit=1 is "Host profile" from the menu.
+ * "Host an event" (first time), then their first event. ?edit=1 is "Host profile" from the menu.
  */
 export default function HostSetup() {
   const [editing, setEditing] = useState(false);
@@ -59,8 +59,9 @@ export default function HostSetup() {
       return;
     }
     saveHostProfile({ name: name.trim(), area, about: about.trim() });
-    // First time: "You're all set." (Create my first event / Skip for now).
-    window.location.assign(editing ? back() : "/all-set?as=host");
+    // First time: straight to the first event, with "Skip for now". replace: Back doesn't reopen the setup.
+    if (editing) window.location.assign(back());
+    else window.location.replace("/organizer/create?first=1");
   };
 
   if (!ready) return <OnboardingShell />;
