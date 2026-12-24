@@ -1,23 +1,15 @@
 @import 'tailwindcss';
-@import 'tw-animate-css';
-@import 'shadcn/tailwind.css';
 @import './tokens.css';
 @import './details.css';
 @import './event-page.css';
 @import './onboarding.css';
-@import './explore.css';
-@import './eventloop-polish.css';
 @import './event-card.css';
 @import './explore-header.css';
-@import './explore-results.css';
-@import './explore-rows.css';
 @import './explore-screen.css';
 @import './reminders.css';
 @import './saved.css';
 @import './tickets.css';
 @import './organizer.css';
-
-@custom-variant dark (&:is(.dark *));
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -26,9 +18,4 @@ button, a { font: inherit; }
 button { cursor: pointer; }
 
 .eventloop-shell { min-height: 100vh; background: var(--page-background); }
-.eventloop-content { width: min(100% - 48px, 1030px); margin: 0 auto; padding: 62px 0 100px; }
-
-@media (max-width: 700px) {
-  .eventloop-content { width: min(100% - 32px, 520px); padding-top: 40px; }
-}
 

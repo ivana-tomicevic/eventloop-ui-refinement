@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { demoEvents } from "@/components/event-data";
+import { demoEvents } from "@/components/demo-events";
 import {
   EXPLORE_VIBES,
   NO_FILTERS,

@@ -1,7 +1,7 @@
 import type { EventRecord } from "./event-data";
 
 /**
- * Made-up hosts, plans and numbers for the demo events in event-data.ts, by event id.
+ * Made-up hosts, plans and numbers for the demo events in demo-events.ts, by event id.
  * The plan stands right under the event's summary, so it only adds what the summary doesn't say.
  */
 type Details = Pick<EventRecord, "host" | "plan" | "sold" | "capacity" | "meetSpot">;

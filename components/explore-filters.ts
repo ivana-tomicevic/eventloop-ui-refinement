@@ -157,7 +157,7 @@ const plain = (text: string) =>
 const meaningful = (text: string) =>
   text.split(/[^\p{L}\p{N}]+/u).filter((word) => word.length > 1 && !FILLER.has(word));
 /** Every meaningful word of the query has to fit the event ("chill jazz" = chill AND jazz). */
-export function matchesQuery(e: EventRecord, query: string) {
+function matchesQuery(e: EventRecord, query: string) {
   // The name of a vibe means that vibe, not its separate words.
   let asked = plain(query);
   for (const v of EXPLORE_VIBES) {

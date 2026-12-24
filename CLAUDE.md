@@ -3,13 +3,13 @@
 Web app for discovering small local events (by interest, mood, AI-style search). Demo/portfolio project. No backend: everything is demo state in localStorage/sessionStorage. Do not add real auth, payments or a backend unless explicitly asked.
 
 ## Stack
-- Next.js (app router), React 19, TypeScript (strict), Tailwind 4, shadcn/ui, lucide-react
+- Next.js (app router), React 19, TypeScript (strict), Tailwind 4 (tokens and own CSS classes, no component library), lucide-react
 - Package manager: npm (use `npm install`, `npm run dev`, `npm run build`). The user is on Windows.
 
 ## Structure
-- `app/` routes and global CSS (`explore.css`, `eventloop-polish.css`, `details.css`, ...)
+- `app/` routes and global CSS (`tokens.css`, `explore-header.css`, `explore-screen.css`, `event-card.css`, ...)
 - `components/explore-screen.tsx` Explore (title, days, search, vibes, results), `components/filter-panel.tsx` its Filters panel, `components/explore-filters.ts` the filter logic; `components/saved-screen.tsx` Saved
-- `components/event-data.ts` event type, demo events, helpers (`eventDate`, `eventPrice`, `eventLocation`, saved events)
+- `components/demo-events.ts` the demo events, `components/event-data.ts` event type and helpers (`eventDate`, `eventPrice`, `eventLocation`, saved events)
 - Other screens: event details, checkout/payment, booking success, auth, onboarding, organizer dashboard / my events / create event
 
 ## Rules for working here

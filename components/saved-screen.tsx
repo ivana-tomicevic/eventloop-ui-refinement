@@ -4,8 +4,7 @@ import SiteNav from "./site-nav";
 import SiteFooter from "./site-footer";
 import EventCard from "./event-card";
 import AddToCalendar from "./add-to-calendar";
-import { toggleSave } from "./auth";
-import { eventTiming, getEvents, getSavedIds, type EventRecord } from "./event-data";
+import { eventTiming, getEvents, getSavedIds, toggleSaved, type EventRecord } from "./event-data";
 
 type Group = { id: string; title: string; events: EventRecord[]; timeOnly?: boolean };
 
@@ -38,12 +37,12 @@ export default function SavedScreen() {
   useEffect(read, []);
 
   const remove = (event: EventRecord) => {
-    toggleSave(event.id);
+    toggleSaved(event.id);
     setRemoved(event);
     read();
   };
   const undo = () => {
-    if (removed && !getSavedIds().includes(String(removed.id))) toggleSave(removed.id);
+    if (removed && !getSavedIds().includes(String(removed.id))) toggleSaved(removed.id);
     setRemoved(null);
     read();
   };
@@ -52,7 +51,7 @@ export default function SavedScreen() {
   const groups = events ? groupSaved(events, now) : [];
   return (
     <main className="eventloop-shell">
-      <SiteNav showSearch={false} />
+      <SiteNav />
       <div className="eventloop-content explore-content ex sv">
         <h1 className="sv__title">Saved</h1>
         {groups.map((g) => (
