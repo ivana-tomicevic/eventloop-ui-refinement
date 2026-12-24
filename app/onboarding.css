@@ -351,6 +351,10 @@
 }
 
 /* ---------- "Welcome, Ana": floats at the bottom like "Removed ... Undo" and leaves by itself ---------- */
+/* Out of the row: the waiting, empty region would push the header's last button off its edge */
+.el-welcome {
+  position: absolute;
+}
 .el-welcome p {
   position: fixed;
   z-index: var(--z-popover);
