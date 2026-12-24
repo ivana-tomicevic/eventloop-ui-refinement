@@ -7,6 +7,7 @@ import { authUrl, signOut, startHosting, userName } from "./auth";
 import { readHostProfile } from "./host";
 import { useSavedSoon } from "./reminders";
 import WelcomeNote from "./welcome-note";
+import Wordmark from "./wordmark";
 
 const links = [
   { href: "/", label: "Explore" },
@@ -102,7 +103,9 @@ export default function SiteNav({
         <span className="el-nav__mark" aria-hidden="true">
           e
         </span>
-        <span className="el-nav__wordmark">eventloop</span>
+        <span className="el-nav__wordmark">
+          <Wordmark />
+        </span>
         <span className="el-nav__city">Madrid</span>
       </a>
       <nav className="el-nav__links" aria-label="Main">

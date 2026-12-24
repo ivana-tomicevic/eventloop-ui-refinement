@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Wordmark from "./wordmark";
 
 /**
  * Shared frame: one white card centred on the page. By default a small logo sits top left
@@ -31,7 +32,9 @@ export default function OnboardingShell({
           <span className="el-nav__mark" aria-hidden="true">
             e
           </span>
-          <span className="el-nav__wordmark">eventloop</span>
+          <span className="el-nav__wordmark">
+            <Wordmark />
+          </span>
         </a>
       )}
       {card}

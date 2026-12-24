@@ -27,7 +27,10 @@
   border-radius: var(--nav-mark-radius);
   color: var(--color-logo);
   font-size: var(--text-logo);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-bold);
+}
+.el-wordmark__event {
+  color: var(--color-logo-event);
 }
 .el-nav__mark {
   display: none; /* the "e" mark replaces the wordmark on narrow phones only */
@@ -1312,6 +1315,7 @@
   margin: 0;
 }
 .el-foot__about > a {
+  color: var(--color-logo);
   font-size: var(--text-event-section);
   font-weight: var(--font-weight-bold);
   letter-spacing: var(--tracking-title);
