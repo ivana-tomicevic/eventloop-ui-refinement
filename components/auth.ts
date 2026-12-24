@@ -9,7 +9,6 @@
  * event, the booking), with a short "Welcome, Ana" (components/welcome-note.tsx).
  * With ?host=1: /organizer/setup -> /organizer/create?first=1.
  */
-import { getSavedIds, toggleSaved } from "./event-data";
 import { readHostProfile } from "./host";
 
 type Role = "organizer" | null;
@@ -23,7 +22,6 @@ const ACCOUNTS_KEY = "eventloop-demo-accounts"; // { [email]: Account }
 const CURRENT_KEY = "eventloop-demo-current"; // email of the signed-in account
 const USER_KEY = "eventloop-demo-user"; // display name for the header
 const ROLE_KEY = "eventloop-demo-role"; // "organizer" while hosting
-const PENDING_SAVE_KEY = "eventloop-pending-save";
 const WELCOME_KEY = "eventloop-welcome"; // sessionStorage: the note waits for the next page
 
 const read = (key: string) => {
@@ -89,11 +87,6 @@ export function requireAccount(next = here()) {
   return false;
 }
 
-/** The bookmark: saves or unsaves right away, signed in or not (guests keep saves in this browser). */
-export function toggleSave(id: string | number): string[] {
-  return toggleSaved(id);
-}
-
 /** The welcome for a new account, once: the next page with the guest header shows it. */
 function leaveWelcome(name: string) {
   try {
@@ -109,9 +102,6 @@ export function takeWelcome() {
     return "";
   }
 }
-
-/** True while a heart tap waits for sign-in (the auth page says why the visitor is there). */
-export const hasPendingSave = () => read(PENDING_SAVE_KEY) !== null;
 
 export type Provider = "google" | "apple";
 const PROVIDER_NAMES: Record<Provider, string> = {
@@ -158,12 +148,6 @@ export function authenticate({
     account.name.split(/\s+/)[0] ||
     (provider ? PROVIDER_NAMES[provider] : id.split("@")[0]);
   write(USER_KEY, display);
-
-  const pending = read(PENDING_SAVE_KEY);
-  if (pending) {
-    if (!getSavedIds().includes(pending)) toggleSaved(pending);
-    write(PENDING_SAVE_KEY, null);
-  }
 
   const target = safeNext(next);
   // "Sign up as a host": the host profile first. With a profile, that page opens their events.

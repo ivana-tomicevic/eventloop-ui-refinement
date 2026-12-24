@@ -6,9 +6,6 @@ export type HostProfile = { name: string; area: string; about?: string };
 
 const PROFILES_KEY = "eventloop-host-profiles"; // { [accountId]: HostProfile }
 
-/** Owner of the 10 demo events. Nobody signs in as this account. */
-export const DEMO_HOST = "demo-host";
-
 /** "My events" = events this account created. Demo events belong to the demo host. */
 export const isMine = (e: EventRecord) =>
   Boolean(e.ownerId) && e.ownerId === currentUserId();
@@ -40,10 +37,6 @@ export function saveHostProfile(p: HostProfile) {
   } catch {}
 }
 
-/** "Switch to hosting": the host setup until a profile exists, then the workspace. */
-export const hostLanding = () =>
-  readHostProfile() ? "/organizer" : "/organizer/setup";
-
 /** Who runs the event: the demo host, or the owner's host profile. */
 export function eventHost(e: EventRecord): { name: string; line?: string } | null {
   const name = hostName(e);
@@ -51,6 +44,6 @@ export function eventHost(e: EventRecord): { name: string; line?: string } | nul
 }
 
 /** "Hosted by …" on event details: the owner's host profile name. */
-export function hostName(e: EventRecord) {
+function hostName(e: EventRecord) {
   return e.ownerId ? readHostProfile(e.ownerId)?.name || null : null;
 }

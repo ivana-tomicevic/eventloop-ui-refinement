@@ -5,7 +5,6 @@ import { ArrowLeft, Bookmark } from "lucide-react";
 import SiteNav from "./site-nav";
 import SiteFooter from "./site-footer";
 import {
-  bookingLabel,
   eventDate,
   eventTiming,
   eventImage,
@@ -15,11 +14,12 @@ import {
   findEvent,
   formatDuration,
   getSavedIds,
+  toggleSaved,
   soonChip,
   spotsLeft,
   type EventRecord,
 } from "./event-data";
-import { authUrl, isSignedIn, toggleSave } from "./auth";
+import { authUrl, isSignedIn } from "./auth";
 import { eventHost, isMine } from "./host";
 import { ComingAlone } from "./meet-up";
 import Going from "./going";
@@ -58,7 +58,7 @@ export default function EventDetails({ id }: { id: string }) {
   if (event === undefined)
     return (
       <main className="event-details-page">
-        <SiteNav showSearch={false} />
+        <SiteNav />
         <div className="ev" aria-busy="true">
           <div className="ev__hero" />
           <p className="el-details__loading">Loading…</p>
@@ -69,7 +69,7 @@ export default function EventDetails({ id }: { id: string }) {
   if (event === null)
     return (
       <main className="event-details-page">
-        <SiteNav showSearch={false} />
+        <SiteNav />
         <div className="el-details">
           <div className="el-empty">
             <h1>Event not found</h1>
@@ -112,7 +112,7 @@ export default function EventDetails({ id }: { id: string }) {
 
   return (
     <main className="event-details-page">
-      <SiteNav showSearch={false} />
+      <SiteNav />
       <article className="ev">
         <header className="ev__hero">
           <Image
@@ -137,7 +137,7 @@ export default function EventDetails({ id }: { id: string }) {
               className={"el-card__save" + (saved ? " el-card__save--active" : "")}
               aria-label={saved ? `Remove ${event.title} from saved` : `Save ${event.title}`}
               aria-pressed={saved}
-              onClick={() => setSaved(toggleSave(event.id).includes(String(event.id)))}
+              onClick={() => setSaved(toggleSaved(event.id).includes(String(event.id)))}
             >
               <Bookmark fill={saved ? "currentColor" : "none"} aria-hidden="true" />
             </button>
@@ -204,7 +204,7 @@ export default function EventDetails({ id }: { id: string }) {
                   }
                 }}
               >
-                {bookingLabel(event)}
+                Grab a spot
               </a>
             )}
           </div>

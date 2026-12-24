@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import { Bookmark, Search, LogOut } from "lucide-react";
+import { Bookmark, LogOut } from "lucide-react";
 import AccountMenu, { type MenuItem } from "./account-menu";
 import { authUrl, signOut, startHosting, userName } from "./auth";
 import { readHostProfile } from "./host";
@@ -15,31 +15,26 @@ const links = [
 ];
 
 /**
- * Shared attendee header (docs/explore-reference.html .nav).
+ * Shared attendee header.
  * Signed out: "Log in" + ink "Sign up". Signed in (any role): the account menu with "Log out".
  * No host profile yet: a quiet "Become a host" link next to the avatar (hidden on narrow phones);
  * with one, the menu has "Switch to hosting" instead.
- * `showSearch` keeps the old header search available; every screen now passes false.
  */
 export default function SiteNav({
-  showSearch = true,
-  search: searchSlot,
+  search,
 }: {
-  showSearch?: boolean;
   /** Explore's own search field, left of the account links */
   search?: ReactNode;
 }) {
   const pathname = usePathname();
   const [user, setUser] = useState("");
   const [hasHostProfile, setHasHostProfile] = useState(false);
-  const [query, setQuery] = useState("");
   const savedSoon = useSavedSoon();
   const savedLabel = savedSoon ? "Saved, one starts soon" : "Saved";
 
   useEffect(() => {
     setUser(userName());
     setHasHostProfile(Boolean(readHostProfile()));
-    setQuery(new URLSearchParams(location.search).get("q") || "");
   }, []);
 
   const here = () =>
@@ -59,25 +54,6 @@ export default function SiteNav({
     e.preventDefault();
     window.location.assign(authUrl(here(), { mode }));
   };
-  const search = (value: string) => {
-    setQuery(value);
-    if (location.pathname === "/" || location.pathname === "/saved") {
-      window.dispatchEvent(
-        new CustomEvent("eventloop-search", { detail: value }),
-      );
-    }
-  };
-  const submit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (location.pathname !== "/") {
-      window.location.assign("/?q=" + encodeURIComponent(query));
-    } else {
-      window.dispatchEvent(
-        new CustomEvent("eventloop-search", { detail: query }),
-      );
-    }
-  };
-
   const menu: MenuItem[] = [
     ...(hasHostProfile
       ? [
@@ -126,20 +102,8 @@ export default function SiteNav({
           );
         })}
       </nav>
-      {showSearch && (
-        <form className="el-nav-search" role="search" onSubmit={submit}>
-          <Search size={17} aria-hidden="true" />
-          <input
-            aria-label="Search events, places or organizers"
-            placeholder="Search events, places or organizers..."
-            autoComplete="off"
-            value={query}
-            onChange={(e) => search(e.target.value)}
-          />
-        </form>
-      )}
       <span className="el-nav__spacer" />
-      {searchSlot}
+      {search}
       {/* Signed out on phones there is no room for the "Saved" link, so it is an icon there */}
       <a className="el-nav__saved" href="/saved" aria-label={savedLabel}>
         <Bookmark aria-hidden="true" />

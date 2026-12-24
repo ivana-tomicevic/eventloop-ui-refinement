@@ -33,7 +33,7 @@ import {
  * Styles: app/details.css (.el-join*), app/tickets.css (.el-pay*, .el-booking*). Tokens only.
  */
 
-export const MAX_TICKETS = 4;
+const MAX_TICKETS = 4;
 /** Four per booking, or fewer when fewer spots are left. */
 export const maxTickets = (event: EventRecord) =>
   Math.min(MAX_TICKETS, spotsLeft(event) ?? MAX_TICKETS);
@@ -78,7 +78,7 @@ function useConfirmOnce() {
  * Saves a confirmed booking for the confirmation page and My Tickets, then opens the confirmation.
  * Idempotent: an id that is already saved doesn't add another row.
  */
-export function confirmBooking(
+function confirmBooking(
   id: string,
   event: EventRecord,
   tickets: number,
@@ -223,7 +223,7 @@ export function BookingPage({
 }) {
   return (
     <OnboardingShell
-      header={flow ? <FlowHeader /> : <SiteNav showSearch={false} />}
+      header={flow ? <FlowHeader /> : <SiteNav />}
       labelledBy={labelledBy}
       className={className}
     >
@@ -232,7 +232,7 @@ export function BookingPage({
   );
 }
 
-export function EventSummary({ event }: { event: EventRecord }) {
+function EventSummary({ event }: { event: EventRecord }) {
   return (
     <div className="el-join__event">
       <div className="el-join__thumb">

@@ -67,7 +67,7 @@ export default function MyTickets() {
 
   return (
     <main className="event-details-page">
-      <SiteNav showSearch={false} />
+      <SiteNav />
       <div className="el-details">
         <h1 className="el-tickets__title">My tickets</h1>
         <div role="status">{notice && <p className="el-org__notice el-tickets__notice">{notice}</p>}</div>

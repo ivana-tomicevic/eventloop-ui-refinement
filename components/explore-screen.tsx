@@ -10,10 +10,10 @@ import { ReminderStrip } from "./reminders";
 import DatePicker from "./date-picker";
 import FilterPanel from "./filter-panel";
 import { CATEGORIES } from "./vibes";
-import { toggleSave } from "./auth";
 import {
   getEvents,
   getSavedIds,
+  toggleSaved,
   isPastForExplore,
   meetUp,
   type EventRecord,
@@ -21,6 +21,7 @@ import {
 import {
   EXPLORE_VIBES,
   NO_FILTERS,
+  PRICES,
   dayKey,
   dayLabel,
   eventDays,
@@ -67,7 +68,6 @@ export default function ExploreScreen() {
   const [filters, setFilters] = useState<ExploreFilters>({ when: "tonight", ...NO_FILTERS });
   const [panelOpen, setPanelOpen] = useState(false);
   const [saved, setSaved] = useState<string[]>([]);
-  /** Footer "Host an event": sign up as a host, the host profile, or the workspace. */
 
   useEffect(() => {
     const today = new Date();
@@ -140,7 +140,7 @@ export default function ExploreScreen() {
     ...CATEGORIES.filter((c) => filters.what.includes(c.id)).map((c) => c.label),
     ...filters.where,
     filters.solo && "Host introduces you",
-    filters.price && (filters.price === "free" ? "Free" : "Up to €10"),
+    PRICES.find((p) => p.id && p.id === filters.price)?.label,
     filters.language && (filters.language === "english" ? "In English" : "In Spanish"),
   ].filter(Boolean);
   /** On top until something is filtered; then every match is in one list. An event is never in both. */
@@ -193,7 +193,7 @@ export default function ExploreScreen() {
       event={e}
       timeOnly={timeOnly}
       saved={saved.includes(String(e.id))}
-      onSave={(id) => setSaved(toggleSave(id))}
+      onSave={(id) => setSaved(toggleSaved(id))}
     />
   );
   /** In the navbar: a pill on wide screens, a round button that opens over the navbar on phones. */
@@ -225,7 +225,7 @@ export default function ExploreScreen() {
   return (
     <main className="eventloop-shell">
       <div className="el-hero-band">
-        <SiteNav showSearch={false} search={search} />
+        <SiteNav search={search} />
       </div>
       <div className="eventloop-content explore-content ex">
         <ReminderStrip />
