@@ -384,7 +384,7 @@
 .el-foot :is(h2, p) {
   margin: 0;
 }
-.el-foot__about > a {
+.el-foot .el-foot__about > a {
   color: var(--color-logo);
   font-size: var(--text-event-section);
   font-weight: var(--font-weight-bold);
