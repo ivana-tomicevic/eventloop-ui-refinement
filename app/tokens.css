@@ -9,7 +9,7 @@
  *   text        on page 16.4:1, on surface 16.8:1, on brand-soft 14.1:1, on solo-soft 13.6:1
  *   text-muted  on page 6.5:1, on surface 6.7:1, on chip-fill and field 6:1, on brand-soft 4.8:1, not on live, solo or solo-soft
  *   on-brand    on brand (navy) 13.7:1, on brand-hover 9.6:1
- *   cup-ink     (navy) on reminder and solo (lilac) 11:1, on live (pale pink) 12:1; white on selected (navy) 13.7:1
+ *   cup-ink     (navy) on reminder and solo (lilac) 11:1, on live (pale coral) 11:1; white on selected (navy) 13.7:1
  *   free        on free-soft 5.6:1
  *   error       on surface 5.7:1, on page 5.5:1
  */
@@ -62,11 +62,11 @@
   /* Focus ring: black, drawn with a 2px gap */
   --color-focus: var(--color-text);
 
-  /* Navy letters on lilac and pale pink. Never on the page itself */
+  /* Navy letters on lilac and pale coral. Never on the page itself */
   --color-cup-ink: #2c2a4a;
   --color-reminder: #f0e2fb; /* the "Reminder" pill: lilac */
-  /* Pale pink: ONLY time, i.e. the pill with "Tomorrow 18:00" or "In 20 min" */
-  --color-live: #ffeee6;
+  /* Pale coral: ONLY time, i.e. the pill with "Tomorrow 18:00" or "In 20 min" */
+  --color-live: #ffe1d6;
   --color-on-live: var(--color-cup-ink); /* white would be 1.1:1 */
   /* Lilac: people, i.e. the "Host introduces you" tag and the "Coming alone?" box */
   --color-solo: #f0e2fb;
