@@ -101,7 +101,7 @@ export function soonChip(event: EventRecord, now = new Date()): { label: string;
 /**
  * The time pill on every photo: "21:30", "Tomorrow 18:00", "Sat 29 Nov 21:00", "19:00 · In 20 min" in the last
  * hour, "Started 12 min ago" after the start. `lead` and `rest` are left out on small phone cards.
- * `ahead` is false once the event has started: pale pink means it is still coming.
+ * `ahead` is false once the event has started: pale coral means it is still coming.
  */
 export function timePill(
   event: EventRecord,
