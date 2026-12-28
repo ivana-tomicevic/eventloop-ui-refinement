@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eventloop case study</title>
+<meta name="description" content="A web app that helps students in Madrid find small events for tonight, and come with friends or on their own. Research, design decisions and what is not proven yet.">
+<meta property="og:title" content="Eventloop case study">
+<meta property="og:description" content="A web app that helps students in Madrid find small events for tonight, and come with friends or on their own. Research, design decisions and what is not proven yet.">
+<meta property="og:image" content="https://eventloop-ui-refinement.vercel.app/case-study/img/explore-desktop.jpg">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1d1d1f;--muted:#5c5c5f;--line:#e6e6e6;--page:#fefbfc;--grey:#f7f2f4;--navy:#2c2a4a;--lilac:#f0e2fb;--lilac2:#dcd3f2;--time:#ffe1d6}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:500 18px/1.55 Urbanist,system-ui,sans-serif;overflow-x:clip}
+section{padding:clamp(64px,10vw,128px) 0}
+.w{width:min(1200px,100% - 40px);margin-inline:auto}
+h1,h2,h3,p,figure,ul,ol,dl,dd{margin:0}
+h1{font-weight:800;font-size:clamp(40px,6vw,68px);line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
+h2{font-weight:800;font-size:clamp(31px,4.2vw,48px);line-height:1.08;letter-spacing:-.022em;text-wrap:balance;max-width:21ch}
+h3{font-weight:700;font-size:21px;line-height:1.25;letter-spacing:-.01em}
+.t{max-width:62ch}.t p,p.t{margin-top:18px}
+.m{color:var(--muted)}
+.s{font-size:16px;line-height:1.5}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.pale{background:var(--lilac);color:var(--navy)}.grey{background:var(--grey)}
+img{display:block;width:100%;height:auto}
+.shot{border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.ph{border-radius:26px;overflow:hidden;box-shadow:0 0 0 1px var(--line);background:#fff}
+figcaption{margin-top:14px;color:var(--muted);font-size:16px;line-height:1.45}
+.top{padding-top:clamp(28px,4vw,48px)}
+.logo{font-weight:700;font-size:20px;letter-spacing:-.01em;margin-bottom:clamp(36px,6vw,72px)}
+.logo span{color:var(--muted);font-weight:500;margin-left:8px}
+.hero{display:grid;gap:28px 64px;align-items:end}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btns a{min-height:48px;display:inline-flex;align-items:center;padding:0 22px;border-radius:99px;box-shadow:inset 0 0 0 1px #c9c9c9;text-decoration:none;font-weight:600;font-size:17px}
+.btns a:first-child{background:var(--navy);color:#fff;box-shadow:none}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,22%);gap:clamp(12px,2.4vw,32px);align-items:end;margin-top:clamp(36px,6vw,64px)}
+.big{display:grid;gap:36px 48px;margin-top:clamp(36px,5vw,64px)}
+.big b{display:block;font-weight:800;font-size:clamp(56px,8vw,92px);line-height:1;letter-spacing:-.04em}
+.big b small{font-size:.36em;font-weight:600;letter-spacing:-.01em;margin-left:.2em}
+.big p{margin-top:10px;max-width:27ch}
+.find{list-style:none;padding:0;margin-top:clamp(32px,5vw,56px)}
+.find li{display:grid;gap:8px 40px;padding:26px 0;border-top:1px solid var(--line)}
+.find h3 span{display:block;font-weight:500;font-size:17px;color:var(--muted);margin-bottom:3px;letter-spacing:0}
+.map{margin-top:clamp(32px,5vw,56px);display:grid;gap:0}
+.map>div{display:grid;gap:6px 32px;padding:18px 0;border-top:1px solid #dcd3f2;align-items:center}
+.bar{display:flex;align-items:center;gap:12px;font-weight:700}
+.bar i{height:14px;border-radius:99px;background:var(--navy);width:calc(var(--v)*8.2%)}
+.steps{list-style:none;padding:0;display:grid;gap:36px 28px;margin-top:clamp(36px,5vw,56px)}
+.steps p{margin-top:16px;font-size:17px;line-height:1.45}
+.vers{display:grid;gap:44px;margin-top:clamp(36px,5vw,56px)}
+.vers h3{margin-bottom:6px}.vers p{color:var(--muted);max-width:44ch;font-size:17px}
+.split{display:grid;gap:36px 64px;align-items:center}
+.sw{list-style:none;padding:0;display:grid;gap:14px;margin-top:clamp(32px,5vw,52px)}
+.sw li{border-radius:20px;padding:22px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.sw p{font-size:17px;line-height:1.4}
+.pill{align-self:flex-start;border-radius:99px;padding:8px 16px;font-weight:600;font-size:16px}
+.cols{display:grid;gap:36px 56px;margin-top:clamp(32px,5vw,52px)}
+.cols p{margin-top:8px}
+.next{padding:0;margin-top:28px;list-style:none;counter-reset:n}
+.next li{counter-increment:n;display:grid;grid-template-columns:40px 1fr;padding:18px 0;border-top:1px solid var(--line)}
+.next li::before{content:counter(n);font-weight:800;font-size:21px;line-height:1.3}
+.plain{padding:0;margin-top:28px;list-style:none}.plain li{padding:16px 0;border-top:1px solid var(--line)}
+details{border-top:1px solid var(--line);margin-top:clamp(36px,5vw,56px)}
+details+details{margin-top:0}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:20px 0;font-weight:700;font-size:19px}
+.qs{display:grid;gap:40px 64px;padding:12px 0 36px}
+.qs h3{font-size:18px}.qs h3+p{font-size:16px;color:var(--muted);margin:2px 0 12px}
+.r{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) 30px;gap:12px;align-items:center;font-size:16px;line-height:1.3;padding:5px 0}
+.r i{display:block;height:10px;border-radius:99px;background:var(--lilac2)}
+.r b{text-align:right;font-variant-numeric:tabular-nums}
+footer{padding:36px 0 64px;color:var(--muted);font-size:16px;border-top:1px solid var(--line)}
+@media(min-width:760px){
+.hero{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.big{grid-template-columns:repeat(3,1fr)}
+.find li{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.map>div{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr)}
+.split{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.cols{grid-template-columns:1fr 1fr}.cols.c3{grid-template-columns:repeat(3,1fr)}
+.sw{grid-template-columns:repeat(4,1fr)}
+.qs{grid-template-columns:1fr 1fr}
+.steps{grid-template-columns:repeat(4,1fr)}
+.vers>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:48px;align-items:center}
+}
+@media(max-width:759px){
+body{font-size:17px}
+.steps{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:2px 20px 16px;scroll-padding-inline:20px}
+.steps li{scroll-snap-align:start}
+.vers h3+p{margin-bottom:16px}
+.sw li{min-height:130px}
+}
+
+.meta{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 32px;margin-top:clamp(28px,4vw,44px)}
+.meta dt{color:var(--muted);font-size:15px}.meta dd{font-weight:600;font-size:17px;line-height:1.35}
+.trio{list-style:none;padding:0;display:grid;gap:36px 28px;margin-top:clamp(36px,5vw,56px)}
+.trio p{margin-top:16px;font-size:17px;line-height:1.45}
+.said{margin-top:clamp(36px,5vw,56px)}
+.tag{display:inline-block;border-radius:99px;padding:5px 13px;font-size:15px;font-weight:600;line-height:1.3;background:var(--grey);color:var(--ink)}
+.tag.wait{background:var(--time);color:var(--navy)}
+.choice{margin-top:clamp(32px,5vw,56px)}
+.choice>div{display:grid;gap:6px 40px;padding:26px 0;border-top:1px solid var(--line)}
+.choice h3{font-size:23px}.choice p{font-size:17px;line-height:1.5}
+.gave{color:var(--muted)}
+/* design system: tiles */
+.ds{display:grid;gap:16px;margin-top:clamp(32px,5vw,56px)}
+.ds>div{border-radius:28px;padding:clamp(22px,2.6vw,34px);background:#fff;display:flex;flex-direction:column;gap:22px}
+.ds h3{font-size:17px;font-weight:600;color:var(--muted)}
+.ds .aa{font-weight:800;font-size:clamp(120px,17vw,220px);line-height:.8;letter-spacing:-.05em}
+.type{display:grid;gap:12px;margin-top:auto}
+.type div{display:flex;align-items:baseline;justify-content:space-between;gap:16px;white-space:nowrap}
+.type small,.shape small{font-size:15px;color:var(--muted);font-weight:500}
+.ds .pal{padding:0;overflow:hidden;display:grid;gap:0;grid-template-columns:repeat(2,1fr)}
+.pal>div{padding:clamp(18px,2.2vw,28px);min-height:172px;display:flex;flex-direction:column;justify-content:flex-end;line-height:1.35;font-size:16px}
+.pal b{font-size:20px;font-weight:700}
+.pal .first{grid-column:1/-1;min-height:230px}
+.ui{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.day{display:inline-flex;border-radius:99px;box-shadow:inset 0 0 0 1px #d4d4d4;padding:4px}
+.day span{padding:8px 15px;border-radius:99px;font-size:15px;font-weight:600;color:var(--muted)}
+.day .on{background:var(--navy);color:#fff}
+.chip{padding:10px 17px;border-radius:99px;box-shadow:inset 0 0 0 1px #d4d4d4;font-size:15px;font-weight:600}
+.chip.k{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.go{padding:14px 26px;border-radius:99px;background:var(--navy);color:#fff;font-size:16px;font-weight:600}
+.sm{padding:5px 12px;border-radius:99px;font-size:14px;font-weight:600;color:var(--navy)}
+.sw1{width:48px;height:28px;border-radius:99px;background:var(--navy);padding:3px;display:inline-flex;justify-content:flex-end}.sw1 i{width:22px;height:22px;border-radius:50%;background:#fff}
+.ec .pic{position:relative;border-radius:18px;overflow:hidden}.ec .pic img{aspect-ratio:7/5;object-fit:cover}
+.ec .pic .sm{position:absolute;left:12px;top:12px;background:var(--time)}
+.ec h4{margin:14px 0 2px;font-size:20px;font-weight:700;letter-spacing:-.01em}.ec p{color:var(--muted);font-size:16px}
+.ec .ft{display:flex;justify-content:space-between;margin-top:12px;font-size:16px}.ec .ft b{font-size:19px;font-weight:800}
+.shape{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:auto}
+.shape i{display:block;aspect-ratio:1;background:var(--lilac);margin-bottom:8px}
+.ds .rule{background:var(--navy);color:#fff;justify-content:space-between}
+.rule h3{color:#c9c9cc}.rule p{font-size:clamp(23px,2.3vw,29px);line-height:1.22;font-weight:700;letter-spacing:-.015em}
+.heu{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45;margin-bottom:28px}
+.heu th,.heu td{text-align:left;vertical-align:top;padding:14px 20px 14px 0;border-top:1px solid var(--line)}
+.heu thead th{border:0;color:var(--muted);font-weight:500;padding-top:0}.heu tbody th{font-weight:700;width:24%}.heu td:last-child{white-space:nowrap;padding-right:0}
+.pad{padding-bottom:28px}
+.next strong{display:block}
+@media(min-width:760px){
+.meta{grid-template-columns:1.25fr 1fr 1.25fr 1.25fr}
+.trio{grid-template-columns:repeat(3,1fr)}
+.choice>div{grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) minmax(0,1fr)}
+.ds{grid-template-columns:repeat(12,1fr)}
+.ds .a{grid-column:span 5}.ds .b{grid-column:span 7}.ds .c{grid-column:span 7}.ds .d{grid-column:span 5}.ds .e{grid-column:span 6}.ds .f{grid-column:span 6}
+.pal .first{grid-column:span 2;grid-row:span 2;min-height:0}
+.ds .pal{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:759px){
+.trio{grid-auto-flow:column;grid-auto-columns:72%;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:2px 20px 16px;scroll-padding-inline:20px}
+.trio li{scroll-snap-align:start}
+.heu thead{display:none}.heu,.heu tbody,.heu tr,.heu th,.heu td{display:block;width:auto!important}
+.heu tr{border-top:1px solid var(--line);padding:14px 0}.heu th,.heu td{border:0;padding:2px 0}.heu td:last-child:not(:empty)::before{content:"Severity "}.heu td:last-child{color:var(--muted)}
+}
+.risk{width:100%;border-collapse:collapse;margin-top:28px;font-size:17px;line-height:1.45}
+.risk th,.risk td{text-align:left;vertical-align:top;padding:18px 32px 18px 0;border-top:1px solid var(--line);width:33.3%}
+.risk thead th{border:0;color:var(--muted);font-weight:500;font-size:16px;padding-top:0;padding-bottom:12px}.risk tbody th{font-weight:700}
+.next{max-width:820px}
+@media(max-width:759px){
+.risk thead{display:none}.risk,.risk tbody,.risk tr,.risk th,.risk td{display:block;width:auto}
+.risk tr{border-top:1px solid var(--line);padding:16px 0}.risk th,.risk td{border:0;padding:3px 0}
+.risk td{color:var(--muted)}.risk td:nth-child(2)::before{content:"If I am wrong: "}.risk td:nth-child(3)::before{content:"Check: "}
+}
+/* saving as PDF: same layout on any paper, every picture whole, colours kept */
+@media print{
+@page{size:A4;margin:0}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html{font-size:13px}body{font-size:13px;overflow:visible}
+section{padding:34px 0}.w{width:calc(100% - 72px)}
+h1{font-size:44px}h2{font-size:30px}h3,.find h3,.choice h3{font-size:16px}
+h1,h2,h3,thead,summary{break-after:avoid}h2+p,p.t{break-before:avoid}
+li,tr,figure,.shot,.ph,.big,.meta,.duo,.choice>div,.vers>div,.ds>div,.split,.cols>div,.qs>div,.btns{break-inside:avoid}
+p{orphans:3;widows:3}
+.s,.m.s,.steps p,.trio p,.choice p,.vers p,.risk,.heu,.r,.meta dd,footer,figcaption,.find h3 span,.big p{font-size:12px}
+.logo{margin-bottom:28px;font-size:16px}.btns{margin-top:14px}.btns a{min-height:34px;font-size:13px;padding:0 15px}
+.hero{grid-template-columns:1.25fr 1fr;gap:28px}.duo{margin-top:28px;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,22%)}
+.meta{grid-template-columns:1.25fr 1fr 1.25fr 1.25fr;gap:20px}
+.trio,.steps{display:grid;grid-auto-flow:row;grid-auto-columns:auto;gap:18px;overflow:visible;margin:22px 0 0;padding:0;break-inside:avoid}
+.trio{grid-template-columns:repeat(3,1fr)}.steps{grid-template-columns:repeat(4,1fr)}
+.trio p,.steps p{margin-top:9px}.ph{border-radius:16px}.shot{border-radius:12px}
+.big{grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px}.big b{font-size:50px}
+.find,.choice,.vers,.cols{margin-top:20px}.find li,.choice>div{padding:13px 0}
+.find li{grid-template-columns:1fr 1.25fr}.choice>div{grid-template-columns:1.1fr 1.2fr 1fr;gap:20px}
+.vers{gap:18px}.vers>div{display:grid;grid-template-columns:1fr 2.1fr;gap:28px;align-items:center}
+.split{grid-template-columns:1fr 1.5fr;gap:32px}.cols{grid-template-columns:1fr 1fr;gap:28px}.cols.c3{grid-template-columns:repeat(3,1fr)}
+.qs{grid-template-columns:1fr 1fr;gap:20px 40px}.qs h3{font-size:14px}.qs h3+p{font-size:12px;margin-bottom:6px}.r{padding:2px 0}
+figure{margin-top:20px!important}
+.risk{margin-top:14px}.risk,.heu{display:table}.risk thead,.heu thead{display:table-header-group}.risk tbody,.heu tbody{display:table-row-group}.risk tr,.heu tr{display:table-row;padding:0;border:0}
+.risk th,.risk td,.heu th,.heu td{display:table-cell;padding:10px 18px 10px 0;border-top:1px solid var(--line);color:inherit}
+.risk thead th,.heu thead th{border:0;color:var(--muted);font-size:12px}
+.risk td::before,.heu td::before{content:none!important}
+.next,.plain{margin-top:14px}.next li{padding:11px 0;grid-template-columns:28px 1fr}.next li::before{font-size:16px}
+details{margin-top:24px}summary{list-style:none;font-size:15px;padding:12px 0}summary::-webkit-details-marker{display:none}
+footer{padding:18px 0 28px}
+section{-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.np,#system{break-before:page}#checks{break-before:page}h2+p{break-inside:avoid}
+.shape{grid-template-columns:repeat(4,62px)}.ds .c{gap:12px}
+.ec .pic img{aspect-ratio:8/5}
+.split>div[style]{max-width:290px!important}.trust .shot{width:46%;margin-inline:auto}.trust .ph{height:270px}.alone{width:64%;margin-inline:auto!important}
+.qs{grid-template-columns:repeat(3,1fr);gap:18px 28px}#results{break-before:page;margin-top:0;border-top:0}#results .r{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr) 18px;gap:8px;font-size:11px}
+.ds{grid-template-columns:repeat(12,1fr);gap:10px;margin-top:20px}.ds>div{border-radius:18px;padding:18px;gap:14px}.ds .aa{font-size:110px}
+.ds .a,.ds .d{grid-column:span 5}.ds .b,.ds .c{grid-column:span 7}.ds .e,.ds .f{grid-column:span 6}
+.ds .pal{padding:0;gap:0;grid-template-columns:repeat(4,1fr)}.pal>div{min-height:110px;padding:14px;font-size:11.5px}.pal b{font-size:14px}.pal .first{grid-column:span 2;grid-row:span 2}
+.day span,.chip,.type small,.shape small,.ec p,.ec .ft{font-size:12px}.ds h3{font-size:13px}.go{font-size:13px;padding:10px 18px}.ec h4{font-size:16px}
+.rule p,.f p{font-size:16px!important}.ds .aa{font-size:76px}.pal>div{min-height:80px}.ds>div{padding:14px;gap:10px}.ds .pal{padding:0;gap:0}#system .t{font-size:12px;margin-top:10px}.ds{margin-top:14px;gap:8px}.type{gap:6px}.type span{font-size:14px!important}.type div:first-child span{font-size:28px!important}.ec h4{margin-top:8px}
+}
+.logo{color:var(--navy)}
+.keys{list-style:none;padding:0;margin:24px 0 0}.keys li{padding:14px 0;border-top:1px solid var(--line)}
+@media print{.keys{margin-top:14px}.keys li{padding:9px 0;font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<section class="top"><div class="w">
+<p class="logo">eventloop <span>Case study</span></p>
+<div class="hero">
+<h1>Small nights out deserve a place of their own</h1>
+<div><p>Into crafting, new local bands, or a quiet book evening? Eventloop is a web app where students find what is on in Madrid, all in one place: workshops, gigs and small gatherings. Come with friends or on your own. Look for “Host introduces you”: the host welcomes you, finds you a good spot and introduces you to the others.</p>
+<div class="btns"><a href="https://eventloop-ui-refinement.vercel.app/" target="_blank" rel="noopener">Open the demo</a><a href="https://www.figma.com/design/lXqUSXhf1IYULiEHS2xBxK?node-id=153-2" target="_blank" rel="noopener">Figma</a><a href="https://github.com/ivana-tomicevic/eventloop-ui-refinement" target="_blank" rel="noopener">GitHub</a></div></div>
+</div>
+<div class="duo"><div class="shot"><img src="/case-study/img/explore-desktop.jpg" width="1800" height="1125" alt="Eventloop on a laptop: events on tonight, with a large photo of a Literary Evening for €5 and the tag Host introduces you"></div><div class="ph"><img src="/case-study/img/phone-saved.jpg" width="640" height="1385" alt="The Saved page on a phone: Literary Evening and Indie Night tonight, a pottery class and an open studio coming up"></div></div>
+<dl class="meta"><div><dt>My role</dt><dd>Research, product decisions and design. Solo project by Ivana Tomičević</dd></div><div><dt>When</dt><dd>November to December 2026</dd></div><div><dt>Built with</dt><dd>Figma and Claude Code, which wrote the code</dd></div><div><dt>What it is</dt><dd>A working demo. Events and people are made up, and no real money moves</dd></div></dl>
+</div></section>
+
+<section class="grey np"><div class="w">
+<h2>A poetry night should not compete with a stadium tour</h2>
+<p class="t">On the big platforms, a reading for thirty people sits next to concerts for thousands. I want a home for the small ones: a warm place where people who like the same things find each other, and hear about it before it is over.</p>
+<ul class="trio" tabindex="0">
+<li><div class="ph"><img src="/case-study/img/phone-books.jpg" width="640" height="1385" alt="Event page: Literary Evening at Páginas Abiertas, €5"></div><p><strong>For readers.</strong> Short readings, an open mic, and time to talk about books.</p></li>
+<li><div class="ph"><img src="/case-study/img/phone-games.jpg" width="640" height="1385" alt="Event page: Board Game Night at Dados & Café, €5"></div><p><strong>For people who like to play.</strong> Quiz nights belong here too.</p></li>
+<li><div class="ph"><img src="/case-study/img/phone-band.jpg" width="640" height="1385" alt="Event page: Indie Night, Static Bloom, at Sala Ventana in Malasaña, €18"></div><p><strong>For fans of a band few people know yet.</strong> A small stage in a room for 180.</p></li>
+</ul>
+<p class="t m s said">This is my vision. The survey did not ask whether people prefer small events, so I do not claim that it proves this. I also have not decided yet how big is too big. The limit of 30 people is only for events where the host introduces the guests.</p>
+</div></section>
+
+<section class="np"><div class="w">
+<h2>Students hear about events too late, and rarely go alone</h2>
+<p class="t">I surveyed 21 students in Madrid. Most hear about events from friends (19) and Instagram (15), and 14 had used none of the event apps I listed.</p>
+<div class="big">
+<div><b>14<small>of 20</small></b><p>sometimes or often find out about an event after it has happened</p></div>
+<div><b>15<small>of 21</small></b><p>rarely or never go to an event on their own</p></div>
+<div><b>12<small>of 19</small></b><p>who look for something to do need 15 minutes or more, or give up</p></div>
+</div>
+<p class="m s" style="margin-top:44px;max-width:76ch">Online survey, 21 November to 19 December 2026: 14 exchange and 7 local students, 13 of them in Madrid for under three months. I shared it with people I could reach, so it shows a direction and proves nothing. Building started earlier, on 4 November, so the survey checked and changed a design that already existed. I also read about 300 public reviews of Fever and Meetup.</p>
+</div></section>
+
+<section class="grey"><div class="w">
+<h2>The answers did not fully agree with me</h2>
+<ul class="find">
+<li><h3><span>I believed</span>Small, intimate events are hard to dig up</h3><div><h3><span>The survey said</span>Finding something is slow, not hard</h3><p class="m">Only 1 of 21 rated it as hard, but I asked about events in general. I still believe the small ones stay hidden. They have no big marketing, and nobody types “candle making” into a search by chance. So Eventloop puts them in front of you.</p></div></li>
+<li><h3><span>I believed</span>When you are out of the loop, you stay passive</h3><div><h3><span>The survey said</span>They hear too late, and rarely go alone</h3><p class="m">14 of 20 sometimes or often hear about an event when it is over, and 15 of 21 rarely or never go alone. As reasons they gave time (12) and distance (8), and only 1 said they have nobody to go with. That it is all connected is my reading.</p></div></li>
+<li><h3><span>I believed</span>People choose by vibe</h3><div><h3><span>The survey said</span>They search by vibe, then choose by activity</h3><p class="m">13 of 21 want to search by vibe. But when they choose, the activity comes first for 8 of 20 and the vibe for 1.</p></div></li>
+</ul>
+</div></section>
+
+<section class="np"><div class="w">
+<h2>It opens on tonight</h2>
+<p class="t">It is like standing in front of the cinema listings. You feel like going out, so you look at what is on. Eventloop starts with today, so you can decide right away what you are doing tonight. You see when it starts, where it is, how many are going and what it costs. Another day is one tap away.</p>
+<figure style="margin-top:clamp(32px,5vw,56px)"><div class="shot"><img src="/case-study/img/tonight-desktop.jpg" width="1800" height="1125" alt="Also tonight in Madrid: seven events as large photo cards with time, place, number of guests and price"></div></figure>
+<div class="split" style="margin-top:clamp(56px,8vw,104px)">
+<div><h3 style="font-size:clamp(25px,3vw,34px);line-height:1.15;letter-spacing:-.02em">One tap for a vibe, one for the rest</h3>
+<p class="t">The vibe starts the search, the activity decides. That is what I took from the survey, so each has its own place.</p>
+<ul class="keys"><li><strong>The vibe is always in sight.</strong> Six plain names, because for many students here English is a second language.</li><li><strong>The details are one tap away.</strong> Interests, area, price and language wait behind Filters.</li><li><strong>There is no dead end.</strong> When nothing is left, the app says why and offers one tap that helps.</li></ul></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:560px;width:100%;margin-inline:auto"><div class="ph"><img src="/case-study/img/phone-vibe.jpg" width="640" height="1385" alt="Explore with the vibe Meet people picked"></div><div class="ph"><img src="/case-study/img/phone-filters.jpg" width="640" height="1385" alt="The Filters panel: interests, area, No plus-one needed and price"></div></div>
+</div></div></section>
+
+<section class="pale np"><div class="w">
+<h2>Nobody to go with? The host meets you first</h2>
+<p class="t">No one free tonight? Come anyway. The host is there 15 minutes early, finds you a good spot and introduces you to the others who came on their own. Hosts can offer this at events with up to 30 people. A friendly host was one of the top answers to what would make going alone easier (8 of 21).</p>
+<ol class="steps" tabindex="0">
+<li><div class="ph"><img src="/case-study/img/phone-x1.jpg" width="640" height="1385" alt="Explore on a phone, Rooftop Language Swap with the tag Host introduces you"></div><p><strong>You see it first.</strong> These events open the page.</p></li>
+<li><div class="ph"><img src="/case-study/img/phone-event.jpg" width="640" height="1385" alt="Event page with the box Coming alone? Lucía will meet you at 19:45, by the terrace door"></div><p><strong>You know who, when and where.</strong> Lucía, 19:45, by the terrace door.</p></li>
+<li><div class="ph"><img src="/case-study/img/phone-checkout.jpg" width="640" height="1385" alt="Booking with the box I am coming alone ticked"></div><p><strong>You tell only the host.</strong> Other guests never see it.</p></li>
+<li><div class="ph"><img src="/case-study/img/phone-confirm.jpg" width="640" height="1385" alt="Confirmation: You are in, with the time and place to meet Lucía"></div><p><strong>You are expected.</strong> The meeting point is on your confirmation.</p></li>
+</ol>
+<figure class="alone" style="margin-top:clamp(32px,5vw,56px)"><div class="shot"><img src="/case-study/img/alone-desktop.jpg" width="1800" height="1125" alt="The list of these seven events, with the row No one to go with? opened: come on your own, tick I’m coming alone, and the host meets you 15 minutes early"></div><figcaption style="color:inherit">“No one to go with?” opens an explanation above the full list of these events.</figcaption></figure>
+<p class="t s">This is my biggest bet. The survey shows what people ask for, not that this works.</p>
+</div></section>
+
+<section class="trust np"><div class="w">
+<h2>Trust means no surprises</h2>
+<p class="t">I read about 300 public reviews of Fever and Meetup. People did not complain that there is nothing to do. They complained about money, refunds and tickets they could not get to. So these three needed a clear answer.</p>
+<ul class="find"><li><h3><span>About 75 of 119 Meetup reviews</span>Fees and paywalls</h3><div><h3>The price you see is the price you pay</h3><p class="m">It is on every card and next to the button, and checkout adds nothing. A free event says “Free”.</p></div></li>
+<li><h3><span>About 16 of 100 Fever reviews</span>Refunds and vouchers</h3><div><h3>You cancel on your own, and you know what comes back</h3><p class="m">All your money back until 3 hours before the start, and you see the exact time before you pay. If the host cancels, everyone gets a full refund.</p></div></li>
+<li><h3><span>About 20 of 100 Fever reviews</span>Getting to the ticket</h3><div><h3>Your ticket is where you expect it</h3><p class="m">In My tickets, and in your calendar if you want it. A reminder shows up in the app before the start.</p></div></li></ul>
+<p class="m s" style="margin-top:20px;max-width:76ch">Approximate counts. I sorted only critical reviews by topic: about 100 with three stars for Fever and 119 with one to three stars for Meetup. They show what goes wrong, not how often.</p>
+<figure style="margin-top:clamp(32px,5vw,56px)"><div class="shot"><img src="/case-study/img/event-desktop.jpg" width="1800" height="1125" alt="Event page on a laptop: Literary Evening, one bar with time, place, price and Grab a spot, and the box Coming alone?"></div></figure>
+<ul class="trio" tabindex="0">
+<li><div class="ph"><img src="/case-study/img/phone-remind.jpg" width="640" height="1385" alt="Explore with a reminder on top: Literary Evening starts in 1 h 20 min, You saved this"></div><p><strong>A reminder</strong> for everything you saved or booked, inside the app.</p></li>
+<li><div class="ph"><img src="/case-study/img/phone-calendar.jpg" width="640" height="1385" alt="The Saved page with Add to calendar open under Literary Evening: Google Calendar, or Apple and Outlook"></div><p><strong>In your calendar,</strong> even if you only saved it. Google, Apple or Outlook.</p></li>
+<li><div class="ph"><img src="/case-study/img/phone-cancel.jpg" width="640" height="1385" alt="A window: Cancel your ticket? You will get €18 back to your card. Keep ticket or Cancel ticket"></div><p><strong>Your money back</strong> if you cancel at least 3 hours before.</p></li>
+</ul>
+</div></section>
+
+<section class="grey np"><div class="w split">
+<div><h2>The place where small hosts stand out</h2>
+<p class="t">On a big platform, a gig for fifty people sits next to a concert for 50,000, and it is easy to guess which one gets seen. Here the local band, the pottery studio and the bookshop are the main act. Every event gets the same kind of card, and nobody can pay for a better spot.</p>
+<p class="t">One good photo and a few lines are enough. The card on the left fills in while the host types, and one switch turns on the introductions.</p>
+<p class="t m">I have not spoken to any hosts yet, so this side is still my assumption.</p></div>
+<div class="shot"><img src="/case-study/img/create-desktop.jpg" width="1600" height="1100" alt="Create an event: a live card on the left, and on the right the switch I introduce people who come alone"></div>
+</div></section>
+
+<section><div class="w">
+<h2>The decisions that shaped it</h2>
+<div class="choice">
+<div><h3>Tonight comes first</h3><p>This came out of building and using the demo, not out of the survey: the first question is what to do tonight. The survey later agreed, as 14 of 20 hear about events too late.</p><p class="gave">Let go: a home page, a timeline and a big calendar</p></div>
+<div><h3>“Host introduces you”</h3><p>A label promises nothing, and it suggests that other events are not friendly. This one says what will happen.</p><p class="gave">Let go: the label “Solo-friendly”</p></div>
+<div><h3>Save without an account</h3><p>My own review in November showed that saving sent you to a sign-up page without saying why. Now you sign up only when you want a ticket.</p><p class="gave">Let go: a sign-up wall</p></div>
+<div><h3>Saving sets the reminder</h3><p>One action does both, so there is nothing to forget.</p><p class="gave">Let go: a bell, a second switch and a list of notifications</p></div>
+<div><h3>Fewer things on the screen</h3><p>There were too many elements at once. The price: area and categories are one tap deeper.</p><p class="gave">Let go: three rows of controls above the events</p></div>
+</div>
+<div class="vers np">
+<div><div><h3>First version</h3><p>Search, days, area and eight categories, each in its own row. The events started below them.</p></div><div class="shot"><img src="/case-study/img/v1.jpg" width="1400" height="451" alt="First version: Today in Madrid for Chill, a search field, day tabs, an area menu and a row of categories"></div></div>
+<div><div><h3>Second</h3><p>One search card and a drawing. Calmer, but still about the controls.</p></div><div class="shot"><img src="/case-study/img/v2.jpg" width="1400" height="522" alt="Second version: Tonight in Madrid, a drawing of the city and one search card"></div></div>
+<div><div><h3>Now</h3><p>One row, then the photos.</p></div><div class="shot"><img src="/case-study/img/v3.jpg" width="1400" height="661" alt="Current version: one row of days and vibes, then a large event photo"></div></div>
+</div></div></section>
+
+<section class="grey" id="system"><div class="w">
+<h2>A quiet system, so the photos can be loud</h2>
+<p class="t">The page is almost white and the events bring the colour. Navy is for what you picked and the main buttons, lilac for the host’s welcome and reminders, and pale coral for time.</p>
+<div class="ds">
+<div class="a"><h3>Urbanist, one typeface</h3><p class="aa" aria-hidden="true">Aa</p>
+<div class="type"><div><span style="font-size:clamp(34px,4vw,46px);font-weight:700;letter-spacing:-.03em;line-height:1">Jazz night</span><small>52, event</small></div><div><span style="font-size:24px;font-weight:700">Tonight</span><small>24, section</small></div><div><span style="font-size:17px;font-weight:600">Literary Evening</span><small>17, name and price</small></div><div><span style="font-size:15px">20:00 · Páginas Abiertas</span><small>15, text</small></div></div></div>
+<div class="b pal">
+<div class="first" style="background:#2c2a4a;color:#fff"><b>Navy</b>What you picked, main buttons<br>#2C2A4A</div>
+<div style="background:#f0e2fb;color:#2c2a4a;grid-column:span 2"><b>Lilac</b>Coming alone, reminders<br>#F0E2FB</div>
+<div style="background:#ffe1d6;color:#2c2a4a"><b>Pale coral</b>Only time<br>#FFE1D6</div>
+<div style="background:#1d1d1f;color:#fff"><b>Ink</b>Text<br>#1D1D1F</div>
+<div style="background:#fefbfc;grid-column:span 2"><b>Rose white</b>The page<br>#FEFBFC</div>
+<div style="background:#f7f2f4"><b>Rose grey</b>Fields, bars<br>#F7F2F4</div>
+<div style="background:#fff"><b>White</b>Cards, search<br>#FFFFFF</div>
+</div>
+<div class="c"><h3>Components</h3>
+<div class="ui"><span class="day"><span class="on">Tonight</span><span>Tomorrow</span><span>Weekend</span></span></div>
+<div class="ui"><span class="chip">Meet people</span><span class="chip">Date night</span><span class="chip">Chill</span><span class="chip k">Filters</span></div>
+<div class="ui"><span class="sm" style="background:var(--time)">In 20 min</span><span class="sm" style="background:var(--lilac)">Host introduces you</span><span class="sm" style="background:var(--lilac)">Reminder</span><span class="sw1" aria-hidden="true"><i></i></span></div>
+<div class="ui"><span class="go">Grab a spot</span></div>
+<div style="margin-top:auto"><h3 style="margin-bottom:14px">Corners</h3><div class="shape"><div><i style="border-radius:12px"></i><small>12, field</small></div><div><i style="border-radius:18px"></i><small>18, photo</small></div><div><i style="border-radius:28px"></i><small>28, big photo</small></div><div><i style="border-radius:99px"></i><small>Pill, choice</small></div></div></div></div>
+<div class="d ec"><h3>The event card</h3><div><div class="pic"><img src="/case-study/img/ph-tapas.jpg" width="840" height="600" alt="Tapas and glasses of red wine on a wooden table"><span class="sm">19:00 · In 20 min</span></div><h4>Wine &amp; Tapas Crawl</h4><p>La Latina Walks</p><div class="ft"><span>17 going</span><b>€18</b></div></div><p style="margin-top:auto">No box around it. The photo is the card.</p></div>
+<div class="e rule"><h3>The rule for buttons</h3><p>The main action is navy. No other colour is a button.</p></div>
+<div class="f"><h3>Readable on every colour</h3><p style="font-size:clamp(23px,2.3vw,29px);line-height:1.22;font-weight:700;letter-spacing:-.015em">Navy text has a contrast of 11:1 on both lilac and coral. The minimum is 4.5:1.</p></div>
+</div>
+<p class="t">Colours, type, corners and spacing are defined once in the code. The screens and components are also in <a href="https://www.figma.com/design/lXqUSXhf1IYULiEHS2xBxK?node-id=153-2" target="_blank" rel="noopener">Figma</a>.</p>
+</div></section>
+
+<section id="checks"><div class="w">
+<h2>Checked against ten heuristics and WCAG</h2>
+<p class="t">I repeated both checks on 23 December 2026 with Claude Code, on the redesigned app, and the automatic one again on 25 December, after the latest fixes. They find mistakes in the design. They do not replace a test with people.</p>
+<div class="big">
+<div><b>0</b><p>errors from axe, an automatic accessibility check, on 34 screens and states, on phone and laptop size</p></div>
+<div><b>8</b><p>problems found in a review against Nielsen’s ten heuristics. Five are fixed, three are open, none is a blocker</p></div>
+<div><b>13</b><p>bugs found by going through every screen, all fixed. The app now also has 36 tests of its rules and 84 in a browser, on phone and laptop size, and all pass</p></div>
+</div>
+<ul class="find">
+<li><h3>You could not cancel a ticket</h3><p class="m">Severity 3 of 4, fixed. You can cancel in My tickets, and you see what you get back before you confirm.</p></li>
+<li><h3>Search looked only at the day you picked</h3><p class="m">Severity 3 of 4, fixed. “Ballet” found nothing tonight, though there was one on Saturday. Now it stands under “On other days”.</p></li>
+<li><h3>After signing up, you pressed “Grab a spot” again</h3><p class="m">Severity 2 of 4, fixed. Signing up now takes you straight to your booking.</p></li>
+</ul>
+<details><summary>All ten heuristics</summary>
+<table class="heu"><thead><tr><th scope="col">Heuristic</th><th scope="col">What works</th><th scope="col">What does not</th><th scope="col">Severity</th></tr></thead><tbody>
+<tr><th scope="row">Visibility of system status</th><td>A reminder shows what starts next. The Filters panel counts the results as you choose</td><td>Someone who is not a host and opens the page for creating events lands on Explore with no explanation</td><td>2</td></tr>
+<tr><th scope="row">Match with the real world</th><td>“In 20 min” and plain vibe names</td><td>“Started 100 min ago” instead of hours. Fixed</td><td>1</td></tr>
+<tr><th scope="row">User control and freedom</th><td>Undo after removing a saved event. Escape closes Filters</td><td>There was no way to cancel a ticket. Fixed</td><td>3</td></tr>
+<tr><th scope="row">Consistency and standards</th><td>A picked choice is navy everywhere</td><td>The menu says “Tickets”, the page says “My tickets”</td><td>1</td></tr>
+<tr><th scope="row">Error prevention</th><td>Introductions cannot be promised for more than 30 people</td><td>Nothing found</td><td></td></tr>
+<tr><th scope="row">Recognition, not recall</th><td>Days and vibes are always visible as words</td><td>Nothing found</td><td></td></tr>
+<tr><th scope="row">Flexibility and efficiency</th><td>Search ignores accents and knows the vibe names</td><td>After signing up you had to press “Grab a spot” again. Fixed</td><td>2</td></tr>
+<tr><th scope="row">Flexibility, second problem</th><td></td><td>A saved event could not be added to your calendar, only a booked one. Fixed</td><td>2</td></tr>
+<tr><th scope="row">Minimalist design</th><td>One row of controls, then the events</td><td>Nothing found</td><td></td></tr>
+<tr><th scope="row">Recovering from errors</th><td>Payment errors stand under their field, in plain words</td><td>An empty search did not say that the event was on another day. Fixed</td><td>3</td></tr>
+<tr><th scope="row">Help and documentation</th><td>The box “Coming alone?” explains itself</td><td>No help or contact link</td><td>1</td></tr>
+</tbody></table>
+<p class="m s pad" style="max-width:80ch">Severity: 0 is not a problem, 1 cosmetic, 2 minor, 3 major, 4 a blocker. The host page and the help link were already on my list in November.</p></details>
+<details><summary>Accessibility in detail</summary><div class="s pad" style="max-width:80ch">
+<p><strong>Automatic check.</strong> axe-core 4.14, WCAG 2.0 to 2.2, levels A and AA, at 1200 and 390 px. No errors. A tool like this finds only part of the problems.</p>
+<p style="margin-top:14px"><strong>Text on photos.</strong> axe cannot judge it, so the lightest spot behind the title was measured on all 21 event pages. On a phone 20 are above 5.5:1 and one, Rooftop Cocktail Night, drops to 4.2:1. On a laptop all are above 6.9:1.</p>
+<p style="margin-top:14px"><strong>Tap targets on a phone.</strong> The goal is 44 by 44 px. The Saved icon is 36 px wide, the day buttons are 43 px high while the calendar is open, and “Add to calendar” is 38 to 42 px high. Everything else measured meets it.</p>
+<p style="margin-top:14px"><strong>Not tested.</strong> Screen readers, Safari and a real phone.</p></div></details>
+</div></section>
+
+<section class="pale"><div class="w">
+<h2>No student has tested this yet</h2>
+<p class="t">The next step is a test with five students who have never seen the app. The tasks are ready. The main question: would a host who introduces you really make you come alone?</p>
+<div class="cols">
+<div><h3>What I will watch</h3><p>If they find something for tonight that they would really go to, and if they can say who meets them, when and where.</p></div>
+<div><h3>What will count</h3><p>Where three of five get stuck, I fix first. A vibe name stays if four of five expect the same kind of event. If the host changes nothing for them, the main idea has to change.</p></div>
+</div></div></section>
+
+<section class="np"><div class="w">
+<h2>What I learned</h2>
+<div class="cols c3">
+<div><h3>Take things away first</h3><p class="m">Removing rows and boxes helped the screen the most.</p></div>
+<div><h3>Ask, then look at what people do</h3><p class="m">One person said they have nobody to go with. Fifteen rarely or never go alone.</p></div>
+<div><h3>A promise beats a label</h3><p class="m">“Host introduces you” made me decide who, when and where. “Solo-friendly” never did.</p></div>
+</div>
+<h2 style="margin-top:clamp(64px,9vw,112px)">Not proven</h2>
+<table class="risk"><thead><tr><th scope="col">What I assume</th><th scope="col">If I am wrong</th><th scope="col">Quickest check, not done yet</th></tr></thead><tbody>
+<tr><th scope="row">Small events need a platform of their own</th><td>People are happy to find them on Instagram</td><td>Ask five students where they would look first, before they see the app</td></tr>
+<tr><th scope="row">An introduction by the host gets people to come alone</th><td>The main idea has to change</td><td>In the same test: would this make you go, and what would still stop you?</td></tr>
+<tr><th scope="row">Hosts will arrive early and introduce people</th><td>The promise on the event page is empty</td><td>Ask three small venues to do it once by hand, before building more for hosts</td></tr>
+<tr><th scope="row">People will use it. 16 of 21 say they probably would, which is easy to say</th><td>It stays a nice demo</td><td>A month later, ask the same five if they looked for it again</td></tr>
+</tbody></table>
+<h2 style="margin-top:clamp(64px,9vw,112px)">Next</h2><ol class="next">
+<li>Test with five students</li>
+<li id="cancel">In the same test, ask if a refund until 3 hours before the start feels fair. That limit is a guess</li>
+<li>Talk to three small hosts, and decide how big is too big. The app does not check the size yet</li></ol>
+<details id="results"><summary>All survey results</summary><div class="qs" id="qs"></div>
+<p class="m s pad" style="max-width:80ch">22 people answered. One does not study in Madrid and was left out. Some questions had fewer answers, shown next to each. Of the 11 people who wrote what they would type into the search, 5 wrote something about social events or meeting people. No contact details are published.</p></details>
+</div></section>
+</main>
+<footer><div class="w">Ivana Tomičević · Eventloop case study · 25 December 2026<br>Photos in the demo are from Unsplash.</div></footer>
+<script>
+{
+const q=[
+['How do you find out about events?','21 answers, several choices',[['Friends or classmates',19],['Instagram',15],['WhatsApp groups',7],['University or Erasmus group',6],['Google search',3],['Posters or flyers',3]]],
+['What stops you from going to more events?','21 answers, several choices',[['Not enough time',12],['Distance or transport',8],['Price',5],['Nothing, I go when I want',4],['I don’t know what’s on',3],['Language',3],['Safety',3],['Nobody to go with',1]]],
+['How often do you go to an event alone?','21 answers',[['Never',5],['Rarely',10],['Sometimes',3],['Often',3]]],
+['What would make going alone easier?','21 answers, several choices',[['A clear description',9],['Seeing who is going',8],['A friendly host',8],['Free or cheap entry',7],['A small group or small event',5],['A welcoming label',5],['I am already fine going alone',5]]],
+['What matters most when you choose?','First place, 20 answers',[['The activity itself',8],['Meeting people',4],['Location and distance',3],['Price',3],['Time and day',1],['Mood or vibe',1]]],
+['What would be useful in the app?','21 answers, several choices',[['Search by mood or vibe',13],['Filters: tonight, free, near me',9],['Events in English and Spanish',8],['Saving and reminders',7],['How many people are going',5],['Categories and tags',4],['A weekly summary',3],['Organiser pages',2]]],
+['What are you interested in?','21 answers, several choices',[['Music and concerts',18],['Food and drink',18],['Social events and games',11],['Sports and fitness',10],['Outdoors and nature',9],['Language exchange',8],['Workshops and learning',8],['Arts and culture',7]]]];
+addEventListener('beforeprint',()=>document.querySelectorAll('details:not([open])').forEach(d=>{d.open=true;d.dataset.p=1}));
+addEventListener('afterprint',()=>document.querySelectorAll('details[data-p]').forEach(d=>{d.open=false;delete d.dataset.p}));
+document.getElementById('qs').innerHTML=q.map(([h,s,r])=>`<div><h3>${h}</h3><p>${s}</p>${r.map(([l,n])=>`<div class="r"><span>${l}</span><i style="width:${n/21*100}%"></i><b>${n}</b></div>`).join('')}</div>`).join('');
+}
+</script>
+</body>
+</html>
